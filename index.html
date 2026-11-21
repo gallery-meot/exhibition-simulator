@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AjaomtIOiVj0jU5ixZpe8znjNA+m4wic9/+8jIG1w5o=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+sGMrobfbxOr/BcIuSF0RnorA5wcyPzF5PLVMi8MJe0=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Exhibition Simulator · 전시 시뮬레이터</title>
 <meta name="description" content="Plan your artwork layout with real wall dimensions. 실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -413,7 +413,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-en="Exhibition Simulator">전시 시뮬레이터</span><span class="brand-by">made by studio MEOT</span></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span data-en="Exhibition Simulator">전시 시뮬레이터</span></div>
   <input id="projTitle" class="meta-in" placeholder="전시 제목 입력" aria-label="전시 제목" data-en-ph="Exhibition title" data-en-aria="Exhibition title">
   <input id="projArtist" class="meta-in artist" placeholder="작가 이름" aria-label="작가 이름" data-en-ph="Artist name" data-en-aria="Artist name">
   <div class="spacer"></div>
@@ -2242,6 +2242,66 @@ document.querySelectorAll('#walkPad [data-k]').forEach(b=>{
 })();
 $('#langBtn').textContent=EN?'한국어':'English';
 $('#langBtn').title=EN?'한국어로 보기':'View in English';
+/* 버튼 툴팁: 마우스를 올리면 뜨는 짧은 설명. 화면이 다시 그려져도 붙도록 바뀔 때마다 다시 붙임. 이미 title이 있으면 그대로 둠 */
+const TIPS=[
+['#newBtn','이 브라우저에 저장된 전시를 열거나 새 전시를 만들어요','Open a saved exhibition or start a new one'],
+['#openBtn',"'파일로 저장'으로 받은 전시 파일(.json)을 열어요",'Open an exhibition file (.json) you saved earlier'],
+['#exportBtn','배치도 그림, 설치 도면, 작품 목록으로 내보내요','Export layout images, an install plan or the artwork list'],
+['#exportMenu .menu-opt','켜면 내보낸 그림의 작품마다 왼쪽 위에 번호가 붙어요',"Adds a number at each work's top-left in exported images"],
+['#langBtn','영어 화면으로 바꿔요','Switch to Korean'],
+['#addArtBtn','작품 사진을 올리고 호수나 cm로 크기를 정해요. 사진은 이 브라우저 밖으로 나가지 않아요','Add photos of your works and set their sizes. Photos never leave this browser'],
+['#libFilter [data-f="all"]','모든 작품','All works'],
+['#libFilter [data-f="unplaced"]','아직 벽에 걸지 않은 작품만','Only works not on a wall yet'],
+['#libFilter [data-f="placed"]','벽에 건 작품만','Only works on a wall'],
+['#viewSeg [data-v="wall"]','벽 하나를 정면에서 보며 작품을 배치해요','Arrange works on one wall, seen straight on'],
+['#viewSeg [data-v="elev"]','모든 벽을 나란히 이어서 봐요','See all walls side by side'],
+['#viewSeg [data-v="3d"]','전시장을 3D로 둘러봐요','Look around the space in 3D'],
+['#addWallBtn','같은 높이의 벽을 하나 더 만들어요','Add another wall of the same height'],
+['#wzBtn','모양(일자·ㄱ·ㄷ·ㅁ)을 골라 벽 여러 개를 한 번에 만들어요','Pick a shape (straight, L, U, four-sided) to build several walls at once'],
+['#mode3d [data-m="orbit"]','위에서 전시장을 돌려 봐요','Orbit the space from above'],
+['#mode3d [data-m="walk"]','사람 눈높이로 걸어 다니며 봐요','Walk through at eye level'],
+['#reset3d','처음 보던 시점으로 돌아가요','Go back to the starting view'],
+['#png3d','지금 보이는 3D 화면을 그림으로 저장해요','Save what you see in 3D as an image'],
+['#zoomOut','축소 (Ctrl+휠)','Zoom out (Ctrl+wheel)'],
+['#zoomIn','확대 (Ctrl+휠)','Zoom in (Ctrl+wheel)'],
+['#zoomFit','벽 전체가 화면에 들어오게 맞춰요','Fit the whole wall on screen'],
+['label:has(#optGrid)','벽에 눈금 격자를 보여 줘요','Show a grid on the wall'],
+['label:has(#optDims)','고른 작품에서 벽 끝·바닥까지 거리를 보여 줘요','Show distances from the selected work to the wall edges and floor'],
+['label:has(#optLabels)','작품 옆에 캡션 자리를 보여 줘요','Show caption cards beside works'],
+['label:has(#optUnit)','모든 치수를 cm 또는 inch로 보여 줘요','Show all measurements in cm or inches'],
+['label:has(#optEye)','작품 중심을 맞출 눈높이 선이에요. 보통 145~150cm예요','Eye-level line to center works on, usually 145–150 cm (57–59 in)'],
+['[data-act="eye"]','작품 중심을 중심 기준선 높이에 맞춰요','Center this work on the center line'],
+['[data-act="hc"]','작품을 벽 가로 가운데로 옮겨요','Move this work to the middle of the wall'],
+['[data-act="size"]','호수·크기·액자를 다시 정해요','Change the size and frame'],
+['[data-act="rot"]','가로형과 세로형을 바꿔요','Switch between landscape and portrait'],
+['[data-act="unphoto"]','사진을 빼고 같은 크기의 빈 캔버스로 바꿔요','Remove the photo and keep a blank canvas of the same size'],
+['[data-act="dup"]','같은 작품을 하나 더 만들어요','Make a copy of this work'],
+['[data-act="unplace"]','목록에는 남기고 벽에서만 내려요','Take off the wall but keep in the list'],
+['[data-al="eye"]','고른 작품들의 중심을 모두 기준선 높이에 맞춰요','Center all selected works on the center line'],
+['[data-al="top"]','고른 작품들의 윗선을 맞춰요','Align the tops of the selected works'],
+['[data-al="middle"]','고른 작품들의 가운데 높이를 맞춰요','Align the middles of the selected works'],
+['[data-al="bottom"]','고른 작품들의 아랫선을 맞춰요','Align the bottoms of the selected works'],
+['[data-al="even"]','벽 양 끝까지 같은 간격으로 펼쳐요','Spread them with equal gaps across the whole wall'],
+['[data-al="between"]','맨 왼쪽·오른쪽 작품은 그대로 두고 사이 간격만 같게 해요 (3점 이상)','Keep the two outer works in place and even out the gaps between (3+ works)'],
+['[data-al="hcenter"]','간격은 그대로 두고 묶음째 벽 가운데로 옮겨요','Keep the gaps and move the group to the middle of the wall'],
+['#iGapBtn','적은 간격으로 나란히 놓고 벽 가운데에 맞춰요','Line them up with this gap, centered on the wall'],
+['[data-wal="eye"]','이 벽의 모든 작품 중심을 기준선에 맞춰요','Center every work on this wall on the center line'],
+['[data-wal="even"]','이 벽의 모든 작품을 같은 간격으로 펼쳐요','Space every work on this wall evenly'],
+['#wBgAdd','실제 벽을 정면에서 찍은 사진을 작품 뒤에 깔아요','Put a straight-on photo of the real wall behind your works'],
+['#wBgFit','벽 사진을 벽 크기에 꽉 맞춰요','Stretch the wall photo to fill the wall'],
+['#wLeft','벽 순서를 앞으로 옮겨요 (3D에서 이어지는 순서)','Move this wall earlier (the order walls join in 3D)'],
+['#wRight','벽 순서를 뒤로 옮겨요 (3D에서 이어지는 순서)','Move this wall later (the order walls join in 3D)'],
+['#wDup','벽과 그 위 작품 배치를 그대로 복제해요','Copy this wall with its layout'],
+['#wDel','벽을 지워요. 걸려 있던 작품은 미배치로 돌아가요','Delete this wall. Its works go back to unplaced'],
+['#mLib','벽에는 걸지 않고 작품 목록에만 넣어요',"Add to the list without hanging it"],
+['#mPlace','지금 보는 벽에 바로 걸어요','Hang it on the current wall'],
+['#wzSkip',"나중에 위의 '벽 만들기'로 다시 열 수 있어요",'You can open this again from Build walls'],
+['#wzBody [data-m="add"]','지금 벽 뒤에 새 벽을 이어 붙여요','Add the new walls after your current ones'],
+['#wzBody [data-m="replace"]','지금 벽을 모두 새 벽으로 바꿔요 (되돌리기 가능)','Replace all current walls (you can undo)'],
+['[data-pa="dup"]','이 전시를 통째로 복사해요','Copy this whole exhibition'],
+];
+function applyTips(){for(const [s,ko,en] of TIPS){try{document.querySelectorAll(s).forEach(n=>{if(!n.title)n.title=EN?en:ko;});}catch(e){}}}
+applyTips();{let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;applyTips();});}).observe(document.body,{childList:true,subtree:true});}
 $('#langBtn').onclick=async()=>{clearTimeout(saveTimer);
   S.walls.forEach(w=>{const m=/^(?:벽|Wall) (\d+)$/.exec(w.name||'');if(m)w.name=(EN?'벽 ':'Wall ')+m[1];});
   try{await writeProject();}catch(e){}
