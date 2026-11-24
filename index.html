@@ -64,7 +64,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 .menu-list button small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 .menu-list button:hover{background:#f3f0ea}
 .menu-opt{display:flex;align-items:center;gap:7px;margin-top:4px;padding:9px 10px 5px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);cursor:pointer}
-.marquee{position:absolute;border:1px dashed var(--accent);background:rgba(45,95,102,.08);pointer-events:none;z-index:8}
+.marquee{position:absolute;border:1.5px dashed #fff;outline:1px solid rgba(20,30,35,.55);background:rgba(255,255,255,.14);pointer-events:none;z-index:8}
 
 /* layout */
 .layout{flex:1;display:grid;--lw:264px;--rw:304px;grid-template-columns:var(--lw) minmax(0,1fr) var(--rw);min-height:0}
@@ -156,6 +156,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 .thumb-ph{display:grid!important;place-items:center;font-size:10px;color:#7a7e84;border:1px dashed #c9c3b8;box-sizing:border-box}
 .art-inner img{position:absolute;left:50%;top:50%;pointer-events:none;user-select:none;max-width:none}
 .art.sel{outline:2px solid var(--accent);outline-offset:3px;z-index:4}
+.wall.dark .art.sel,.wall.dark .obs.sel{outline-color:#fff}
 .art.bad{outline:2px dashed var(--danger);outline-offset:3px}
 .art.sel.bad{outline-style:solid}
 .art-cap{position:absolute;top:calc(100% + 6px);left:0;font-size:11px;line-height:16px;white-space:nowrap;color:#3a3d41;pointer-events:none;max-width:max(100%,160px);overflow:hidden;text-overflow:ellipsis}
