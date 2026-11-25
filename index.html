@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+sGMrobfbxOr/BcIuSF0RnorA5wcyPzF5PLVMi8MJe0=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Aff9II2IbcFDEUTVHKL5PnU6m497soX6Pb1rJRlHMs=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Exhibition Simulator · 전시 시뮬레이터</title>
 <meta name="description" content="Plan your artwork layout with real wall dimensions. 실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -1653,7 +1653,8 @@ function drawWall(ctx,w,ox,oy,sc,fs){
     drawArtImage(ctx,a,x+f,y+f,ww-2*f,hh-2*f);
     if(issues(a).length){ctx.strokeStyle='#b3402f';ctx.lineWidth=2;ctx.strokeRect(x-2,y-2,ww+4,hh+4);}
     // 작품 번호: 작품 바깥, 왼쪽 위 (내보내기 메뉴에서 켜고 끔)
-    if(S.exportNums!==false){const n=nums.get(a.id),r=fs*0.75,cx=x+r,cy=y-r-Math.max(4,fs*0.25);
+    const n=nums.get(a.id);
+    if(S.exportNums!==false){const r=fs*0.75,cx=x+r,cy=y-r-Math.max(4,fs*0.25);
       ctx.fillStyle='#2c2f33';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
       ctx.fillStyle='#fff';ctx.font=`600 ${fs*0.8}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(n),cx,cy+0.5);ctx.textBaseline='alphabetic';}
     if(S.caption.show&&capPos(a)!=='none'){drawCaption(ctx,a,x,y,sc);return;}
@@ -1661,7 +1662,9 @@ function drawWall(ctx,w,ox,oy,sc,fs){
     ctx.textAlign='left';ctx.fillStyle=dark?'#eee':'#2b2e32';ctx.font=`600 ${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;
     ctx.fillText(`${n}. ${a.title||UNTITLED}`,x,y+hh+fs*1.1);
     ctx.fillStyle=dark?'#bbb':'#6a6e74';ctx.font=`${fs*0.75}px Pretendard, 'Malgun Gothic', sans-serif`;
-    ctx.fillText(`${sizeLabel(a)} · ${TR('중심','center')} ${fmtL(centerH(a))}${UL()} · ${TR('왼쪽','left')} ${fmtL(a.x)}${UL()}`,x,y+hh+fs*2.05);
+    // 오른쪽 끝 작품의 설명이 그림 밖으로 잘리지 않게 왼쪽으로 당김
+    const info=`${sizeLabel(a)} · ${TR('중심','center')} ${fmtL(centerH(a))}${UL()} · ${TR('왼쪽','left')} ${fmtL(a.x)}${UL()}`;
+    ctx.fillText(info,Math.max(ox,Math.min(x,ox+w.width*sc-ctx.measureText(info).width)),y+hh+fs*2.05);
   });
   // 전시대: 벽 앞에 있으므로 작품 위에 그림
   pedestals.forEach(({o,x,y,ww,hh})=>{
@@ -1751,6 +1754,7 @@ async function exportSheet(){
   h2{font-size:15px;margin:0 0 8px}h2 small{font-weight:400;color:#6a6e74;margin-left:6px}img{max-width:100%;max-height:135mm;display:block;margin-bottom:10px;border:1px solid #eee}
   table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border:1px solid #cfc9be;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f3f1ec;font-weight:600;font-size:11px}
   td.r{text-align:right}td.c{text-align:center}.bar{position:fixed;top:12px;right:16px}.bar button{font:inherit;padding:8px 14px;border-radius:6px;border:0;background:#2d5f66;color:#fff;cursor:pointer}
+  @media screen and (max-width:760px){body{margin:14px}section{overflow-x:auto}table{min-width:720px}}
   @media print{.bar{display:none}body{margin:0}}</style></head><body>
   <div class="bar"><button data-print onclick="print()">${TR('인쇄 / PDF로 저장','Print / save as PDF')}</button></div>
   <header><h1>${esc(S.title||TR('전시','Exhibition'))} ${TR('설치 도면','install plan')}</h1><div class="muted">${S.artist?esc(S.artist)+' · ':''}${new Date().toLocaleDateString(EN?'en-US':'ko-KR')} · ${EN?`${S.walls.length} walls · units ${isIn()?'inches':'cm'} · center line ${fmtL(S.eyeLine)}${UL()} · all measurements to outside of frame`:`벽 ${S.walls.length}면 · 단위 ${isIn()?'인치':'cm'} · 중심 기준선 ${fmtL(S.eyeLine)}${UL()} · 모든 치수는 액자 바깥 기준`}</div><div class="muted" style="margin-top:2px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</div></header>
