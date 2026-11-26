@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/Aff9II2IbcFDEUTVHKL5PnU6m497soX6Pb1rJRlHMs=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RliyNnaVNYU/N+k5/8nhTWUmpABvrvgqdOX3hCzKvIE=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Exhibition Simulator · 전시 시뮬레이터</title>
 <meta name="description" content="Plan your artwork layout with real wall dimensions. 실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -563,6 +563,9 @@ const OBSTACLES={
 };
 const WALL_COLORS=['#f6f4ef','#ffffff','#ece9e2','#d9d4ca','#c9cfc9','#3f4a4e','#2a2a2a','#6e2f2f'];
 const CANVAS_COLORS=['#ffffff','#f3efe6','#e9e4d8','#d6d0c4','#2a2a2a'];
+const FLOOR_COLORS=['#6f6c68','#3a3835','#b8b2a7','#e4e0d8','#a47b52','#6b4a2f'];
+const FLOOR_DEF=()=>({color:'#6f6c68',img:null,tile:60});
+const FLOOR=()=>S.floor||(S.floor=FLOOR_DEF());
 const FRAME_COLORS=['#1d1d1d','#ffffff','#b08a5a','#6b4a2f','#c8c2b6','#c9a64a'];
 
 /* ───────── helpers ───────── */
@@ -607,7 +610,7 @@ function defaultState(){
   const inch=INCH_DEFAULT,d=inch?304.8:300;
   return {version:1,unit:inch?'in':'cm',title:'',artist:'',eyeLine:inch?144.78:145,snap:inch?1.27:5,grid:true,showDims:true,showLabels:true,exportNums:true,
           caption:inch?{show:true,w:10.16,h:6.35,gap:5.08,price:true}:{show:true,w:10,h:6,gap:5,price:true},
-          walls:[{...newWall(1),width:d,height:d}],artworks:[],obstacles:[]};
+          walls:[{...newWall(1),width:d,height:d}],artworks:[],obstacles:[],floor:FLOOR_DEF()};
 }
 let S=defaultState();
 let IMAGES={};            // imageId -> dataURL
@@ -684,6 +687,7 @@ function cleanProject(st,imgs){
   const images={};const imgIds=new Map();
   Object.entries(imgs&&typeof imgs==='object'?imgs:{}).forEach(([k,v])=>{if(typeof v==='string'&&SAFE_IMG.test(v)){const n=SAFE_ID.test(k)?k:uid('img');imgIds.set(k,n);images[n]=v;}});
   out.walls.forEach((w,i)=>{const b=walls[i]&&walls[i].bg;if(b&&typeof b==='object'&&imgIds.has(b.id))w.bg={id:imgIds.get(b.id),x:num(b.x,0),y:num(b.y,0),w:num(b.w,w.width,1,1e6),ar:num(b.ar,1,0.01,100),op:num(b.op,0.85,0.1,1)};});
+  {const f=st.floor&&typeof st.floor==='object'?st.floor:{};out.floor={color:col(f.color,'#6f6c68'),img:imgIds.get(f.img)??null,tile:num(f.tile,60,5,1000)};}
   const arts=Array.isArray(st.artworks)?st.artworks.filter(a=>a&&typeof a==='object').slice(0,2000):[];
   out.artworks=arts.map(a=>{
     const r={...a};
@@ -817,7 +821,7 @@ async function startProject(state,images,noSave){
   await replaceAllImages();try{await writeProject();}catch(e){}renderAll();
 }
 /* 벽 사진: w.bg={id,x,y,w,ar,op} — x,y는 벽 왼쪽 위에서 사진 왼쪽 위까지(cm), w는 사진 가로(cm), ar=세로/가로 */
-const usedImageIds=()=>new Set([...S.artworks.map(a=>a.imageId),...S.walls.map(w=>w.bg&&w.bg.id)].filter(Boolean));
+const usedImageIds=()=>new Set([...S.artworks.map(a=>a.imageId),...S.walls.map(w=>w.bg&&w.bg.id),S.floor&&S.floor.img].filter(Boolean));
 function fitBg(w){const b=w.bg;if(!b)return;const W=w.width,H=w.height;
   if(b.ar>H/W){b.w=W;}else{b.w=H/b.ar;}b.x=(W-b.w)/2;b.y=(H-b.w*b.ar)/2;b.w=r1(b.w);b.x=r1(b.x);b.y=r1(b.y);}
 function cacheImage(id){if(!IMAGES[id])return;const im=new Image();im.src=IMAGES[id];IMG_CACHE[id]=im;}
@@ -1189,7 +1193,9 @@ function buildWall(w,sc,opts){
     if(e.dataTransfer.files&&e.dataTransfer.files.length)handleFiles(e.dataTransfer.files,{wallId:w.id,cx,cy});
   });
   wrap.appendChild(wallEl);
-  const fl=el('div','floor');fl.style.width=(W*sc+28)+'px';wrap.appendChild(fl);
+  const fl=el('div','floor');const F=FLOOR();fl.style.width=(W*sc+28)+'px';fl.style.height=clamp(Math.round(25*sc),8,44)+'px';fl.style.backgroundColor=F.color;
+  if(F.img&&IMAGES[F.img]){fl.style.backgroundImage=`url("${IMAGES[F.img]}")`;fl.style.backgroundSize=Math.max(4,F.tile*sc)+'px auto';}
+  wrap.appendChild(fl);
   return wrap;
 }
 function posEl(d,R,w,sc){d.style.left=R.x*sc+'px';d.style.top=(w.height-R.y-R.h)*sc+'px';d.style.width=R.w*sc+'px';d.style.height=R.h*sc+'px';}
@@ -1536,6 +1542,14 @@ function inspWall(w){
     <div class="btn-col"><button class="btn" data-wal="eye">${TR('모두 중심을 기준선','Center all on line ')}(${fmtL(S.eyeLine)}${UL()})${TR('에','')}</button><button class="btn" data-wal="even">${TR('모두 균등 간격으로 배치','Space all evenly')}</button></div>`
     :`<p class="note">${unplaced?(EN?`${unplaced} unplaced work(s). Drag them in from the list on the left.`:`미배치 작품 ${unplaced}점이 있어요. 왼쪽 목록에서 끌어오세요.`):TR('아직 걸린 작품이 없어요.','Nothing hung yet.')}</p>`}
   </div>
+  <div class="sec"><h4>${TR('바닥','Floor')} <span>${TR('모든 벽 공통','All walls')}</span></h4>
+    <span class="m-label">${TR('바닥 색','Floor color')}</span>
+    <div class="swatches" style="margin-bottom:12px">${FLOOR_COLORS.map(c=>`<button class="sw ${FLOOR().color===c?'active':''}" data-flc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="flColor" value="${FLOOR().color}"></div>
+    <span class="m-label">${TR('바닥 이미지','Floor image')}</span>
+    ${FLOOR().img?`<div class="btn-row"><button class="btn sm" id="flImgChange">${TR('바꾸기','Replace')}</button><button class="btn sm danger" id="flImgDel">${TR('빼기','Remove')}</button></div>
+    <label class="field"><span>${TR('무늬 한 장 가로 크기','Pattern tile width')}</span>${unitInput('flTile',fmtL(FLOOR().tile),{step:5,min:5})}</label>`
+    :`<div class="btn-row"><button class="btn sm" id="flImgAdd">${TR('바닥 이미지 넣기','Add floor image')}</button></div><p class="note" style="margin-top:0">${TR('나무, 콘크리트 같은 바닥 무늬 사진을 넣으면 바닥 전체에 이어 깔아요.','Add a photo of a floor pattern, like wood or concrete. It repeats across the whole floor.')}</p>`}
+  </div>
   <div class="sec"><h4>${TR('캡션 설정','Caption settings')} <span>${TR('모든 벽 공통','All walls')}</span></h4>
     <label class="check"><input type="checkbox" id="cShow" ${S.caption.show?'checked':''}> ${TR('캡션 보이기','Show captions')}</label>
     <div class="grid3"><label class="field"><span>${TR('가로','Width')}</span>${unitInput('cW',fmtL(S.caption.w),{step:0.5,min:2})}</label><label class="field"><span>${TR('세로','Height')}</span>${unitInput('cH',fmtL(S.caption.h),{step:0.5,min:2})}</label><label class="field"><span>${TR('작품과 간격','Gap from work')}</span>${unitInput('cGap',fmtL(S.caption.gap),{step:0.5,min:0})}</label></div>
@@ -1561,6 +1575,13 @@ function inspWall(w){
   if($('#wBgOp'))$('#wBgOp').addEventListener('input',e=>{w.bg.op=clamp(Number(e.target.value)/100,0.1,1);renderStage();saveSoon();});
   if($('#wBgOp'))$('#wBgOp').addEventListener('pointerdown',record);
   bindNum('wBgW',v=>{const b=w.bg;if(!b)return;const cx=b.x+b.w/2,cy=b.y+b.w*b.ar/2;b.w=r1(Math.max(1,v));b.x=r1(cx-b.w/2);b.y=r1(cy-b.w*b.ar/2);},{min:1});
+  insp.querySelectorAll('[data-flc]').forEach(b=>b.addEventListener('click',()=>{record();FLOOR().color=b.dataset.flc;renderAll();saveSoon();}));
+  $('#flColor').addEventListener('change',e=>{record();FLOOR().color=e.target.value;renderAll();saveSoon();});
+  const flPick=()=>{attachTarget='floor';$('#attachInput').click();};
+  if($('#flImgAdd'))$('#flImgAdd').onclick=flPick;
+  if($('#flImgChange'))$('#flImgChange').onclick=flPick;
+  if($('#flImgDel'))$('#flImgDel').onclick=()=>{record();FLOOR().img=null;renderAll();saveSoon();};
+  if($('#flTile'))bindNum('flTile',v=>FLOOR().tile=r1(clamp(v,5,1000)),{min:5});
   insp.querySelectorAll('[data-wc]').forEach(b=>b.addEventListener('click',()=>{record();w.color=b.dataset.wc;renderAll();saveSoon();}));
   $('#wColor').addEventListener('change',e=>{record();w.color=e.target.value;renderAll();saveSoon();});
   const move=d=>{record();const i=S.walls.indexOf(w);const j=i+d;[S.walls[i],S.walls[j]]=[S.walls[j],S.walls[i]];renderAll();saveSoon();};
@@ -1789,6 +1810,11 @@ $('#addPhBtn').onclick=()=>{if(M)return;openSizeModal({mode:'new',item:{placehol
 let attachTarget=null;
 $('#attachInput').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';
+  if(f&&attachTarget==='floor'){
+    try{const r=await loadAndResize(f);record();const id=uid('img');IMAGES[id]=r.dataUrl;cacheImage(id);persistImage(id);FLOOR().img=id;
+      await ensureImages();renderAll();saveSoon();toast(TR('바닥 이미지를 넣었어요','Floor image added'));
+    }catch(err){toast(FORMAT_MSG());}
+    return;}
   if(f&&String(attachTarget).startsWith('bg:')){const w=wallById(attachTarget.slice(3));if(!w)return;
     try{const r=await loadAndResize(f);record();const id=uid('img');IMAGES[id]=r.dataUrl;cacheImage(id);persistImage(id);
       w.bg={id,x:0,y:0,w:w.width,ar:r.ih/r.iw,op:w.bg?w.bg.op:0.85};fitBg(w);U.bgEdit=w.id;U.view='wall';setSel(null);
@@ -2002,7 +2028,9 @@ function build3D(){
     grow(pw.p[0],pw.p[1]);grow(ex,ez);grow(pw.p[0]+pw.n[0]*300,pw.p[1]+pw.n[1]*300);grow(ex+pw.n[0]*300,ez+pw.n[1]*300);maxH=Math.max(maxH,pw.w.height);});
   x0-=WALL_T;x1+=WALL_T;z0-=WALL_T;z1+=WALL_T;
   V3.bounds={cx:(x0+x1)/2,cz:(z0+z1)/2,size:Math.max(x1-x0,z1-z0),maxH};
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),lamb('#6f6c68'));
+  const F=FLOOR(),fim=F.img&&IMG_CACHE[F.img];let fmat=lamb(F.color);
+  if(fim&&fim.naturalWidth){const t=new THREE.Texture(fim);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((x1-x0)/F.tile,(z1-z0)/F.tile*fim.naturalWidth/fim.naturalHeight);t.anisotropy=8;t.needsUpdate=true;fmat=new THREE.MeshLambertMaterial({map:t});}
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z1-z0),fmat);
   floor.rotation.x=-Math.PI/2;floor.position.set(V3.bounds.cx,0,V3.bounds.cz);g.add(floor);
   const selArt=new Set(sel.kind==='art'?sel.ids:[]),selObs=new Set(sel.kind==='obs'?sel.ids:[]);
   const accent='#2f6f73';
