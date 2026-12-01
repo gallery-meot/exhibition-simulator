@@ -3,7 +3,7 @@
 Plan your artwork layout on real wall dimensions — free, no sign-up, right in your browser.
 실제 벽 치수에 맞춰 작품을 미리 걸어 보세요. 무료이고, 가입 없이 브라우저에서 바로 씁니다.
 
-**→ [Open the simulator / 바로 쓰기](https://studio-meot.github.io/exhibition-simulator/)**
+**→ [Open the simulator / 바로 쓰기](https://gallery-meot.github.io/exhibition-simulator/)**
 
 ![Wall view with real dimensions](docs/screenshot-wall.png)
 
