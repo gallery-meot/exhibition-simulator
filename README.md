@@ -53,9 +53,9 @@ Plan your artwork layout on real wall dimensions — free, no sign-up, right in 
 
 ---
 
-Made by **studio MEOT** — free tools for beginner and non-major artists.
+Made by **gallery MEOT** — free tools for beginner and non-major artists.
 
-© studio MEOT. All rights reserved. The source is public so you can see how it works, but it is not licensed for reuse or redistribution.
+© gallery MEOT. All rights reserved. The source is public so you can see how it works, but it is not licensed for reuse or redistribution.
 소스는 확인할 수 있도록 공개되어 있지만, 다시 쓰거나 배포할 수 있는 라이선스는 주지 않습니다.
 
 Example paintings in the screenshots are public-domain works from the National Gallery of Art, Washington.
