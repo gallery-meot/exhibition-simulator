@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-pmWXwGz6sJykaO+P7WQUmzs+eSUK8jsC0w+/2tTFYGk=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-d5xwH1M/kO+oWu/NSGtKOtuiVgZamDqvSDJ3t5HrMeA=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -1672,7 +1672,7 @@ function inspObs(o){
   ${o.type==='pedestal'||o.type==='table'?`<label class="field"><span>${TR('벽에서 띄운 거리 (3D)','Distance from wall (3D)')}</span>${unitInput('oOff',fmtL(o.off??50),{min:0})}</label>${o.shape==='round'&&o.type==='pedestal'?'<span></span>':''}`:''}
   <label class="field"><span>${TR('벽 왼쪽 끝 → 왼쪽','Wall left edge → left')}</span>${unitInput('oX',fmtL(o.x))}</label><label class="field"><span>${TR('바닥 → 아래','Floor → bottom')}</span>${unitInput('oFy',fmtL(o.fy))}</label></div>
   <p class="note">${EN?(o.type==='table'?`A table standing in front of the wall (${fmtL(o.w)} × ${fmtL(o.d??60)} × ${fmtL(o.h)}${UL()} high). Drawn as top and legs seen from the front; works it hides get a red outline.`:o.type==='pedestal'?`A pedestal standing in front of the wall (${o.shape==='round'?`Ø ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × ${fmtL(o.h)}${UL()} high). Drawn as seen from the front; works it hides get a red outline.`:'Works that overlap an obstacle get a red outline.'):(o.type==='table'?`벽 앞에 놓는 테이블이에요 (${fmtL(o.w)} × ${fmtL(o.d??60)} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 상판과 다리로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려줘요.`:o.type==='pedestal'?`벽 앞에 놓는 전시대예요 (${o.shape==='round'?`지름 ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 모습으로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려줘요.`:'작품이 장애물과 겹치면 빨간 테두리로 알려줘요.')}</p></div>
-  <div class="sec"><div class="btn-row"><button class="btn sm" id="oDup">${TR('복제','Duplicate')}</button><button class="btn sm danger" id="oDel">${TR('삭제','Delete')}</button></div></div>`;
+  <div class="sec"><div class="btn-row"><button class="btn sm" id="oDup" title="${TR('같은 크기로 옆에 하나 더 놓아요','Adds another one of the same size next to it')}">${o.type==='etc'?TR('하나 더 추가','Add another'):(EN?'Add '+OBSTACLES[o.type].name.toLowerCase():OBSTACLES[o.type].name+' 추가')}</button><button class="btn sm danger" id="oDel">${TR('삭제','Delete')}</button></div></div>`;
   bindText('oLabel',()=>o.label,v=>o.label=v);
   bindNum('oW',v=>o.w=r1(v),{min:1});bindNum('oH',v=>o.h=r1(v),{min:1});bindNum('oX',v=>o.x=r1(v));bindNum('oFy',v=>o.fy=r1(v));
   $('#oType').addEventListener('change',e=>{record();o.type=e.target.value;const t=OBSTACLES[o.type];
