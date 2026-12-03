@@ -52,8 +52,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 .brand{font-weight:700;font-size:14px;letter-spacing:-.01em;margin-right:10px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 a.brand{color:inherit;text-decoration:none}
 .credit a.home{color:inherit;text-decoration:none}.credit a.home:hover{text-decoration:underline}
-.brand-mark{width:22px;height:22px;border-radius:4px;background:var(--accent);position:relative}
-.brand-mark::after{content:"";position:absolute;inset:5px 6px;border:2px solid #fff;border-radius:1px}
+.brand-mark{width:22px;height:22px;display:block;flex:none}
 .meta-in{border-color:transparent;background:transparent;width:180px;font-weight:600}
 .menu-field{padding:6px 10px 8px;text-align:left}
 .menu-field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
@@ -430,7 +429,7 @@ a.brand{color:inherit;text-decoration:none}
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="../" title="gallery MEOT"><span class="brand-mark" aria-hidden="true"></span><span data-en="Exhibition Simulator">전시 시뮬레이터</span></a>
+  <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="Exhibition Simulator">전시 시뮬레이터</span></a>
   <input id="projTitle" class="meta-in" placeholder="전시 제목 입력" aria-label="전시 제목" data-en-ph="Exhibition title" data-en-aria="Exhibition title">
   <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
   <div class="spacer"></div>
