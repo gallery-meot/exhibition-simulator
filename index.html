@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-MmIwV43ldmFLTJwjB68Pb7auH+dRQN4Q7DaU/DI2yaE=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-Rnk1LXCBF5hN9vU7nskkEzHa+XHDwsdHD8uL+oHrhn4=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -188,7 +188,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
   background:
     linear-gradient(#b9ab95,#a8987f) top/100% var(--top) no-repeat,
     linear-gradient(to right,#9f907a,#b3a48d) calc(var(--inset)) 0/var(--leg) 100% no-repeat,
-    linear-gradient(to right,#9f907a,#b3a48d) calc(100% - var(--inset)) 0/var(--leg) 100% no-repeat;
+    linear-gradient(to right,#9f907a,#b3a48d) calc(100% - var(--inset)) 0/var(--leg) 100% no-repeat,
+    linear-gradient(to right,#9f907a,#b3a48d) var(--l1,-99px) 0/var(--leg) 100% no-repeat,
+    linear-gradient(to right,#9f907a,#b3a48d) var(--l2,-99px) 0/var(--leg) 100% no-repeat;
   filter:drop-shadow(0 5px 5px rgba(0,0,0,.22))}
 .obs.window{background:linear-gradient(135deg,rgba(170,200,215,.55),rgba(220,235,240,.55));border-color:rgba(90,120,135,.6)}
 .dim{position:absolute;pointer-events:none;z-index:8}
@@ -641,7 +643,10 @@ const undoStack=[],redoStack=[];
 const outerW=a=>a.w+2*(a.frame||0);
 const outerH=a=>a.h+2*(a.frame||0);
 const rectA=a=>({x:a.x,y:a.fy,w:outerW(a),h:outerH(a)});
-const rectO=o=>({x:o.x,y:o.fy,w:o.w,h:o.h});
+const rectO=o=>{if((o.type==='table'||o.type==='pedestal')&&rotOf(o)){const fw=footOf(o).w;return {x:o.x+(o.w-fw)/2,y:o.fy,w:fw,h:o.h};}return {x:o.x,y:o.fy,w:o.w,h:o.h};}; // 돌린 가구는 정면에서 보이는 폭으로
+/* 정면에서 본 테이블 다리 4개의 가운데 위치 (보이는 폭 왼쪽 끝에서 cm), 다리 굵기 */
+function tableLegs(o){const leg=Math.max(1.5,Math.min(5,o.w/12)),ins=Math.min(5,o.w/12),d=furnD(o),t=rotOf(o)*Math.PI/180,fw=rectO(o).w;
+  const lx=o.w/2-ins-leg/2,lz=Math.max(0,d/2-ins-leg/2),xs=[];[-1,1].forEach(a=>[-1,1].forEach(b=>xs.push(fw/2+a*lx*Math.cos(t)+b*lz*Math.sin(t))));return {xs:xs.sort((p,q)=>p-q),leg};}
 const wallById=id=>S.walls.find(w=>w.id===id);
 const activeWall=()=>wallById(U.activeWallId)||S.walls[0];
 const artsOn=wid=>S.artworks.filter(a=>a.wallId===wid);
@@ -1428,7 +1433,7 @@ function bindCapPicker(id,targets){
 function buildObs(o,w,sc){
   const d=el('div','obs '+o.type+(o.type==='pedestal'?' '+(o.shape||'square'):''),esc(o.label));d.dataset.id=o.id;
   posEl(d,rectO(o),w,sc);
-  if(o.type==='table'){d.style.setProperty('--top',Math.max(2,Math.min(4,o.h/6))*sc+'px');d.style.setProperty('--leg',Math.max(1.5,Math.min(5,o.w/12))*sc+'px');d.style.setProperty('--inset',Math.min(5,o.w/12)*sc+'px');}
+  if(o.type==='table'){const L=tableLegs(o);d.style.setProperty('--top',Math.max(2,Math.min(4,o.h/6))*sc+'px');d.style.setProperty('--leg',L.leg*sc+'px');d.style.setProperty('--inset',Math.max(0,L.xs[0]-L.leg/2)*sc+'px');if(rotOf(o)){d.style.setProperty('--l1',(L.xs[1]-L.leg/2)*sc+'px');d.style.setProperty('--l2',(L.xs[2]-L.leg/2)*sc+'px');}}
   if(o.w*sc<30||o.h*sc<14)d.textContent='';
   if(sel.kind==='obs'&&sel.ids.includes(o.id))d.classList.add('sel');
   d.title=o.label;
@@ -1841,7 +1846,7 @@ function drawWall(ctx,w,ox,oy,sc,fs){
   const pedestals=[];
   obsOn(w.id).forEach(o=>{
     const x=ox+o.x*sc,y=oy+(H-o.fy-o.h)*sc,ww=o.w*sc,hh=o.h*sc;
-    if(o.type==='pedestal'||o.type==='table'){pedestals.push({o,x,y,ww,hh});return;}
+    if(o.type==='pedestal'||o.type==='table'){const r=rectO(o);pedestals.push({o,x:ox+r.x*sc,y,ww:r.w*sc,hh});return;}
     ctx.save();ctx.fillStyle=o.type==='window'?'rgba(190,215,228,.7)':'rgba(200,192,178,.55)';ctx.fillRect(x,y,ww,hh);
     ctx.beginPath();ctx.rect(x,y,ww,hh);ctx.clip();ctx.strokeStyle='rgba(110,102,88,.35)';ctx.lineWidth=1;
     for(let d=-hh;d<ww;d+=10){ctx.beginPath();ctx.moveTo(x+d,y+hh);ctx.lineTo(x+d+hh,y);ctx.stroke();}
@@ -1873,7 +1878,7 @@ function drawWall(ctx,w,ox,oy,sc,fs){
     if(o.type==='table'){
       const top=Math.max(2,Math.min(4,o.h/6))*sc,leg=Math.max(1.5,Math.min(5,o.w/12))*sc,ins=Math.min(5,o.w/12)*sc;
       ctx.save();ctx.shadowColor='rgba(0,0,0,.22)';ctx.shadowBlur=6;ctx.shadowOffsetY=3;
-      ctx.fillStyle='#a8987f';ctx.fillRect(x+ins,y,leg,hh);ctx.fillRect(x+ww-ins-leg,y,leg,hh);
+      const TL=tableLegs(o);ctx.fillStyle='#a8987f';TL.xs.forEach(lx=>ctx.fillRect(x+(lx-TL.leg/2)*sc,y,TL.leg*sc,hh));
       ctx.fillStyle='#b9ab95';ctx.fillRect(x,y,ww,top);ctx.restore();
       if(ww>30&&hh>14){ctx.fillStyle='#5f574b';ctx.font=`${fs*0.75}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.label,x+ww/2,y+top+(hh-top)/2);ctx.textBaseline='alphabetic';}
       return;
