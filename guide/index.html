@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; media-src 'self'; script-src 'sha256-Gl1XAqNMiQNx+4M3AAt7NprJCCkDUcMGQujF36RkBEk='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; media-src 'self'; script-src 'sha256-Pm1n+Q4EG7WLljtLth4t/mxoG1PmQG7uJlbu3hsogW0='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 시뮬레이터 사용법 | gallery MEOT</title>
 <meta name="description" content="벽 만들기부터 작품 걸기, 높이·간격 맞추기, 전시장 둘러보기, 설치 도면 뽑기까지. 전시 시뮬레이터를 순서대로 따라 해 보세요.">
 <meta property="og:type" content="article">
@@ -48,6 +48,10 @@ figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px so
 figure.wide{margin:14px 0 6px}
 ol.do figure.shot{margin:10px 0 18px}
 figure.shot img{border-radius:8px}
+.clip-box{position:relative;cursor:pointer}
+.clip-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:0;border-radius:50%;background:rgba(21,21,21,.72);cursor:pointer}
+.clip-play[hidden]{display:none}
+.clip-play::after{content:"";position:absolute;left:25px;top:20px;border:12px solid transparent;border-left:20px solid #fff;border-right:0}
 video.clip{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
 figcaption{font-size:13px;color:var(--muted);margin-top:5px}
 .faq{margin:56px 0 0}
@@ -183,6 +187,23 @@ footer a{color:var(--muted)}
 
   <footer>전시 시뮬레이터 · made by <a href="/">gallery MEOT</a> · 예시 그림은 저작권이 끝난 명화예요.</footer>
 </div>
-<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video.clip').forEach(v=>{v.pause();v.removeAttribute('autoplay');v.controls=true;});</script>
+<script>
+/* 짧은 동영상: 보일 때 저절로 재생. 휴대폰이 자동 재생을 막으면(절전 모드·앱 안 브라우저) ▶ 버튼을 띄우고, 화면을 한 번 누르면 재생 */
+(()=>{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[...document.querySelectorAll('video.clip')],seen=new Set();
+  const go=v=>{const p=v.play();if(p)p.catch(e=>{if(e.name!=='AbortError')v._b.hidden=false;});};
+  vs.forEach(v=>{
+    v.removeAttribute('autoplay');v.muted=true;
+    const box=document.createElement('div'),b=document.createElement('button');box.className='clip-box';b.className='clip-play';b.type='button';b.setAttribute('aria-label','재생');
+    v.before(box);box.append(v,b);v._b=b;b.hidden=!still;if(still)v.pause();
+    v.addEventListener('playing',()=>{b.hidden=true;});
+    box.addEventListener('click',e=>{e.stopPropagation();if(v.paused){v._off=false;go(v);}else{v._off=true;v.pause();b.hidden=false;}});
+  });
+  if(still)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){seen.add(v);if(!v._off)go(v);}else{seen.delete(v);v.pause();}}),{threshold:.25});
+  vs.forEach(v=>io.observe(v));
+  document.addEventListener('click',()=>seen.forEach(v=>{if(v.paused&&!v._off)go(v);}));
+})();
+</script>
 </body>
 </html>
