@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-0WnN/S3kiDiH0h1f7zAzBWm3T3x2JGvN2bkeYuMpVtg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
-<meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 무료, 가입 없음.">
+<meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT">
-<meta property="og:description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 무료, 가입 없음.">
+<meta property="og:description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:url" content="https://gallery-meot.github.io/exhibition-simulator/">
 <meta property="og:image" content="https://gallery-meot.github.io/exhibition-simulator/og.png">
 <meta property="og:image:width" content="1200">
@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn.ghost{border-color:transparent;background:transparent}
+a.btn{color:inherit;text-decoration:none;display:inline-block}
 .btn.ghost:hover:not(:disabled){background:#ece9e2;border-color:transparent}
 .btn.danger{color:var(--danger)}
 .btn.sm{padding:4px 8px;font-size:12px}
@@ -329,10 +330,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
   #moreBtn{display:inline-block;font-size:17px;padding:4px 10px}
   #undoBtn,#redoBtn{padding:6px 8px}
   #undoBtn .lbl,#redoBtn .lbl{display:none}
-  .topbar>.meta-in,.topbar>.spacer,.topbar>.vsep,.topbar>#newBtn,.topbar>#openBtn,.topbar>#saveBtn,.topbar>.menu,.topbar>#langBtn,.topbar>.save-status{display:none}
+  .topbar>.meta-in,.topbar>.spacer,.topbar>.vsep,.topbar>#newBtn,.topbar>#openBtn,.topbar>#saveBtn,.topbar>.menu,.topbar>#helpBtn,.topbar>#langBtn,.topbar>.save-status{display:none}
   .topbar.open{box-shadow:0 14px 30px rgba(30,25,15,.18)}
   .topbar.open>.meta-in{display:block;width:calc(50% - 4px);order:5;border-color:var(--line);background:#fff}
-  .topbar.open>#newBtn,.topbar.open>#openBtn,.topbar.open>#saveBtn,.topbar.open>.menu,.topbar.open>#langBtn{display:inline-block;order:6;flex:1 1 30%}
+  .topbar.open>#newBtn,.topbar.open>#openBtn,.topbar.open>#saveBtn,.topbar.open>.menu,.topbar.open>#helpBtn,.topbar.open>#langBtn{display:inline-block;order:6;flex:1 1 30%;text-align:center}
   .topbar.open>.menu>.btn{width:100%}
   .topbar.open>.save-status{display:block;order:7;width:100%;text-align:right;margin:0}
   /* 메뉴를 안 열어도 저장 상태가 보이게: 제목 아래 작게 */
@@ -446,6 +447,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
       <label class="menu-opt"><input type="checkbox" id="optExpNums"> <span data-en="Number works in exported images">내보내기 그림에 작품 번호</span></label>
     </div>
   </div>
+  <a class="btn ghost" id="helpBtn" href="guide/" target="_blank" rel="noopener" title="새 창에서 사용법을 열어요" data-en-title="Opens the how-to guide (Korean) in a new tab" data-en="How to use">사용법</a>
   <button class="btn ghost" id="langBtn"></button>
   <span class="save-status" id="saveStatus"></span>
 </header>

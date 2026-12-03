@@ -1,7 +1,7 @@
 # Exhibition Simulator · 전시 시뮬레이터
 
-Plan your artwork layout on real wall dimensions — free, no sign-up, right in your browser.
-실제 벽 치수에 맞춰 작품을 미리 걸어 보세요. 무료이고, 가입 없이 브라우저에서 바로 씁니다.
+Plan your artwork layout on real wall dimensions — free and easy for anyone, right in your browser.
+실제 벽 치수에 맞춰 작품을 미리 걸어 보세요. 누구나 쉽게, 무료로 브라우저에서 바로 씁니다.
 
 **→ [Open the simulator / 바로 쓰기](https://gallery-meot.github.io/exhibition-simulator/)**
 
@@ -22,13 +22,15 @@ Plan your artwork layout on real wall dimensions — free, no sign-up, right in 
 - **Install plan** — print it or save it as a PDF for the venue or your team.
 
 ### Privacy
-- No account, no server. Everything runs in your browser.
-- Your photos never leave your device. Exhibitions are saved in this browser only.
+- Signing in is optional. If you don't sign in, exhibitions and photos are saved in this browser only.
+- If you sign in with Google or Kakao, your exhibitions and photos are saved to your account so you can continue on another device.
 
 ### How to use
 1. Open the link above on a computer or phone.
 2. Make your walls, add artworks (photo or blank canvas), and drag them into place.
 3. Switch to 3D to look around, then export the install plan.
+
+Step-by-step guide with short videos (Korean): [사용법](https://gallery-meot.github.io/exhibition-simulator/guide/)
 
 ---
 
@@ -43,13 +45,15 @@ Plan your artwork layout on real wall dimensions — free, no sign-up, right in 
 - **설치 도면** — 인쇄하거나 PDF로 받아 전시 공간이나 함께하는 사람에게 보여 줄 수 있습니다.
 
 ### 개인정보
-- 가입도, 서버도 없습니다. 모든 것이 브라우저 안에서 돌아갑니다.
-- 사진은 기기 밖으로 나가지 않습니다. 전시는 이 브라우저에만 저장됩니다.
+- 로그인은 선택입니다. 로그인하지 않으면 전시와 사진은 이 브라우저에만 저장됩니다.
+- 구글이나 카카오로 로그인하면 전시와 사진이 계정에 저장되어, 다른 기기에서 이어서 작업할 수 있습니다.
 
 ### 쓰는 법
 1. 위 링크를 컴퓨터나 휴대폰에서 엽니다.
 2. 벽을 만들고, 작품(사진 또는 빈 캔버스)을 넣어 끌어다 놓습니다.
 3. 3D로 둘러본 뒤 설치 도면을 내보냅니다.
+
+짧은 영상과 함께 차근차근 보려면: [사용법](https://gallery-meot.github.io/exhibition-simulator/guide/)
 
 ---
 
