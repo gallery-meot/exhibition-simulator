@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-d5xwH1M/kO+oWu/NSGtKOtuiVgZamDqvSDJ3t5HrMeA=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-sGBP+G1bOpVq74E9PAxYIlSQZszdaUwMQirMm60HAJQ=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -433,6 +433,7 @@ a.brand{color:inherit;text-decoration:none}
   <input id="projTitle" class="meta-in" placeholder="전시 제목 입력" aria-label="전시 제목" data-en-ph="Exhibition title" data-en-aria="Exhibition title">
   <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
   <div class="spacer"></div>
+  <button class="btn" id="sendBtn" hidden title="보고 있는 화면을 그림으로 보내요" data-en-title="Send what you see as an image" data-en="Send image">이미지 보내기</button>
   <button class="btn ghost" id="undoBtn" title="되돌리기 (Ctrl+Z)" data-en-title="Undo (Ctrl+Z)" data-en="↶ &lt;span class=lbl&gt;Undo&lt;/span&gt;">↶ <span class="lbl">되돌리기</span></button>
   <button class="btn ghost" id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" data-en-title="Redo (Ctrl+Shift+Z)" data-en="↷ &lt;span class=lbl&gt;Redo&lt;/span&gt;">↷ <span class="lbl">다시</span></button>
   <button class="btn ghost" id="moreBtn" aria-label="메뉴" data-en-aria="Menu" aria-expanded="false">☰</button>
@@ -1904,8 +1905,7 @@ async function exportWallPNG(){
   await ensureImages();const w=activeWall();const c=wallCanvas(w,3600);
   c.toBlob(b=>download(`${safeName(S.title)}_${safeName(w.name)}.png`,b),'image/png');
 }
-async function exportElevPNG(){
-  await ensureImages();
+function elevCanvas(){
   const sum=S.walls.reduce((s,w)=>s+w.width,0),maxH=Math.max(...S.walls.map(w=>w.height));
   const sc=Math.min(3,7000/sum);const fs=Math.max(14,Math.min(36,sum*sc/110));const gap=fs*5,ml=fs*4,mt=fs*6,mb=fs*3.2;
   const c=document.createElement('canvas');c.width=Math.ceil(sum*sc+gap*(S.walls.length-1)+ml+50);c.height=Math.ceil(maxH*sc+mt+mb);
@@ -1915,6 +1915,10 @@ async function exportElevPNG(){
   let x=ml;
   S.walls.forEach(w=>{const oy=mt+(maxH-w.height)*sc;ctx.fillStyle='#1e2124';ctx.font=`600 ${fs}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='left';ctx.fillText(`${w.name} (${dimM(w.width)})`,x,oy-fs*0.9);drawWall(ctx,w,x,oy,sc,fs);x+=w.width*sc+gap;});
   drawCredit(ctx,c,fs*0.85);
+  return c;
+}
+async function exportElevPNG(){
+  await ensureImages();const c=elevCanvas();
   c.toBlob(b=>download(`${safeName(S.title)}_${TR('전체벽','all-walls')}.png`,b),'image/png');
 }
 function rowsFor(w){
@@ -2409,7 +2413,37 @@ function click3D(e){
 }
 $('#mode3d').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&V3.renderer){setMode3D(b.dataset.m);$('#walkPad').hidden=V3.mode!=='walk';}});
 $('#reset3d').onclick=()=>{reset3DView();draw3D();};
-$('#png3d').onclick=()=>{if(!V3.renderer)return;draw3D();const src=V3.renderer.domElement,c=document.createElement('canvas');c.width=src.width;c.height=src.height;const ctx=c.getContext('2d');ctx.drawImage(src,0,0);const fs=Math.max(12,Math.round(c.width/90));ctx.save();ctx.font=`${fs}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.75)';const tw=ctx.measureText(CREDIT_TXT).width;ctx.fillRect(c.width-tw-fs*1.6,c.height-fs*2.2,tw+fs*1.6,fs*2.2);ctx.fillStyle='#55595f';ctx.fillText(CREDIT_TXT,c.width-fs*0.8,c.height-fs*0.7);ctx.restore();c.toBlob(b=>{if(b)download(`${safeName(S.title)}_3D_${today()}.png`,b);});};
+function canvas3D(){if(!V3.renderer)return null;draw3D();const src=V3.renderer.domElement,c=document.createElement('canvas');c.width=src.width;c.height=src.height;const ctx=c.getContext('2d');ctx.drawImage(src,0,0);const fs=Math.max(12,Math.round(c.width/90));ctx.save();ctx.font=`${fs}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.75)';const tw=ctx.measureText(CREDIT_TXT).width;ctx.fillRect(c.width-tw-fs*1.6,c.height-fs*2.2,tw+fs*1.6,fs*2.2);ctx.fillStyle='#55595f';ctx.fillText(CREDIT_TXT,c.width-fs*0.8,c.height-fs*0.7);ctx.restore();return c;}
+const name3D=()=>`${safeName(S.title)}_3D_${today()}.png`;
+$('#png3d').onclick=()=>{const c=canvas3D();if(c)c.toBlob(b=>{if(b)download(name3D(),b);});};
+
+/* 이미지 보내기: 폰 공유창(카카오톡 등)으로 그림 파일을 바로 보냄. 파일 공유가 되는 폰에서만 단추가 보임 */
+const CAN_SEND=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]});}catch(e){return false;}})();
+let sendReady=null,sendBusy=false;
+async function sendImage(make,again,fallback){
+  if(sendBusy)return;sendBusy=true;
+  const second=!!sendReady;let f=sendReady;sendReady=null;
+  try{
+    f=f||await make();if(!f)return;
+    await navigator.share({files:[f]});
+  }catch(e){
+    if(e.name==='AbortError')return;
+    // 그림을 만드는 동안 누른 효력이 끝나면, 만든 그림을 들고 한 번 더 누르기를 기다림
+    if(f&&e.name==='NotAllowedError'&&!second){sendReady=f;again();}
+    else if(f)fallback(f);
+  }finally{sendBusy=false;}
+}
+async function makeSendImage(){
+  const d3=U.view==='3d'&&V3.renderer;let c,name;
+  if(d3){c=canvas3D();name=name3D();}
+  else{await ensureImages();
+    if(U.view==='wall'){const w=activeWall();c=wallCanvas(w,2400);name=`${safeName(S.title)}_${safeName(w.name)}.png`;}
+    else{c=elevCanvas();name=`${safeName(S.title)}_${TR('전체벽','all-walls')}.png`;}}
+  const b=await new Promise(r=>c.toBlob(r,'image/png'));return b?new File([b],name,{type:'image/png'}):null;
+}
+$('#sendBtn').hidden=!CAN_SEND;
+$('#sendBtn').onclick=()=>sendImage(makeSendImage,()=>toast(TR('그림이 준비됐어요. 한 번 더 눌러 주세요','Image ready. Tap once more'),5000),f=>download(f.name,f));
+document.addEventListener('pointerdown',e=>{if(sendReady&&!e.target.closest('#sendBtn'))sendReady=null;},true);
 window.addEventListener('keydown',e=>{
   if(U.view!=='3d'||M||PM||e.ctrlKey||e.metaKey||e.altKey)return;
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable)return;
