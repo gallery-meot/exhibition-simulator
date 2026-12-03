@@ -428,6 +428,8 @@ a.brand{color:inherit;text-decoration:none}
   .wz-plan svg{height:150px}
   .wz-shapes{grid-template-columns:repeat(2,1fr)}
 }
+/* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드(DeX)에서 공유창이 깨져 보임 */
+@media(min-width:901px){#sendBtn{display:none}}
 </style>
 </head>
 <body>
