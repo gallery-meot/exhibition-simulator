@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-sGBP+G1bOpVq74E9PAxYIlSQZszdaUwMQirMm60HAJQ=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-Tz8+jala78MMT1HDZZDC6JlJ6PEtB2O79pe+hEcHALw=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -433,7 +433,7 @@ a.brand{color:inherit;text-decoration:none}
   <input id="projTitle" class="meta-in" placeholder="전시 제목 입력" aria-label="전시 제목" data-en-ph="Exhibition title" data-en-aria="Exhibition title">
   <span class="save-status" id="saveStatus" role="status" aria-live="polite"></span>
   <div class="spacer"></div>
-  <button class="btn" id="sendBtn" hidden title="보고 있는 화면을 그림으로 보내요" data-en-title="Send what you see as an image" data-en="Send image">이미지 보내기</button>
+  <button class="btn" id="sendBtn" hidden title="보고 있는 화면을 그림으로 공유해요" data-en-title="Share what you see as an image" data-en="Share image">이미지 공유</button>
   <button class="btn ghost" id="undoBtn" title="되돌리기 (Ctrl+Z)" data-en-title="Undo (Ctrl+Z)" data-en="↶ &lt;span class=lbl&gt;Undo&lt;/span&gt;">↶ <span class="lbl">되돌리기</span></button>
   <button class="btn ghost" id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" data-en-title="Redo (Ctrl+Shift+Z)" data-en="↷ &lt;span class=lbl&gt;Redo&lt;/span&gt;">↷ <span class="lbl">다시</span></button>
   <button class="btn ghost" id="moreBtn" aria-label="메뉴" data-en-aria="Menu" aria-expanded="false">☰</button>
@@ -2417,7 +2417,7 @@ function canvas3D(){if(!V3.renderer)return null;draw3D();const src=V3.renderer.d
 const name3D=()=>`${safeName(S.title)}_3D_${today()}.png`;
 $('#png3d').onclick=()=>{const c=canvas3D();if(c)c.toBlob(b=>{if(b)download(name3D(),b);});};
 
-/* 이미지 보내기: 폰 공유창(카카오톡 등)으로 그림 파일을 바로 보냄. 파일 공유가 되는 폰에서만 단추가 보임 */
+/* 이미지 공유: 폰 공유창(카카오톡 등)으로 그림 파일을 바로 보냄. 파일 공유가 되는 폰에서만 단추가 보임 */
 const CAN_SEND=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]});}catch(e){return false;}})();
 let sendReady=null,sendBusy=false;
 async function sendImage(make,again,fallback){
