@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-PID77bWAKVb/+fxv+sXw4Ar792zoUR48m28Yp4nNe+A=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-0WnN/S3kiDiH0h1f7zAzBWm3T3x2JGvN2bkeYuMpVtg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 무료, 가입 없음.">
 <meta property="og:type" content="website">
@@ -99,7 +99,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 .stage.elev{padding-top:72px}
 .stage.off{display:none}
 [hidden]{display:none!important}
-#three{position:absolute;inset:0;overflow:hidden;background:#e9e6e0}
+#three{position:absolute;inset:0;overflow:hidden;background:#f4f5f6}
 #three canvas{display:block;touch-action:none;cursor:grab}
 #three canvas:active{cursor:grabbing}
 .three-msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
@@ -343,7 +343,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
   /* 가운데 벽이 화면을 채움 */
   .layout{display:flex;flex-direction:column;flex:1;min-height:0}
   .center{flex:1;min-height:0}
-  .layout>.library,.layout>.inspector{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom));max-height:64%;border:0;border-top:1px solid var(--line-strong);
+  .layout>.library,.layout>.inspector{position:fixed;left:0;right:0;bottom:calc(56px + 22px + env(safe-area-inset-bottom));max-height:64%;border:0;border-top:1px solid var(--line-strong);
     border-radius:14px 14px 0 0;box-shadow:0 -14px 36px rgba(30,25,15,.18);z-index:25;transform:translateY(110%);transition:transform .22s ease;visibility:hidden;padding-top:0}
   .layout.no-lib .library,.layout.no-insp .inspector{display:flex}
   .layout.no-insp .inspector{display:block}
@@ -363,7 +363,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
   .canvas{touch-action:pan-x pan-y}
   .stage{padding:34px 16px 40px 44px;gap:36px}
   .wall.bg-edit{touch-action:none}
-  .credit{padding:3px 0;font-size:10px}
+  /* 크레딧 줄 높이를 22px로 고정 (아래 시트 위치 계산에 씀) */
+  .credit{padding:3px 0;font-size:10px;height:22px;line-height:15px;white-space:nowrap;overflow:hidden}
+  .credit .tip{margin-left:8px}.credit .tip2{margin-left:6px}
   /* 아래 탭 */
   .mtabs{display:flex;flex:none;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--panel);border-top:1px solid var(--line);position:relative;z-index:26}
   .mtabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--muted);position:relative}
@@ -374,6 +376,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
   .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
   .modal-body{grid-template-columns:1fr}
   .modal-back{padding:8px}
+  /* 폰: 브라우저 아래 막대에 버튼이 가리지 않게 실제 보이는 높이로 */
+  .modal{max-height:calc(100dvh - 16px)}
   /* 3D 걷기 단추 */
   .walkpad{position:absolute;right:12px;bottom:14px;display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:6px;z-index:3;user-select:none;-webkit-user-select:none}
   .walkpad[hidden]{display:none!important}
@@ -2143,7 +2147,7 @@ function init3D(host){
   r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
   host.appendChild(r.domElement);V3.renderer=r;
   V3.tip=el('div','three-tip');V3.tip.hidden=true;host.appendChild(V3.tip);
-  const sc=new THREE.Scene();sc.background=new THREE.Color('#e9e6e0');V3.scene=sc;
+  const sc=new THREE.Scene();sc.background=new THREE.Color('#f4f5f6');V3.scene=sc;
   V3.cam=new THREE.PerspectiveCamera(50,1,1,300000);
   sc.add(new THREE.HemisphereLight(0xffffff,0xbdb8b0,1.0));
   const dl=new THREE.DirectionalLight(0xffffff,0.3);dl.position.set(300,1000,600);sc.add(dl);
