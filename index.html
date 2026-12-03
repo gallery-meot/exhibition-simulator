@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-Tz8+jala78MMT1HDZZDC6JlJ6PEtB2O79pe+hEcHALw=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-q5gMu0PS1YLy1IjFLbLOKdCCC93D0+QSZeBbZPKF31A=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -68,6 +68,7 @@ a.brand{color:inherit;text-decoration:none}
 .menu-list button small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
 .menu-list button:hover{background:#f3f0ea}
 .menu-sep{height:1px;background:var(--line);margin:6px 4px}
+.rot-row{align-items:center;margin-bottom:10px}.rot-in{display:inline-flex;align-items:center;gap:3px;font-size:13px}.rot-in input{width:58px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:right}
 .menu-opt{display:flex;align-items:center;gap:7px;margin-top:4px;padding:9px 10px 5px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);cursor:pointer}
 .marquee{position:absolute;border:1.5px dashed #fff;outline:1px solid rgba(20,30,35,.55);background:rgba(255,255,255,.14);pointer-events:none;z-index:8}
 
@@ -188,7 +189,9 @@ a.brand{color:inherit;text-decoration:none}
   background:
     linear-gradient(#b9ab95,#a8987f) top/100% var(--top) no-repeat,
     linear-gradient(to right,#9f907a,#b3a48d) calc(var(--inset)) 0/var(--leg) 100% no-repeat,
-    linear-gradient(to right,#9f907a,#b3a48d) calc(100% - var(--inset)) 0/var(--leg) 100% no-repeat;
+    linear-gradient(to right,#9f907a,#b3a48d) calc(100% - var(--inset)) 0/var(--leg) 100% no-repeat,
+    linear-gradient(to right,#9f907a,#b3a48d) var(--l1,-99px) 0/var(--leg) 100% no-repeat,
+    linear-gradient(to right,#9f907a,#b3a48d) var(--l2,-99px) 0/var(--leg) 100% no-repeat;
   filter:drop-shadow(0 5px 5px rgba(0,0,0,.22))}
 .obs.window{background:linear-gradient(135deg,rgba(170,200,215,.55),rgba(220,235,240,.55));border-color:rgba(90,120,135,.6)}
 .dim{position:absolute;pointer-events:none;z-index:8}
@@ -642,22 +645,41 @@ const undoStack=[],redoStack=[];
 const outerW=a=>a.w+2*(a.frame||0);
 const outerH=a=>a.h+2*(a.frame||0);
 const rectA=a=>({x:a.x,y:a.fy,w:outerW(a),h:outerH(a)});
-const rectO=o=>({x:o.x,y:o.fy,w:o.w,h:o.h});
+const rectO=o=>{if((o.type==='table'||o.type==='pedestal')&&rotOf(o)){const fw=footOf(o).w;return {x:o.x+(o.w-fw)/2,y:o.fy,w:fw,h:o.h};}return {x:o.x,y:o.fy,w:o.w,h:o.h};}; // 돌린 가구는 정면에서 보이는 폭으로
+/* 정면에서 본 테이블 다리 4개의 가운데 위치 (보이는 폭 왼쪽 끝에서 cm), 다리 굵기 */
+function tableLegs(o){const leg=Math.max(1.5,Math.min(5,o.w/12)),ins=Math.min(5,o.w/12),d=furnD(o),t=rotOf(o)*Math.PI/180,fw=rectO(o).w;
+  const lx=o.w/2-ins-leg/2,lz=Math.max(0,d/2-ins-leg/2),xs=[];[-1,1].forEach(a=>[-1,1].forEach(b=>xs.push(fw/2+a*lx*Math.cos(t)+b*lz*Math.sin(t))));return {xs:xs.sort((p,q)=>p-q),leg};}
 const wallById=id=>S.walls.find(w=>w.id===id);
 const activeWall=()=>wallById(U.activeWallId)||S.walls[0];
 const artsOn=wid=>S.artworks.filter(a=>a.wallId===wid);
 const obsOn=wid=>S.obstacles.filter(o=>o.wallId===wid);
+function rotFurn(o,by){if(!canRot(o))return;if(Date.now()-(rotFurn.t||0)>800)record();rotFurn.t=Date.now();o.rot=normRot((o.rot||0)+by);renderAll();saveSoon();}
 /* 새 전시대·테이블 자리: 같은 벽 앞 가구와 안 겹치는 곳을 가운데부터 찾음 (벽에서 3m 안). 개수 제한 없음, 빈자리 없으면 false */
 const furnD=o=>o.type==='table'?(o.d??60):(o.type==='pedestal'&&o.shape==='round')?o.w:(o.d??30);
+const canRot=o=>o.type==='table'||(o.type==='pedestal'&&o.shape!=='round');
+const rotOf=o=>canRot(o)?(o.rot||0):0;
+const normRot=v=>{v=((Math.round(v)%360)+360)%360;return v>180?v-360:v;};
+/* 돌린 가구가 바닥에서 차지하는 가로·깊이 (위에서 본 상자) */
+const footOf=o=>{const d=furnD(o),t=rotOf(o)*Math.PI/180,c=Math.abs(Math.cos(t)),sn=Math.abs(Math.sin(t));return {w:o.w*c+d*sn,d:o.w*sn+d*c};};
 function spotFurn(o,w){
-  const G=20,others=obsOn(w.id).filter(q=>q.type==='table'||q.type==='pedestal').map(q=>({x:q.x,off:q.off??50,w:q.w,d:furnD(q)}));
-  const d=furnD(o),maxX=Math.max(0,w.width-o.w),mid=maxX/2;
-  const free=(x,off)=>others.every(q=>x+o.w+G<=q.x||q.x+q.w+G<=x||off+d+G<=q.off||q.off+q.d+G<=off);
+  const G=20,others=obsOn(w.id).filter(q=>q.type==='table'||q.type==='pedestal').map(q=>{const f=footOf(q);return {cx:q.x+q.w/2,cz:(q.off??50)+furnD(q)/2,w:f.w,d:f.d};});
+  const d=furnD(o),f=footOf(o),maxX=Math.max(0,w.width-o.w),mid=maxX/2;
+  const free=(x,off)=>{const cx=x+o.w/2,cz=off+d/2;return others.every(q=>Math.abs(cx-q.cx)>=(f.w+q.w)/2+G||Math.abs(cz-q.cz)>=(f.d+q.d)/2+G);};
   for(let off=50;off+d<=300||off===50;off+=10){
     for(let k=0;k<=Math.ceil(maxX/10);k++){for(const sg of k?[1,-1]:[1]){const x=mid+sg*k*10;if(x<0||x>maxX)continue;
       if(free(x,off)){o.x=r1(x);o.off=off;return true;}}}
   }
   o.off=50;return false;
+}
+/* 벽 장애물(창문·콘센트 등) 하나 더: 벽 안의 빈자리를 같은 높이 오른쪽 → 왼쪽 → 위·아래 줄 순서로 찾음. 없으면 false */
+function spotObs(o,w){
+  const G=10,e=0.2,qs=obsOn(w.id).filter(q=>q.type!=='table'&&q.type!=='pedestal').map(rectO),x0=o.x,ys=[o.fy];
+  if(o.fy>0)for(let k=1;k*(o.h+G)<=w.height;k++)ys.push(o.fy+k*(o.h+G),o.fy-k*(o.h+G)); // 문·기둥은 바닥에만
+  const xs=[x0,0,w.width-o.w,...qs.flatMap(q=>[q.x+q.w+G,q.x-o.w-G])].filter(x=>x>=-0.01&&x+o.w<=w.width+0.01)
+    .sort((p,q)=>(p<x0)-(q<x0)||Math.abs(p-x0)-Math.abs(q-x0));
+  for(const y of ys){if(y<0||y+o.h>w.height+0.01)continue;
+    for(const x of xs)if(qs.every(q=>x>=q.x+q.w+G-e||x+o.w<=q.x-G+e||y>=q.y+q.h+G-e||y+o.h<=q.y-G+e)){o.x=r1(Math.max(0,x));o.fy=r1(y);return true;}}
+  return false;
 }
 const artById=id=>S.artworks.find(a=>a.id===id);
 const obsById=id=>S.obstacles.find(o=>o.id===id);
@@ -739,7 +761,7 @@ function cleanProject(st,imgs){
     const r={...o};Object.keys(r).forEach(k=>{const v=r[k];if(v!==null&&typeof v==='object')delete r[k];});
     Object.assign(r,{id:nid(o.id,'o'),wallId:ref(o.wallId),label:str(o.label,OBSTACLES[o.type].name,200),
       shape:o.shape==='round'?'round':'square',w:num(o.w,50,1,100000),h:num(o.h,50,1,100000),x:num(o.x,0),fy:num(o.fy,0),
-      d:o.d==null?undefined:num(o.d,30,1,100000),off:o.off==null?undefined:num(o.off,50,0,100000)});
+      d:o.d==null?undefined:num(o.d,30,1,100000),off:o.off==null?undefined:num(o.off,50,0,100000),rot:o.rot==null?undefined:normRot(num(o.rot,0,-360,360))});
     return r;
   }).filter(o=>o.wallId);
   return{state:out,images};
@@ -1423,7 +1445,7 @@ function bindCapPicker(id,targets){
 function buildObs(o,w,sc){
   const d=el('div','obs '+o.type+(o.type==='pedestal'?' '+(o.shape||'square'):''),esc(o.label));d.dataset.id=o.id;
   posEl(d,rectO(o),w,sc);
-  if(o.type==='table'){d.style.setProperty('--top',Math.max(2,Math.min(4,o.h/6))*sc+'px');d.style.setProperty('--leg',Math.max(1.5,Math.min(5,o.w/12))*sc+'px');d.style.setProperty('--inset',Math.min(5,o.w/12)*sc+'px');}
+  if(o.type==='table'){const L=tableLegs(o);d.style.setProperty('--top',Math.max(2,Math.min(4,o.h/6))*sc+'px');d.style.setProperty('--leg',L.leg*sc+'px');d.style.setProperty('--inset',Math.max(0,L.xs[0]-L.leg/2)*sc+'px');if(rotOf(o)){d.style.setProperty('--l1',(L.xs[1]-L.leg/2)*sc+'px');d.style.setProperty('--l2',(L.xs[2]-L.leg/2)*sc+'px');}}
   if(o.w*sc<30||o.h*sc<14)d.textContent='';
   if(sel.kind==='obs'&&sel.ids.includes(o.id))d.classList.add('sel');
   d.title=o.label;
@@ -1673,16 +1695,22 @@ function inspObs(o){
   ${(o.type==='pedestal'&&o.shape!=='round')||o.type==='table'?`<label class="field"><span>${TR('깊이','Depth')}</span>${unitInput('oD',fmtL(o.d??30),{min:1})}</label>`:''}
   ${o.type==='pedestal'||o.type==='table'?`<label class="field"><span>${TR('벽에서 띄운 거리 (3D)','Distance from wall (3D)')}</span>${unitInput('oOff',fmtL(o.off??50),{min:0})}</label>${o.shape==='round'&&o.type==='pedestal'?'<span></span>':''}`:''}
   <label class="field"><span>${TR('벽 왼쪽 끝 → 왼쪽','Wall left edge → left')}</span>${unitInput('oX',fmtL(o.x))}</label><label class="field"><span>${TR('바닥 → 아래','Floor → bottom')}</span>${unitInput('oFy',fmtL(o.fy))}</label></div>
+  ${canRot(o)?`<span class="m-label">${TR('돌리기 (위에서 볼 때 시계 방향)','Rotate (clockwise from above)')}</span><div class="btn-row rot-row"><button class="btn sm" data-rot="-15" title="${TR('반시계 방향으로 15° (3D에서 Shift+R)','15° counter-clockwise (Shift+R in 3D)')}">↺ 15°</button><label class="rot-in"><input id="oRot" type="number" step="5" value="${rotOf(o)}" aria-label="${TR('돌린 각도','Rotation')}">°</label><button class="btn sm" data-rot="15" title="${TR('시계 방향으로 15° (3D에서 R)','15° clockwise (R in 3D)')}">↻ 15°</button><button class="btn sm" data-rot="90">90°</button></div>`:''}
   <p class="note">${EN?(o.type==='table'?`A table standing in front of the wall (${fmtL(o.w)} × ${fmtL(o.d??60)} × ${fmtL(o.h)}${UL()} high). Drawn as top and legs seen from the front; works it hides get a red outline.`:o.type==='pedestal'?`A pedestal standing in front of the wall (${o.shape==='round'?`Ø ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × ${fmtL(o.h)}${UL()} high). Drawn as seen from the front; works it hides get a red outline.`:'Works that overlap an obstacle get a red outline.'):(o.type==='table'?`벽 앞에 놓는 테이블이에요 (${fmtL(o.w)} × ${fmtL(o.d??60)} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 상판과 다리로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려줘요.`:o.type==='pedestal'?`벽 앞에 놓는 전시대예요 (${o.shape==='round'?`지름 ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 모습으로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려줘요.`:'작품이 장애물과 겹치면 빨간 테두리로 알려줘요.')}</p></div>
   <div class="sec"><div class="btn-row"><button class="btn sm" id="oDup" title="${TR('같은 크기로 옆에 하나 더 놓아요','Adds another one of the same size next to it')}">${o.type==='etc'?TR('하나 더 추가','Add another'):(EN?'Add '+OBSTACLES[o.type].name.toLowerCase():OBSTACLES[o.type].name+' 추가')}</button><button class="btn sm danger" id="oDel">${TR('삭제','Delete')}</button></div></div>`;
   bindText('oLabel',()=>o.label,v=>o.label=v);
+  insp.querySelectorAll('[data-rot]').forEach(b=>b.addEventListener('click',()=>rotFurn(o,Number(b.dataset.rot))));
+  const ri=document.getElementById('oRot');if(ri)ri.addEventListener('change',()=>{const v=parseFloat(ri.value);if(!Number.isFinite(v)){renderInspector();return;}record();o.rot=normRot(v);renderAll();saveSoon();});
   bindNum('oW',v=>o.w=r1(v),{min:1});bindNum('oH',v=>o.h=r1(v),{min:1});bindNum('oX',v=>o.x=r1(v));bindNum('oFy',v=>o.fy=r1(v));
   $('#oType').addEventListener('change',e=>{record();o.type=e.target.value;const t=OBSTACLES[o.type];
     if(t.d&&(o.d==null||t.shape&&!o.shape)){if(t.shape)o.shape=t.shape;o.d=t.d;o.w=t.w;o.h=t.h;o.fy=0;if(o.label==='기타'||o.label==='Other'||Object.values(OBSTACLES).some(v=>v.name===o.label))o.label=t.name;}
     renderAll();saveSoon();});
   bindNum('oD',v=>o.d=r1(v),{min:1});bindNum('oOff',v=>o.off=r1(v),{min:0});
   const shp=$('#oShape');if(shp)shp.addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||b.dataset.sh===o.shape)return;record();o.shape=b.dataset.sh;if(o.shape==='round')o.d=o.w;renderAll();saveSoon();});
-  $('#oDup').onclick=()=>{record();const c={...o,id:uid('o'),x:r1(o.x+o.w+10)};if(c.type==='table'||c.type==='pedestal'){const cw=S.walls.find(x=>x.id===o.wallId);if(cw&&!spotFurn(c,cw))toast(TR('빈자리가 없어 겹쳐 놓았어요. 끌어서 옮겨 주세요','No free spot, so it overlaps. Drag it into place'));}S.obstacles.push(c);setSel('obs',[c.id]);renderAll();saveSoon();};
+  $('#oDup').onclick=()=>{const c={...o,id:uid('o')};
+    if(c.type==='table'||c.type==='pedestal'){if(w&&!spotFurn(c,w)){c.x=r1(clamp(o.x+o.w+10,0,Math.max(0,w.width-o.w)));toast(TR('빈자리가 없어 겹쳐 놓았어요. 끌어서 옮겨 주세요','No free spot, so it overlaps. Drag it into place'));}}
+    else if(w&&!spotObs(c,w)){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}
+    record();S.obstacles.push(c);setSel('obs',[c.id]);renderAll();saveSoon();};
   $('#oDel').onclick=()=>{record();S.obstacles=S.obstacles.filter(x=>x!==o);setSel(null);renderAll();saveSoon();};
 }
 function inspWall(w){
@@ -1833,7 +1861,7 @@ function drawWall(ctx,w,ox,oy,sc,fs){
   const pedestals=[];
   obsOn(w.id).forEach(o=>{
     const x=ox+o.x*sc,y=oy+(H-o.fy-o.h)*sc,ww=o.w*sc,hh=o.h*sc;
-    if(o.type==='pedestal'||o.type==='table'){pedestals.push({o,x,y,ww,hh});return;}
+    if(o.type==='pedestal'||o.type==='table'){const r=rectO(o);pedestals.push({o,x:ox+r.x*sc,y,ww:r.w*sc,hh});return;}
     ctx.save();ctx.fillStyle=o.type==='window'?'rgba(190,215,228,.7)':'rgba(200,192,178,.55)';ctx.fillRect(x,y,ww,hh);
     ctx.beginPath();ctx.rect(x,y,ww,hh);ctx.clip();ctx.strokeStyle='rgba(110,102,88,.35)';ctx.lineWidth=1;
     for(let d=-hh;d<ww;d+=10){ctx.beginPath();ctx.moveTo(x+d,y+hh);ctx.lineTo(x+d+hh,y);ctx.stroke();}
@@ -1865,7 +1893,7 @@ function drawWall(ctx,w,ox,oy,sc,fs){
     if(o.type==='table'){
       const top=Math.max(2,Math.min(4,o.h/6))*sc,leg=Math.max(1.5,Math.min(5,o.w/12))*sc,ins=Math.min(5,o.w/12)*sc;
       ctx.save();ctx.shadowColor='rgba(0,0,0,.22)';ctx.shadowBlur=6;ctx.shadowOffsetY=3;
-      ctx.fillStyle='#a8987f';ctx.fillRect(x+ins,y,leg,hh);ctx.fillRect(x+ww-ins-leg,y,leg,hh);
+      const TL=tableLegs(o);ctx.fillStyle='#a8987f';TL.xs.forEach(lx=>ctx.fillRect(x+(lx-TL.leg/2)*sc,y,TL.leg*sc,hh));
       ctx.fillStyle='#b9ab95';ctx.fillRect(x,y,ww,top);ctx.restore();
       if(ww>30&&hh>14){ctx.fillStyle='#5f574b';ctx.font=`${fs*0.75}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.label,x+ww/2,y+top+(hh-top)/2);ctx.textBaseline='alphabetic';}
       return;
@@ -2120,7 +2148,8 @@ document.addEventListener('keydown',e=>{
   }
   if(typing)return;
   if(e.key==='Escape'){setSel(null);renderAll();return;}
-  if(U.view==='3d'&&e.key!=='Delete'&&e.key!=='Backspace')return; // 3D에선 지우기만 — 방향키·WASD는 걷기에 씀
+  if((e.key==='r'||e.key==='R')&&!e.altKey&&sel.kind==='obs'){const fs=sel.ids.map(obsById).filter(o=>o&&canRot(o));if(fs.length){e.preventDefault();fs.forEach((o,i)=>{if(i)rotFurn.t=Date.now();rotFurn(o,e.shiftKey?-15:15);});return;}}
+  if(U.view==='3d'&&e.key!=='Delete'&&e.key!=='Backspace')return; // 3D에선 지우기·돌리기만 — 방향키·WASD는 걷기에 씀
   const pool=sel.kind==='art'?S.artworks:sel.kind==='obs'?S.obstacles:null;
   if(!pool)return;
   const items=pool.filter(x=>sel.ids.includes(x.id)&&x.wallId);
@@ -2220,7 +2249,7 @@ function build3D(){
   const grow=(x,z)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z);};
   PW.forEach(pw=>{const L=pw.w.width,ex=pw.p[0]+pw.d[0]*L,ez=pw.p[1]+pw.d[1]*L;
     grow(pw.p[0],pw.p[1]);grow(ex,ez);grow(pw.p[0]+pw.n[0]*300,pw.p[1]+pw.n[1]*300);grow(ex+pw.n[0]*300,ez+pw.n[1]*300);maxH=Math.max(maxH,pw.w.height);
-    obsOn(pw.w.id).forEach(o=>{if(o.type!=='table'&&o.type!=='pedestal')return;const far=(o.off??50)+(o.type==='table'?(o.d??60):o.d??o.w)+20;grow(pw.p[0]+pw.d[0]*o.x+pw.n[0]*far,pw.p[1]+pw.d[1]*o.x+pw.n[1]*far);});}); // 멀리 띄운 가구도 바닥 위에
+    obsOn(pw.w.id).forEach(o=>{if(o.type!=='table'&&o.type!=='pedestal')return;const far=(o.off??50)+Math.max(o.w,furnD(o))+20;grow(pw.p[0]+pw.d[0]*o.x+pw.n[0]*far,pw.p[1]+pw.d[1]*o.x+pw.n[1]*far);});}); // 멀리 띄운 가구도 바닥 위에
   x0-=WALL_T;x1+=WALL_T;z0-=WALL_T;z1+=WALL_T;
   V3.bounds={cx:(x0+x1)/2,cz:(z0+z1)/2,size:Math.max(x1-x0,z1-z0),maxH};
   const F=FLOOR(),fim=F.img&&IMG_CACHE[F.img];let fmat=lamb(F.color);
@@ -2265,7 +2294,7 @@ function build3D(){
 }
 function furn3D(g,pw,o,data,hl){
   const off=o.off??50,cx=o.x+o.w/2,F=V3.furn[o.id]={pw,d:o.type==='table'?(o.d??60):(o.type==='pedestal'&&o.shape==='round')?o.w:(o.d??30),parts:[]};
-  const keep=(obj,y)=>F.parts.push({obj,y}); // 3D에서 끌 때 같이 옮길 덩어리와 높이
+  const keep=(obj,y)=>{obj.rotation.y-=rotOf(o)*Math.PI/180;F.parts.push({obj,y});}; // 3D에서 끌 때 같이 옮길 덩어리와 높이 (돌린 각도 포함)
   if(hl){ // 선택하면 놓인 자리 바닥에 테두리 색을 깔아 보여줌
     const round=o.type==='pedestal'&&o.shape==='round',d=o.type==='table'?(o.d??60):round?o.w:(o.d??30);
     const f=new THREE.Mesh(round?new THREE.CircleGeometry(o.w/2+5,48):new THREE.PlaneGeometry(o.w+10,d+10),new THREE.MeshBasicMaterial({color:hl}));
@@ -2335,8 +2364,8 @@ function setMode3D(m){
 }
 function setHint3D(){
   $('#hint3d').innerHTML=V3.mode==='walk'
-    ?TR('드래그로 둘러보기 · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 <kbd>↑</kbd><kbd>↓</kbd> 이동 · <kbd>←</kbd><kbd>→</kbd> 돌기 · <kbd>Shift</kbd> 빨리 · 휠 앞뒤 · 작품 클릭 = 정보, 더블클릭 = 그 벽 편집 · 전시대·테이블은 끌어서 옮기기','Drag to look around · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>←</kbd><kbd>→</kbd> turn · <kbd>Shift</kbd> faster · wheel forward/back · click a work = info, double-click = edit that wall · drag a pedestal or table to move it')
-    :TR('드래그로 돌리기 · 오른쪽 드래그(또는 <kbd>Shift</kbd>+드래그) 옮기기 · 휠 확대/축소 · 위 벽 탭을 누르면 그 벽 앞으로 · 작품 클릭 = 정보, 더블클릭 = 그 벽 편집 · 전시대·테이블은 끌어서 옮기기','Drag to orbit · right-drag (or <kbd>Shift</kbd>+drag) to pan · wheel to zoom · click a wall tab above to face it · click a work = info, double-click = edit that wall · drag a pedestal or table to move it');
+    ?TR('드래그로 둘러보기 · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 <kbd>↑</kbd><kbd>↓</kbd> 이동 · <kbd>←</kbd><kbd>→</kbd> 돌기 · <kbd>Shift</kbd> 빨리 · 휠 앞뒤 · 작품 클릭 = 정보, 더블클릭 = 그 벽 편집 · 전시대·테이블은 끌어서 옮기기, <kbd>R</kbd> 돌리기','Drag to look around · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd> move · <kbd>←</kbd><kbd>→</kbd> turn · <kbd>Shift</kbd> faster · wheel forward/back · click a work = info, double-click = edit that wall · drag a pedestal or table to move it, <kbd>R</kbd> to rotate')
+    :TR('드래그로 돌리기 · 오른쪽 드래그(또는 <kbd>Shift</kbd>+드래그) 옮기기 · 휠 확대/축소 · 위 벽 탭을 누르면 그 벽 앞으로 · 작품 클릭 = 정보, 더블클릭 = 그 벽 편집 · 전시대·테이블은 끌어서 옮기기, <kbd>R</kbd> 돌리기','Drag to orbit · right-drag (or <kbd>Shift</kbd>+drag) to pan · wheel to zoom · click a wall tab above to face it · click a work = info, double-click = edit that wall · drag a pedestal or table to move it, <kbd>R</kbd> to rotate');
 }
 function hit3D(e){
   const cv=V3.renderer.domElement,r=cv.getBoundingClientRect();
@@ -2355,7 +2384,7 @@ function furnAt(e){
   const o=obsById(h.object.userData.obsId);if(!o||(o.type!=='table'&&o.type!=='pedestal'))return null;
   return {o,wallId:h.object.userData.wallId,y:h.point.y};
 }
-function moveFurn3D(o){const F=V3.furn&&V3.furn[o.id];if(!F)return;const cx=o.x+o.w/2,off=(o.off??50)+F.d/2;F.parts.forEach(q=>put3(q.obj,F.pw,cx,q.y,off));}
+function moveFurn3D(o){const F=V3.furn&&V3.furn[o.id];if(!F)return;const cx=o.x+o.w/2,off=(o.off??50)+F.d/2;F.parts.forEach(q=>{put3(q.obj,F.pw,cx,q.y,off);q.obj.rotation.y-=rotOf(o)*Math.PI/180;});}
 function bind3DInput(cv){
   let drag=null;
   cv.addEventListener('contextmenu',e=>e.preventDefault());
