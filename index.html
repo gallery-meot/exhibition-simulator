@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-iF9xDkt7OZpkf20GTeENV4zywDfeggQCVpS75cXujgM=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-6hPGJm3GGBJGGvKQWz+pjscH6887UZwapVduG6Uk/kg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -1050,8 +1050,9 @@ const queue=[];
 async function handleFiles(files,placement){
   const list=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name));
   if(!list.length){toast(FORMAT_MSG());return;}
+  let at=placement; // 놓은 자리에는 첫 장만, 나머지는 그 벽의 빈자리에
   for(const f of list){
-    try{const r=await loadAndResize(f);queue.push({name:f.name.replace(/\.[^.]+$/,''),...r,placement});}
+    try{const r=await loadAndResize(f);queue.push({name:f.name.replace(/\.[^.]+$/,''),...r,placement:at});if(at)at={wallId:at.wallId};}
     catch(e){toast(f.name+' — '+FORMAT_MSG());}
   }
   openNext();
@@ -1179,7 +1180,7 @@ function confirmModal(place){
       sizeType:M.type,sizeNo:M.type==='C'?'':M.no,w:r1(w),h:r1(h),frame:M.frame,frameColor:M.frameColor,fit:M.fit,rot:0,wallId:null,x:0,fy:0,
       canvasColor:M.canvasColor,canvasText:M.canvasText,showSize:M.showSize};
     S.artworks.push(a);
-    if(place){const p=M.item.placement;const wall=(p&&wallById(p.wallId))||activeWall();placeArt(a,wall,p?.cx,p?.cy);U.activeWallId=wall.id;}
+    if(place){const p=M.item.placement;const wall=(p&&wallById(p.wallId))||activeWall();if(!placeArt(a,wall,p?.cx,p?.cy)){a.wallId=null;toast(TR('벽에 빈자리가 없어 목록에 넣음','No room on the wall. Added to the list'));}U.activeWallId=wall.id;}
     setSel('art',[a.id]);
   }else{
     const a=artById(M.artId);
@@ -1192,7 +1193,9 @@ function confirmModal(place){
   }
   closeModal();renderAll();saveSoon();openNext();
 }
-$('#mClose').onclick=()=>{closeModal();queue.length=0;};
+/* 닫아도 남은 사진은 이어서 — 사진을 잃지 않게 */
+function dismissModal(){closeModal();openNext();}
+$('#mClose').onclick=dismissModal;
 
 /* 작품 시각 요소 (벽 & 미리보기 공용) */
 function artVisual(a,sc){
@@ -1222,16 +1225,19 @@ function placeArt(a,wall,cx,cy){
   a.wallId=wall.id;const ow=outerW(a),oh=outerH(a);
   if(cx==null){
     a.fy=r2(Math.max(0,S.eyeLine-oh/2));
-    // 기존 작품과 겹치지 않는 자리 찾기: 가운데 → 오른쪽 빈 곳 → 왼쪽 빈 곳
+    // 기존 작품과 겹치지 않는 자리 찾기: 가운데 → 작품 옆 빈 곳 (간격 20cm, 좁으면 10·5cm). 없으면 가운데에 두고 false
     const others=artsOn(wall.id).filter(b=>b!==a).map(rectA);
-    const free=x=>x>=0&&x+ow<=wall.width&&!others.some(o=>overlap({x,y:a.fy,w:ow,h:oh},o));
-    let x=(wall.width-ow)/2;
-    if(!free(x)&&others.length){
-      const right=Math.max(...others.map(o=>o.x+o.w))+20,left=Math.min(...others.map(o=>o.x))-20-ow;
-      if(free(right))x=right;else if(free(left))x=left;
+    const free=x=>x>=-.05&&x+ow<=wall.width+.05&&!others.some(o=>overlap({x,y:a.fy,w:ow,h:oh},o));
+    const mid=(wall.width-ow)/2;let x=others.length&&!free(mid)?null:mid;
+    if(x===null)for(const g of [20,10,5]){
+      const c=others.map(o=>o.x+o.w+g).sort((p,q)=>p-q).concat(others.map(o=>o.x-g-ow).sort((p,q)=>q-p)).filter(v=>free(v)&&!others.some(o=>overlap({x:v-g+.1,y:a.fy,w:ow+2*g-.2,h:oh},o)));
+      if(c.length){x=c[0];break;}
     }
-    a.x=r1(x);}
-  else{a.x=snapV(cx-ow/2);a.fy=snapV(Math.max(0,cy-oh/2));}
+    a.x=r1(x===null?mid:x);return x!==null;
+  }
+  // 놓은 자리가 벽 끝에 걸리면 벽 안으로
+  const keep=(v,max)=>max>0?Math.min(Math.max(0,v),max):v;
+  a.x=r2(keep(snapV(cx-ow/2),wall.width-ow));a.fy=r2(keep(snapV(cy-oh/2),wall.height-oh));return true;
 }
 function selArtsOnOneWall(){
   const list=sel.kind==='art'?sel.ids.map(artById).filter(a=>a&&a.wallId):[];
@@ -2146,7 +2152,7 @@ let lastNudge=0;
 document.addEventListener('keydown',e=>{
   const t=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable;
   if(WZ.open){if(e.key==='Escape')wzClose();return;}
-  if(M){if(e.key==='Escape')closeModal();return;}
+  if(M){if(e.key==='Escape')dismissModal();return;}
   if(PM){if(e.key==='Escape')closeProjects();return;}
   if(U.bgEdit&&e.key==='Escape'){U.bgEdit=null;renderAll();return;}
   if((e.ctrlKey||e.metaKey)&&!typing){
