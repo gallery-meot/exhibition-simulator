@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-q7Q58BkXZ6rMQi9p23X0Wmnmjij1MhVDjVCA8ZZU2eg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-jAl/FF/8bP5VD1ZxtCWh+ae4IZ9GRXHRfgc5GvxrFWM=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -470,7 +470,7 @@ a.brand{color:inherit;text-decoration:none}
 .sec.shut>h4{margin-bottom:8px}.sec.shut>h4::after{content:"⌄"}.sec.shut>*:not(h4){display:none}
 .chk-body{padding:16px 20px;overflow:auto}
 .chk-r{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:6px 0}
-.chk-r .lib-thumb{width:40px;height:40px;object-fit:cover;border-radius:4px}.chk-w{width:40px;height:26px;border:1px solid var(--line-strong);background:#f6f4ef}
+.chk-r .lib-thumb{width:40px;height:40px;object-fit:cover;border-radius:4px}.chk-w{width:40px;height:26px;border:1px solid var(--line-strong);background:#fff}
 .chk-r>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .start .layout{--lw:0px}.start .library{display:none}
 .start .center>.toolbar,.start .zoombar,.start .rx,.start .ry,.start #projTitle,.start .topbar .menu,.start #undoBtn:disabled,.start #redoBtn:disabled,.start .topbar .vsep{display:none}
@@ -657,7 +657,7 @@ const OBSTACLES={
  table:{name:TR('테이블','Table'),w:120,h:75,fy:0,d:60},
  etc:{name:TR('기타','Other'),w:50,h:50,fy:100}
 };
-const WALL_COLORS=['#f6f4ef','#ffffff','#ece9e2','#d9d4ca','#c9cfc9','#3f4a4e','#2a2a2a','#6e2f2f'];
+const WALL_COLORS=['#ffffff','#f6f4ef','#ece9e2','#d9d4ca','#c9cfc9','#3f4a4e','#2a2a2a','#6e2f2f'];
 const CANVAS_COLORS=['#ffffff','#f3efe6','#e9e4d8','#d6d0c4','#2a2a2a'];
 const FLOOR_COLORS=['#6f6c68','#3a3835','#b8b2a7','#e4e0d8','#a47b52','#6b4a2f'];
 const FLOOR_DEF=()=>({color:'#6f6c68',img:null,tile:60});
@@ -701,7 +701,7 @@ function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('sh
 // 인치는 미국 영어(en-US, 지역 없는 en)일 때만. 나머지는 cm
 const INCH_DEFAULT=EN&&/^en(-US)?$/i.test(navigator.language||'');
 const unitNow=()=>{try{return S.unit;}catch(e){return INCH_DEFAULT?'in':'cm';}};
-function newWall(n,h){const d=unitNow()==='in'?304.8:300;return {id:uid('w'),name:TR('벽 ','Wall ')+n,width:d,height:h||d,color:'#f6f4ef',wGuess:true};}
+function newWall(n,h){const d=unitNow()==='in'?304.8:300;return {id:uid('w'),name:TR('벽 ','Wall ')+n,width:d,height:h||d,color:'#ffffff',wGuess:true};}
 function defaultState(){
   const inch=INCH_DEFAULT,d=inch?304.8:300;
   return {version:1,unit:inch?'in':'cm',title:'',artist:'',eyeLine:inch?144.78:145,snap:inch?1.27:5,grid:false,showDims:true,showLabels:true,exportNums:true,
@@ -2923,7 +2923,7 @@ const WZ_SHAPES=[['line',1],['L',2],['U',3],['free',1]];
 const WZ_MAX={w:100000,h:10000,walls:200}; // 불러오기 정리(cleanProject)와 같은 한도
 const wzName=k=>({line:TR('일자','Straight'),L:TR('ㄱ자','L-shape'),U:TR('ㄷ자','U-shape'),box:TR('ㅁ자','Four walls'),free:TR('직접 만들기','Custom')})[k];
 const wzDef=()=>S.unit==='in'?304.8:300;
-function wzBlank(){const w=S.walls[0];return S.walls.length===1&&!S.artworks.some(a=>a.wallId)&&!S.obstacles.length&&!w.bg&&w.name===TR('벽 ','Wall ')+'1'&&w.color==='#f6f4ef'&&Math.abs(w.width-wzDef())<0.5&&Math.abs(w.height-wzDef())<0.5;}
+function wzBlank(){const w=S.walls[0];return S.walls.length===1&&!S.artworks.some(a=>a.wallId)&&!S.obstacles.length&&!w.bg&&w.name===TR('벽 ','Wall ')+'1'&&(w.color==='#ffffff'||w.color==='#f6f4ef')&&Math.abs(w.width-wzDef())<0.5&&Math.abs(w.height-wzDef())<0.5;}
 /* 길이 글자 → cm. cm일 때는 557, 557cm, 5.57m, 5m 57cm 모두 받는다 */
 function wzParse(str){
   const t=String(str??'').trim().toLowerCase().replace(/,/g,'.');
@@ -3019,7 +3019,7 @@ function wzApply(){
   if(rep&&!blank){const hung=S.artworks.filter(a=>a.wallId).length;
     if(!confirm(EN?`Replace all ${S.walls.length} current walls?${hung?`\n${hung} hung work${hung>1?'s go':' goes'} back to unplaced.`:''}\nYou can undo this.`:`기존 벽 ${S.walls.length}개를 모두 바꿀까요?${hung?`\n걸려 있던 작품 ${hung}점은 미배치로 돌아가요.`:''}\n되돌리기로 취소할 수 있어요.`))return;}
   record();
-  const color=S.walls[S.walls.length-1]?.color||'#f6f4ef',h=r1(clamp(WZ.height,50,10000));
+  const color=S.walls[S.walls.length-1]?.color||'#ffffff',h=r1(clamp(WZ.height,50,10000));
   const nw=WZ.rows.map((r,i)=>{const w={id:uid('w'),name:TR('벽 ','Wall ')+(from+i+1),width:r1(clamp(r.width,30,100000)),height:h,color,turn:(rep&&i===0)?90:r.turn,gap:(rep&&i===0)?0:r1(clamp(r.gap||0,0,WZ_MAX.w))};if(!WZ.hTouched)w.hGuess=true;return w;});
   if(rep){S.artworks.forEach(a=>{a.wallId=null;});S.obstacles=[];S.walls=nw;}else S.walls.push(...nw);
   U.activeWallId=nw[0].id;U.view='wall';U.zoom=1;U.bgEdit=null;setSel(null);
