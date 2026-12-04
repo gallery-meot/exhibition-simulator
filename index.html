@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-+webwRBTek98yfbruSmV1zGA0wqGoUrYV2N3/Ec/Hlg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-q7Q58BkXZ6rMQi9p23X0Wmnmjij1MhVDjVCA8ZZU2eg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -381,7 +381,7 @@ a.brand{color:inherit;text-decoration:none}
   .mtabs button.on{color:var(--accent);font-weight:700}
   .mtabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
   .mtabs .dot{position:absolute;top:8px;left:calc(50% + 10px);width:7px;height:7px;border-radius:50%;background:var(--dim)}
-  .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
+  .toast{bottom:auto;top:calc(166px + env(safe-area-inset-top))}
   .modal-body{grid-template-columns:1fr}
   .modal-back{padding:8px}
   /* 폰: 브라우저 아래 막대에 버튼이 가리지 않게 실제 보이는 높이로 */
@@ -430,6 +430,7 @@ a.brand{color:inherit;text-decoration:none}
   .wz-shapes{grid-template-columns:repeat(2,1fr)}
 }
 /* 쉬운 걸기 */
+#wallTabs:not(:has(>:nth-child(2)))>*{display:none}
 .cvwrap{flex:1;min-height:0;min-width:0;position:relative;display:flex}
 .cvwrap>.canvas{min-width:0}
 .sz-in{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -484,6 +485,8 @@ a.brand{color:inherit;text-decoration:none}
   .wallchip{left:8px;top:6px}.wallchip input{font-size:16px;width:56px}
   .lib-meta .sz-in input{font-size:16px;width:58px;border-color:var(--line);background:#fff}
 }
+@media(min-width:901px) and (max-width:1200px){.lib-meta em{display:none}}
+@media(max-width:900px) and (max-height:500px){.szcard:not([hidden]){display:flex;align-items:center;padding:6px 10px}.szcard select,.szcard .sz-t span{display:none}.szcard .sz-r:first-of-type,.szcard .sz-r:has(.sz-in){flex:1}.szcard .btn,.szcard input{min-height:34px}}
 /* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드·펼친 폴드에서 공유창이 깨져 보임 */
 @media(min-width:600px){#sendBtn{display:none}}
 </style>
@@ -530,7 +533,7 @@ a.brand{color:inherit;text-decoration:none}
     <div class="sheet-head"><b data-en="Artworks">작품</b><button class="btn ghost" data-close-sheet aria-label="닫기" data-en-aria="Close">✕</button></div>
     <div class="lib-head"><h2 data-en="Artworks">작품</h2><span class="lib-count" id="libCount"></span></div>
     <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 사이즈만으로 걸어 봐요" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
-    <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 여기나 벽에 끌어다 놓아도 돼요</div>
+    <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 끌어다 놓아도 돼요</div>
     <div class="seg" id="libFilter" style="align-self:flex-start">
       <button data-f="all" data-en="All">전체</button><button data-f="unplaced" data-en="Not hung">안 건 작품</button><button data-f="placed" data-en="Hung">건 작품</button>
     </div>
@@ -1170,9 +1173,20 @@ function hangOn(w,news){
 function findHo(w,h){const L=Math.max(w,h),m=Math.min(w,h);for(const t of ['F','P','M','S'])for(const n in SIZES[t]){const q=SIZES[t][n];if(Math.abs(q[0]-L)<.15&&Math.abs(q[1]-m)<.15)return [t,n];}return null;}
 const photoRatio=a=>a.imageId&&a.iw&&a.ih?((a.rot||0)%180?a.ih/a.iw:a.iw/a.ih):null;
 /* 크기를 바꿔도 작품 중심은 그대로. 나란히 걸린 벽이면 줄을 다시 맞춤 */
-function resizeArt(a,fn){const w=a.wallId&&wallById(a.wallId),row=w&&isRow(w),cx=a.x+outerW(a)/2,cy=centerH(a);fn();if(!w)return;
+function resizeArt(a,fn){const w=a.wallId&&wallById(a.wallId),row=w&&isRow(w),cx=a.x+outerW(a)/2,cy=centerH(a),old=rectA(a),had=w&&touching(a,w);fn();if(!w)return;
   if(row){layRow(w,artsOn(w.id).sort(byX));return;}
-  a.x=r1(cx-outerW(a)/2);a.fy=r2(cy-outerH(a)/2);}
+  a.x=r1(cx-outerW(a)/2);a.fy=r2(clamp(cy-outerH(a)/2,0,Math.max(0,w.height-outerH(a))));if(!had)makeRoom(a,w,old);else a.x=r1(clamp(a.x,0,Math.max(0,w.width-outerW(a))));}
+const touching=(a,w)=>{const p=rectA(a);return artsOn(w.id).some(b=>{if(b===a)return false;const q=rectA(b);return p.x<q.x+q.w-.2&&q.x<p.x+p.w-.2&&p.y<q.y+q.h-.2&&q.y<p.y+p.h-.2;});};
+/* 손으로 배치한 벽: 커진 작품이 옆 작품을 덮으면 양옆을 그만큼 비켜 준다. 벽에 다 못 들어가면 그대로 두고 겹침 표시 */
+function makeRoom(a,w,old){
+  const os=artsOn(w.id).filter(b=>b!==a),xs=os.map(b=>b.x),d=(outerW(a)-old.w)/2;
+  if(touching(a,w))os.forEach(b=>{if(b.x>=old.x+old.w-.5)b.x=r1(b.x+d);else if(b.x+outerW(b)<=old.x+.5)b.x=r1(b.x-d);});
+  const all=[a,...os],lo=Math.min(...all.map(b=>b.x)),hi=Math.max(...all.map(b=>b.x+outerW(b))),span=hi-lo;
+  if(lo>=0&&hi<=w.width)return;
+  growWall(w,span+ROW_GAP*2);
+  if(span<=w.width){const m=Math.min(ROW_GAP,(w.width-span)/2),s=lo<0?m-lo:hi>w.width?w.width-m-hi:0;if(s)all.forEach(b=>{b.x=r1(b.x+s);});}
+  else{os.forEach((b,i)=>{b.x=xs[i];});a.x=r1(clamp(a.x,0,Math.max(0,w.width-outerW(a))));}
+}
 function setSize(a,w,h,ho,noRec){
   const r=photoRatio(a);
   if(a.guess&&r&&((r<.97&&w>h*1.03)||(r>1.03&&h>w*1.03))){[w,h]=[h,w];if(!ho)toast(r<1?TR('세로 사진이라 세로로 맞춤','Set to portrait to match the photo'):TR('가로 사진이라 가로로 맞춤','Set to landscape to match the photo'));}
@@ -1240,22 +1254,22 @@ function placeCard(){
   c.classList.toggle('dock',!els.length);c.style.left=c.style.top='';if(!els.length)return;
   const L=Math.min(...els.map(r=>r.left)),R=Math.max(...els.map(r=>r.right)),T=Math.min(...els.map(r=>r.top)),B=Math.max(...els.map(r=>r.bottom)),w=c.offsetWidth,h=c.offsetHeight;
   let y=B-box.top+14;if(y+h>box.height-8)y=T-box.top-h-30;if(y<8)y=box.height-h-8;
-  c.style.left=clamp((L+R)/2-box.left-w/2,8,Math.max(8,box.width-w-8))+'px';c.style.top=Math.max(8,y)+'px';
+  c.style.left=clamp((L+R)/2-box.left-w/2,8,Math.max(8,box.width-w-8))+'px';c.style.top=clamp(y,8,Math.max(8,box.height-h-8))+'px';
 }
 /* PC: 크기 확인 전 작품은 모서리를 끌어 크기를 어림잡는다. 비율과 중심은 그대로 */
 function cornerDrag(e,a,w,sc,wallEl){
   if(e.button!==0)return;e.preventDefault();e.stopPropagation();
-  const r=wallEl.getBoundingClientRect(),cx=a.x+outerW(a)/2,cy=centerH(a),ratio=a.w/a.h,row=isRow(w),f=a.frame||0;let on=false,raf=0;
+  const r=wallEl.getBoundingClientRect(),cx=a.x+outerW(a)/2,cy=centerH(a),ratio=a.w/a.h,row=isRow(w),old=rectA(a),had=touching(a,w),f=a.frame||0;let on=false,raf=0;
   const mv=ev=>{
     if(!on){on=true;record();$('#szCard').classList.add('live');}
     const hw=Math.abs((ev.clientX-r.left)/sc-cx)-f,hh=Math.abs(w.height-(ev.clientY-r.top)/sc-cy)-f;
     let nw=2*Math.max(hw,hh*ratio);nw=Math.min(nw,w.width-2*f,(w.height-2*f)*ratio);
     const long=Math.max(5,Math.round(Math.max(nw,nw/ratio)));nw=ratio>=1?long:long*ratio;
-    a.w=r1(nw);a.h=r1(nw/ratio);a.x=r1(cx-outerW(a)/2);a.fy=r2(cy-outerH(a)/2);
+    a.w=r1(nw);a.h=r1(nw/ratio);a.x=r1(clamp(cx-outerW(a)/2,0,Math.max(0,w.width-outerW(a))));a.fy=r2(clamp(cy-outerH(a)/2,0,Math.max(0,w.height-outerH(a))));
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderStage();renderLibrary();});
   };
   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);cancelAnimationFrame(raf);$('#szCard').classList.remove('live');
-    if(on){if(row)layRow(w,artsOn(w.id).sort(byX));renderAll();saveSoon();}};
+    if(on){if(row)layRow(w,artsOn(w.id).sort(byX));else if(!had)makeRoom(a,w,old);renderAll();saveSoon();}};
   addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
 }
 /* ── 벽 크기 칸 (벽 위쪽) ── */
@@ -1266,9 +1280,12 @@ function renderWallChip(){
   c.innerHTML=`<b>${TR('벽 크기','Wall size')}</b><span class="sz-in"><label>${TR('가로','W')} <input type="text" inputmode="decimal" id="wcW" value="${fmtL(w.width)}"></label> × <label>${TR('높이','H')} <input type="text" inputmode="decimal" id="wcH" value="${fmtL(w.height)}"></label> ${UL()}</span>`;
   const set=(id,f)=>{const i=$(id);i.addEventListener('focus',()=>i.select());i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur();});
     i.addEventListener('change',()=>{const v=wzParse(i.value);chipKey='';if(!(v>=30)){renderWallChip();return;}record();f(r1(Math.min(v,100000)));renderAll();saveSoon();});};
-  set('#wcW',v=>setWallW(w,v));set('#wcH',v=>{const row=isRow(w);w.height=Math.max(50,v);delete w.hGuess;if(row)layRow(w,artsOn(w.id).sort(byX));});
+  set('#wcW',v=>setWallW(w,v));set('#wcH',v=>{setWallH(w,Math.max(50,v));});
 }
-function setWallW(w,v){const row=isRow(w);w.width=v;delete w.wGuess;if(row)layRow(w,artsOn(w.id).sort(byX));}
+function setWallH(w,v){const row=isRow(w);w.height=v;delete w.hGuess;const as=artsOn(w.id).sort(byX);if(row)layRow(w,as);else as.forEach(a=>{if(a.fy+outerH(a)>v)a.fy=r2(Math.max(0,v-outerH(a)));});}
+function setWallW(w,v){const row=isRow(w);w.width=v;delete w.wGuess;const as=artsOn(w.id).sort(byX);if(!as.length)return;if(row){layRow(w,as);return;}
+  // 손으로 배치한 벽을 줄였으면 벽 밖으로 나간 만큼 왼쪽으로 당김
+  const over=Math.max(...as.map(a=>a.x+outerW(a)))-v,s=Math.min(over,as[0].x);if(s>0&&!obsOn(w.id).length)as.forEach(a=>{a.x=r1(a.x-s);});}
 /* 처음 화면: 아무것도 걸지 않은 빈 벽 하나 */
 const isStart=()=>!S.artworks.length&&!S.obstacles.length&&S.walls.length===1&&!S.walls[0].bg&&U.view==='wall';
 function openInsp(sec){
@@ -1458,7 +1475,7 @@ function artVisual(a,sc){
 function placeArt(a,wall,cx,cy){
   a.wallId=wall.id;const ow=outerW(a),oh=outerH(a);
   if(cx==null){
-    a.fy=r2(Math.max(0,S.eyeLine-oh/2));
+    a.fy=rowFy(a,wall);
     // 기존 작품과 겹치지 않는 자리 찾기: 가운데 → 작품 옆 빈 곳 (간격 20cm, 좁으면 10·5cm). 없으면 가운데에 두고 false
     const others=[...artsOn(wall.id).filter(b=>b!==a).map(rectA),...obsOn(wall.id).map(rectO)];
     const free=x=>x>=-.05&&x+ow<=wall.width+.05&&!others.some(o=>overlap({x,y:a.fy,w:ow,h:oh},o));
@@ -1648,7 +1665,7 @@ function buildArt(a,w,sc,num){
   posEl(d,rectA(a),w,sc);
   if(sel.kind==='art'&&sel.ids.includes(a.id))d.classList.add('sel');
   if(issues(a).length)d.classList.add('bad');
-  if(a.guess){d.classList.add('guess');d.appendChild(el('span','gz',TR('크기 확인 전','Size not set')));
+  if(a.guess){d.classList.add('guess');if(outerW(a)*sc>=38)d.appendChild(el('span','gz',outerW(a)*sc>=64?TR('크기 확인 전','Size not set'):TR('확인 전','Not set')));
     if(U.view==='wall'&&sel.ids.length<2)['nw','ne','sw','se'].forEach(k=>{const h=el('i','hd '+k);h.addEventListener('pointerdown',e=>cornerDrag(e,a,w,sc,d.parentElement));d.appendChild(h);});}
   const cb=buildCaption(a,sc);if(cb)d.appendChild(cb);
   d.title=`${a.title||UNTITLED} · ${sizeLabel(a)}`;
@@ -2031,7 +2048,7 @@ function inspWall(w){
   bindNum('cW',v=>S.caption.w=r1(v),{min:2});bindNum('cH',v=>S.caption.h=r1(v),{min:2});bindNum('cGap',v=>S.caption.gap=r1(v),{min:0});
   bindCapPicker('wCap',()=>artsOn(w.id));
   $('#wWz').onclick=()=>wzOpen(false);
-  bindNum('wW',v=>setWallW(w,r1(v)),{min:30});bindNum('wH',v=>{w.height=r1(v);delete w.hGuess;},{min:50});
+  bindNum('wW',v=>setWallW(w,r1(v)),{min:30});bindNum('wH',v=>setWallH(w,r1(v)),{min:50});
   bindNum('wTurn',v=>w.turn=clamp(r1(v),-180,180));bindNum('wGap',v=>w.gap=r1(v),{min:0});
   const ts=$('#wTurnSeg');if(ts)ts.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;record();w.turn=Number(b.dataset.t);renderAll();saveSoon();});
   const bgPick=()=>{attachTarget='bg:'+w.id;$('#attachInput').click();};
