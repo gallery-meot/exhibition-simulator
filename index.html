@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-jAl/FF/8bP5VD1ZxtCWh+ae4IZ9GRXHRfgc5GvxrFWM=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-faQJjLwXq6nSzn8aXWLgLLuOCgZcMLIwNwSZBnG6FYU=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -485,6 +485,18 @@ a.brand{color:inherit;text-decoration:none}
   .wallchip{left:8px;top:6px}.wallchip input{font-size:16px;width:56px}
   .lib-meta .sz-in input{font-size:16px;width:58px;border-color:var(--line);background:#fff}
 }
+/* 목록 ⋯: 벽에 걸기·삭제 */
+.lib-item{grid-template-columns:46px minmax(0,1fr) 26px;touch-action:pan-y;overflow:hidden}
+.lib-item>.chip{right:36px}
+.lib-more{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;align-self:stretch;padding:0;border-radius:6px;cursor:pointer}
+.lib-more:hover{color:var(--ink);background:rgba(0,0,0,.05)}
+.lib-acts{position:absolute;top:0;right:0;bottom:0;left:58px;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 6px;background:var(--panel);transform:translateX(100%);visibility:hidden;transition:transform .16s ease,visibility .16s}
+.lib-item.open>.lib-acts{transform:none;visibility:visible}
+.lib-acts .x{border:0;background:none;color:var(--muted);align-self:stretch;width:26px;padding:0;font-size:14px;cursor:pointer}
+@media(max-width:900px){.lib-item{grid-template-columns:46px minmax(0,1fr) 40px}.lib-item>.chip{right:50px}.lib-more{font-size:22px}.lib-acts .btn{min-height:42px;font-size:15px;padding:6px 16px}.lib-acts .x{width:40px;font-size:17px}}
+@media(min-width:901px){.lib-item{grid-template-columns:46px minmax(0,1fr)}.lib-more{position:absolute;top:4px;right:4px;width:26px;height:24px}.lib-item>.chip{right:34px}.lib-item .lib-title{padding-right:26px}.lib-item:has(>.chip) .lib-title{padding-right:76px}}
+@media(prefers-reduced-motion:reduce){.lib-acts{transition:none}}
+.toast.act{pointer-events:auto}.toast button{border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px 8px 12px;margin:-8px 0;cursor:pointer}
 @media(min-width:901px) and (max-width:1200px){.lib-meta em{display:none}}
 @media(max-width:900px) and (max-height:500px){.szcard:not([hidden]){display:flex;align-items:center;padding:6px 10px}.szcard select,.szcard .sz-t span{display:none}.szcard .sz-r:first-of-type,.szcard .sz-r:has(.sz-in){flex:1}.szcard .btn,.szcard input{min-height:34px}}
 /* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드·펼친 폴드에서 공유창이 깨져 보임 */
@@ -525,8 +537,8 @@ a.brand{color:inherit;text-decoration:none}
 <main class="layout">
   <aside class="outsheet" aria-label="저장·공유" data-en-aria="Save · Share">
     <div class="sheet-head"><b data-en="Save · Share">저장·공유</b><button class="btn ghost" data-close-sheet aria-label="닫기" data-en-aria="Close">✕</button></div>
-    <button class="btn primary" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
-    <button class="btn" id="outSave" data-en="Save image">이미지 저장</button>
+    <button class="btn primary" id="outSave" data-en="Save image">이미지 저장</button>
+    <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
     <button class="btn" id="outSheetBtn" data-en="Install plan (print · PDF)">배치도 인쇄 (PDF)</button>
   </aside>
   <aside class="library">
@@ -695,7 +707,7 @@ function parseLen(str){
 const lenAttr=()=>isIn()?'type="text" inputmode="decimal" data-len="1"':'type="number" data-len="1"';
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms||2200);}
+function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.remove('act');t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms||2200);}
 
 /* ───────── state ───────── */
 // 인치는 미국 영어(en-US, 지역 없는 en)일 때만. 나머지는 cm
@@ -777,12 +789,15 @@ function issues(a){
   return out;
 }
 
+/* 삭제 알림에 되돌리기 단추. 그 뒤에 다른 일을 하면 사라짐 */
+function toastUndo(msg){toast(msg,6000);const t=$('#toast'),b=el('button','',TR('되돌리기','Undo'));b.onclick=()=>undo();t.appendChild(b);t.classList.add('act');}
+function dropUndoToast(){const t=$('#toast');if(t.classList.contains('act'))t.classList.remove('show','act');}
 /* ───────── undo / redo ───────── */
 const snapshot=()=>JSON.stringify(S);
-function record(){const s=snapshot();if(undoStack[undoStack.length-1]===s)return;undoStack.push(s);if(undoStack.length>150)undoStack.shift();redoStack.length=0;updateUndo();}
+function record(){const s=snapshot();if(undoStack[undoStack.length-1]===s)return;undoStack.push(s);dropUndoToast();if(undoStack.length>150)undoStack.shift();redoStack.length=0;updateUndo();}
 function undo(){if(!undoStack.length)return;redoStack.push(snapshot());S=JSON.parse(undoStack.pop());afterHistory();}
 function redo(){if(!redoStack.length)return;undoStack.push(snapshot());S=JSON.parse(redoStack.pop());afterHistory();}
-function afterHistory(){fixState();renderAll();saveSoon();}
+function afterHistory(){dropUndoToast();fixState();renderAll();saveSoon();}
 function updateUndo(){$('#undoBtn').disabled=!undoStack.length;$('#redoBtn').disabled=!redoStack.length;}
 function fixState(){
   S.caption=Object.assign({show:true,w:10,h:6,gap:5,price:true},S.caption||{});
@@ -1812,6 +1827,31 @@ function itemPointerDown(e,kind,item,w,sc,d){
 }
 
 /* ───────── library ───────── */
+/* 폰: 안 걸린 작품이면 걸고, 벽에서 보여줌 */
+function showArt(a){
+  if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}saveSoon();toast(TR(`${activeWall().name}에 걸림 · 손가락으로 끌어 옮겨요`,`Hung on ${activeWall().name}. Drag with your finger to move it`));}
+  setSel('art',[a.id]);U.activeWallId=a.wallId;if(U.view!=='wall'){U.view='wall';U.zoom=1;}SHEET=null;applySheet();renderAll();
+}
+/* 목록 한 줄: ⋯ 또는 왼쪽으로 밀면 벽에 걸기·삭제 */
+function bindRow(li,a){
+  const open=v=>{document.querySelectorAll('#libList .open').forEach(n=>n!==li&&n.classList.remove('open'));(li.isConnected?li:$(`#libList [data-lid="${a.id}"]`)||li).classList.toggle('open',v);};
+  const acts=li.querySelector('.lib-acts');
+  li.querySelector('.lib-more').onclick=e=>{e.stopPropagation();if(!swiped)open(true);};
+  acts.addEventListener('dblclick',e=>e.stopPropagation());li.querySelector('.lib-more').addEventListener('dblclick',e=>e.stopPropagation());
+  acts.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-l]'),k=b&&b.dataset.l;if(!k||swiped)return;
+    if(k==='x'){open(false);return;}
+    if(k==='del'){record();S.artworks=S.artworks.filter(x=>x.id!==a.id);if(sel.kind==='art'&&sel.ids.includes(a.id))setSel(null);renderAll();saveSoon();toastUndo(TR('삭제됨','Deleted'));}
+    else if(a.wallId){record();a.wallId=null;if(sel.kind==='art'&&sel.ids.includes(a.id))setSel(null);renderAll();saveSoon();toast(TR('벽에서 내림','Taken off the wall'));}
+    else if(MOB())showArt(a);
+    else{record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}
+  });
+  let p=null,swiped=false;
+  li.addEventListener('pointerdown',e=>{swiped=false;p=e.pointerType==='mouse'?null:{x:e.clientX,y:e.clientY};});
+  li.addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+    if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.5){p=null;swiped=true;if(li.contains(document.activeElement))document.activeElement.blur();open(dx<0);}});
+  li.addEventListener('pointercancel',()=>{p=null;});
+  li.addEventListener('click',e=>{if(swiped){swiped=false;e.stopPropagation();e.preventDefault();}},true);
+}
 function renderLibrary(){
   const list=$('#libList');list.innerHTML='';
   const unplaced=S.artworks.filter(a=>!a.wallId).length;
@@ -1825,17 +1865,16 @@ function renderLibrary(){
   arts.forEach(a=>{
     const w=a.wallId&&wallById(a.wallId);const bad=issues(a).length>0;
     const li=el('li','lib-item'+(sel.kind==='art'&&sel.ids.includes(a.id)?' sel':''),
-      `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num${a.guess?' guess':''}">${sizeInputs(a)}<em>${a.guess?TR('확인 전','not set'):a.sizeType==='C'?'':esc(hoLabel(a.sizeType,a.sizeNo))}</em></div></div>${w&&!bad&&S.walls.length<2?'':`<span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('안 걸림','Not hung')}</span>`}`);
+      `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num${a.guess?' guess':''}">${sizeInputs(a)}<em>${a.guess?TR('확인 전','not set'):a.sizeType==='C'?'':esc(hoLabel(a.sizeType,a.sizeNo))}</em></div></div>${w&&!bad&&S.walls.length<2?'':`<span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('안 걸림','Not hung')}</span>`}<button class="lib-more" aria-label="${TR('벽에 걸기·삭제','Hang or delete')}" title="${TR('벽에 걸기·삭제','Hang or delete')}">⋯</button><div class="lib-acts"><button class="btn sm" data-l="hang">${a.wallId?TR('벽에서 내리기','Take down'):TR('벽에 걸기','Hang')}</button><button class="btn sm danger" data-l="del">${TR('삭제','Delete')}</button><button class="x" data-l="x" aria-label="${TR('닫기','Close')}">✕</button></div>`);
+    bindRow(li,a);
     {const box=li.querySelector('.sz-in');bindSize(box,a,k=>{afterSize(false);if(k){const n=guessLeft()[0],i=n&&$(`#libList [data-lid="${n.id}"] [data-sz="w"]`);if(i)i.focus();}});li.dataset.lid=a.id;
       box.addEventListener('click',e=>e.stopPropagation());box.addEventListener('dblclick',e=>e.stopPropagation());
       box.addEventListener('pointerdown',()=>{li.draggable=false;});box.addEventListener('focusout',()=>{li.draggable=true;});}
     li.draggable=true;
     li.addEventListener('dragstart',e=>{e.dataTransfer.setData('application/x-exhibit-art',a.id);e.dataTransfer.effectAllowed='move';});
     li.addEventListener('click',e=>{
-      if(MOB()&&!e.shiftKey){
-        if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}saveSoon();toast(TR(`${activeWall().name}에 걸림 · 손가락으로 끌어 옮겨요`,`Hung on ${activeWall().name}. Drag with your finger to move it`));}
-        setSel('art',[a.id]);U.activeWallId=a.wallId;if(U.view!=='wall'){U.view='wall';U.zoom=1;}SHEET=null;applySheet();renderAll();return;
-      }
+      if(li.classList.contains('open')){li.classList.remove('open');return;}
+      if(MOB()&&!e.shiftKey){showArt(a);return;}
       if(e.shiftKey&&sel.kind==='art'){const i=sel.ids.indexOf(a.id);i>=0?sel.ids.splice(i,1):sel.ids.push(a.id);}
       else setSel('art',[a.id]);
       if(a.wallId&&!e.shiftKey)U.activeWallId=a.wallId;renderAll();
@@ -1937,7 +1976,7 @@ function inspArt(a){
     if(k==='rot'){const cx=a.x+outerW(a)/2,cy=centerH(a);[a.w,a.h]=[a.h,a.w];a.rot=((a.rot||0)+90)%360;if(a.sizeType!=='C'&&a.sizeType!=='S'){}a.x=r1(cx-outerW(a)/2);a.fy=r2(cy-outerH(a)/2);}
     if(k==='dup'){const c={...a,id:uid('a'),title:a.title+TR(' (복제)',' (copy)')};if(c.wallId){c.x=r1(c.x+outerW(a)+10);}S.artworks.push(c);setSel('art',[c.id]);}
     if(k==='unplace'){a.wallId=null;}
-    if(k==='del'){S.artworks=S.artworks.filter(x=>x!==a);setSel(null);toast(TR('작품 삭제됨 · 되돌리기(Ctrl+Z) 가능','Work deleted · Ctrl+Z to undo'));}
+    if(k==='del'){S.artworks=S.artworks.filter(x=>x!==a);setSel(null);toastUndo(TR('삭제됨','Deleted'));}
     renderAll();saveSoon();
   }));
 }
@@ -1963,7 +2002,7 @@ function inspMulti(list){
   const gb=$('#iGapBtn');if(gb)gb.addEventListener('click',()=>{const g=Math.max(0,parseLen($('#iGap').value)||0);U.lastGap=g;doAlign('gap',selArtsOnOneWall(),g);});
   insp.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>{record();
     if(b.dataset.act==='unplace')list.forEach(a=>a.wallId=null);
-    if(b.dataset.act==='del'){const ids=new Set(list.map(a=>a.id));S.artworks=S.artworks.filter(a=>!ids.has(a.id));setSel(null);toast(TR('삭제됨 · 되돌리기(Ctrl+Z) 가능','Deleted · Ctrl+Z to undo'));}
+    if(b.dataset.act==='del'){const ids=new Set(list.map(a=>a.id));S.artworks=S.artworks.filter(a=>!ids.has(a.id));setSel(null);toastUndo(TR('삭제됨','Deleted'));}
     renderAll();saveSoon();}));
 }
 function inspObs(o){
