@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-oBQmrd0ebBuC8awNxsCpGrCGVy2sSRq86U+74BgOfS4=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-iF9xDkt7OZpkf20GTeENV4zywDfeggQCVpS75cXujgM=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -2568,7 +2568,7 @@ document.querySelectorAll('#walkPad [data-k]').forEach(b=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape')qp.hidden=true;});
   document.addEventListener('pointerdown',e=>{if(!qp.hidden&&!qp.contains(e.target)&&e.target!==tl)qp.hidden=true;});
 })();
-$('#langBtn').textContent=EN?'한국어':'English';
+$('#langBtn').textContent=EN?'KO':'EN';$('#langBtn').setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
 $('#langBtn').title=EN?'한국어로 보기':'View in English';
 /* 버튼 툴팁: 마우스를 올리면 뜨는 짧은 설명. 화면이 다시 그려져도 붙도록 바뀔 때마다 다시 붙임. 이미 title이 있으면 그대로 둠 */
 const TIPS=[
