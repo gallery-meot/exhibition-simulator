@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-6hPGJm3GGBJGGvKQWz+pjscH6887UZwapVduG6Uk/kg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-+webwRBTek98yfbruSmV1zGA0wqGoUrYV2N3/Ec/Hlg=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -366,7 +366,6 @@ a.brand{color:inherit;text-decoration:none}
   .toolbar{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:6px;scrollbar-width:none}
   .toolbar::-webkit-scrollbar{display:none}
   .toolbar.sub{padding:5px 8px}
-  #tb2d{flex-wrap:wrap;row-gap:4px;overflow:visible}
   .toolbar.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
   .tabs{flex:none;overflow:visible}
   .canvas{touch-action:pan-x pan-y}
@@ -382,7 +381,7 @@ a.brand{color:inherit;text-decoration:none}
   .mtabs button.on{color:var(--accent);font-weight:700}
   .mtabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
   .mtabs .dot{position:absolute;top:8px;left:calc(50% + 10px);width:7px;height:7px;border-radius:50%;background:var(--dim)}
-  .toast{bottom:calc(72px + env(safe-area-inset-bottom))}
+  .toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
   .modal-body{grid-template-columns:1fr}
   .modal-back{padding:8px}
   /* 폰: 브라우저 아래 막대에 버튼이 가리지 않게 실제 보이는 높이로 */
@@ -430,6 +429,61 @@ a.brand{color:inherit;text-decoration:none}
   .wz-plan svg{height:150px}
   .wz-shapes{grid-template-columns:repeat(2,1fr)}
 }
+/* 쉬운 걸기 */
+.cvwrap{flex:1;min-height:0;min-width:0;position:relative;display:flex}
+.cvwrap>.canvas{min-width:0}
+.sz-in{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sz-in input{width:58px;padding:5px 6px;text-align:center}
+.wallchip{position:absolute;left:12px;top:10px;z-index:11;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:12px}
+.wallchip label{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.wallchip input{padding:3px 4px;width:52px}
+.szcard{position:absolute;z-index:12;background:#fff;border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 10px 28px rgba(30,25,15,.18);padding:10px 12px;display:grid;gap:8px;width:max-content;max-width:calc(100% - 16px)}
+.szcard.off{visibility:hidden}.szcard.live{pointer-events:none}
+.szcard.dock{left:50%;bottom:14px;transform:translateX(-50%)}
+.sz-t{display:flex;align-items:baseline;gap:8px;font-size:13px}.sz-t span{font-size:11.5px;color:var(--muted)}
+.sz-r{display:flex;align-items:center;gap:6px}.sz-r select{width:auto;max-width:130px;padding:4px 6px;font-size:12px}
+.zoombar{position:absolute;right:12px;bottom:12px;z-index:10;display:flex;align-items:center;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:2px;font-size:12px;color:var(--muted)}
+.zoombar #zoomFit{border-color:transparent;background:transparent}
+#tb2d{display:none;position:absolute;right:12px;top:10px;z-index:22;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:9px;width:250px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 12px 32px rgba(30,25,15,.16);font-size:12.5px;overflow:visible}
+#tb2d.open{display:flex}
+#tb2d .hint{padding:10px 0 0;background:none}
+#tb2d label{cursor:pointer}
+.gz{position:absolute;left:0;bottom:calc(100% + 5px);font-size:10.5px;line-height:16px;padding:0 5px;border-radius:3px;background:#8a5a1c;color:#fff;white-space:nowrap;pointer-events:none}
+.art.sel>.gz{display:none}
+.hd{display:none;position:absolute;width:14px;height:14px;background:#fff;border:2px solid var(--accent);border-radius:3px;z-index:6;touch-action:none}
+.art.sel>.hd{display:block}
+.hd.nw{left:-10px;top:-10px;cursor:nwse-resize}.hd.se{right:-10px;bottom:-10px;cursor:nwse-resize}.hd.ne{right:-10px;top:-10px;cursor:nesw-resize}.hd.sw{left:-10px;bottom:-10px;cursor:nesw-resize}
+.eye-line{opacity:0}.dragging .eye-line{opacity:1}
+.lib-meta .sz-in{gap:2px}
+.lib-meta .sz-in input{width:42px;padding:2px 2px;font-size:12px;border-color:transparent;background:transparent}
+.lib-item:hover .sz-in input{border-color:var(--line);background:#fff}
+.lib-meta .sz-in input:focus{border-color:var(--accent);background:#fff}
+.lib-meta.guess .sz-in input{border:1px dashed #b98a4e;background:#fff}
+.lib-meta em{font-style:normal;margin-left:5px}.lib-meta.guess em{color:#8a5a1c}
+.wall-empty{place-items:center;padding:12px!important}
+.wall-empty>.begin{background:none;padding:0;display:grid;justify-items:center;gap:10px}
+.begin button{pointer-events:auto}.begin .btn{font-size:16px;font-weight:700;padding:14px 24px;border-radius:10px}
+.begin .lnk{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--muted);padding:8px}
+.wall.dark .begin,.wall.dark .begin .lnk{color:#ddd}
+.sec>h4{cursor:pointer;margin-bottom:10px}.sec>h4::after{content:"⌃";font-size:12px;margin-left:8px}.sec>h4>span{margin-left:auto}
+.sec.shut>h4{margin-bottom:8px}.sec.shut>h4::after{content:"⌄"}.sec.shut>*:not(h4){display:none}
+.chk-body{padding:16px 20px;overflow:auto}
+.chk-r{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:6px 0}
+.chk-r .lib-thumb{width:40px;height:40px;object-fit:cover;border-radius:4px}.chk-w{width:40px;height:26px;border:1px solid var(--line-strong);background:#f6f4ef}
+.chk-r>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.start .layout{--lw:0px}.start .library{display:none}
+.start .center>.toolbar,.start .zoombar,.start .rx,.start .ry,.start #projTitle,.start .topbar .menu,.start #undoBtn:disabled,.start #redoBtn:disabled,.start .topbar .vsep{display:none}
+.lib-item{grid-template-columns:46px 1fr;position:relative}.lib-item>.chip{position:absolute;right:8px;top:7px}.lib-item:has(>.chip) .lib-title{padding-right:48px}
+@media(max-width:900px){
+  .hd,.art.sel>.hd{display:none}.zoombar,.begin .pc,#obsBtn{display:none}
+  .start .library{display:flex}
+  .szcard.dock{left:8px;right:8px;bottom:8px;width:auto;max-width:none;transform:none}
+  .szcard .btn,.szcard select,.szcard input{min-height:40px;font-size:16px}.szcard .btn.sm{font-size:14px;padding:6px 12px}.szcard select{flex:1;max-width:none;min-width:0;font-size:14px}
+  .szcard{grid-template-columns:minmax(0,1fr)}.szcard [data-c="more"]{display:none}.szcard .btn{flex:none}
+  .szcard .sz-in{flex:1;min-width:0}.szcard .sz-in input{width:0;min-width:0;flex:1}
+  .wallchip{left:8px;top:6px}.wallchip input{font-size:16px;width:56px}
+  .lib-meta .sz-in input{font-size:16px;width:58px;border-color:var(--line);background:#fff}
+}
 /* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드·펼친 폴드에서 공유창이 깨져 보임 */
 @media(min-width:600px){#sendBtn{display:none}}
 </style>
@@ -445,16 +499,16 @@ a.brand{color:inherit;text-decoration:none}
   <button class="btn ghost" id="moreBtn" aria-label="메뉴" data-en-aria="Menu" aria-expanded="false">☰</button>
   <span class="vsep"></span>
   <button class="btn" id="newBtn" data-en="My exhibitions">내 전시</button>
-  <button class="btn primary" id="imgBtn" data-en="Save image">이미지로 저장</button>
+  <button class="btn primary" id="imgBtn" data-en="Save image" hidden>이미지로 저장</button>
   <div class="menu">
-    <button class="btn" id="exportBtn" data-en="Save · Print ▾">저장·인쇄 ▾</button>
+    <button class="btn primary" id="exportBtn" data-en="Save · Print ▾">저장·인쇄 ▾</button>
     <div class="menu-list" id="exportMenu">
-      <div class="menu-field"><label for="projArtist"><span data-en="Artist name">작가 이름</span><small data-en="Shown on saved images and the install plan">저장한 그림과 배치도에 함께 적혀요</small></label><input id="projArtist" placeholder="안 적어도 괜찮아요" aria-label="작가 이름" data-en-ph="Optional" data-en-aria="Artist name" autocomplete="off"></div>
-      <div class="menu-sep" role="separator"></div>
       <button data-exp="wallpng" data-en="This wall as an image&lt;small&gt;Saves the wall you are looking at as a picture&lt;/small&gt;">지금 벽 이미지<small>보고 있는 벽을 그림으로 받아요</small></button>
-      <button data-exp="elevpng" data-en="All walls as an image&lt;small&gt;Puts every wall on one sheet&lt;/small&gt;">모든 벽 이미지<small>벽 전체를 한 장에 담아요</small></button>
       <button data-exp="sheet" data-en="Install plan (print · PDF)&lt;small&gt;Comes with the install measurements&lt;/small&gt;">배치도 인쇄 (PDF)<small>설치할 때 쓸 치수표가 함께 나와요</small></button>
+      <button data-exp="elevpng" data-en="All walls as an image&lt;small&gt;Puts every wall on one sheet&lt;/small&gt;">모든 벽 이미지<small>벽 전체를 한 장에 담아요</small></button>
       <button data-exp="csv" data-en="Artwork list (Excel)&lt;small&gt;Artwork details and positions as a table&lt;/small&gt;">작품 목록 (엑셀)<small>작품 정보와 위치를 표로 받아요</small></button>
+      <div class="menu-sep" role="separator"></div>
+      <div class="menu-field"><label for="projArtist"><span data-en="Artist name">작가 이름</span><small data-en="Shown on saved images and the install plan">저장한 그림과 배치도에 함께 적혀요</small></label><input id="projArtist" placeholder="안 적어도 괜찮아요" aria-label="작가 이름" data-en-ph="Optional" data-en-aria="Artist name" autocomplete="off"></div>
       <label class="menu-opt"><input type="checkbox" id="optExpNums"> <span data-en="Number the works in images">그림에 작품 번호 넣기</span></label>
       <div class="menu-sep" role="separator"></div>
       <button data-exp="backup" data-en="Save backup file&lt;small&gt;To move to another computer or keep a copy&lt;/small&gt;">백업 파일 저장<small>다른 컴퓨터로 옮기거나 보관할 때 써요</small></button>
@@ -476,9 +530,9 @@ a.brand{color:inherit;text-decoration:none}
     <div class="sheet-head"><b data-en="Artworks">작품</b><button class="btn ghost" data-close-sheet aria-label="닫기" data-en-aria="Close">✕</button></div>
     <div class="lib-head"><h2 data-en="Artworks">작품</h2><span class="lib-count" id="libCount"></span></div>
     <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 사이즈만으로 걸어 봐요" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
-    <div class="dropzone" id="dropzone" data-en="Drag photos here&lt;br&gt;or drop them straight onto a wall">사진을 여기로 끌어오거나<br>벽 위에 바로 놓아도 돼요</div>
+    <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 여기나 벽에 끌어다 놓아도 돼요</div>
     <div class="seg" id="libFilter" style="align-self:flex-start">
-      <button data-f="all" data-en="All">전체</button><button data-f="unplaced" data-en="Unplaced">미배치</button><button data-f="placed" data-en="Placed">배치됨</button>
+      <button data-f="all" data-en="All">전체</button><button data-f="unplaced" data-en="Not hung">안 건 작품</button><button data-f="placed" data-en="Hung">건 작품</button>
     </div>
     <ul class="lib-list" id="libList"></ul>
   </aside>
@@ -489,7 +543,8 @@ a.brand{color:inherit;text-decoration:none}
       <div class="seg" id="viewSeg"><button data-v="wall" data-en="Wall">벽 편집</button><button data-v="elev" data-en="All walls">전체 벽</button><button data-v="3d">3D</button></div>
       <div class="tabs" id="wallTabs"></div>
       <button class="btn sm" id="addWallBtn" data-en="+ Add wall">+ 벽 추가</button>
-      <button class="btn sm" id="wzBtn" data-en="Build walls">벽 만들기</button>
+      <button class="btn sm" id="obsBtn" data-en="Doors · Furniture">문·가구</button>
+      <button class="btn sm" id="viewBtn" data-en="View ▾">보기 ▾</button>
       <button class="btn sm ghost panel-tg" id="inspToggle"></button>
     </div>
     <div class="toolbar sub" id="tb3d" hidden>
@@ -500,24 +555,28 @@ a.brand{color:inherit;text-decoration:none}
       <span class="vsep"></span>
       <span data-en="Select a wall, then change how it joins in &lt;b&gt;3D layout&lt;/b&gt; on the right">벽이 이어지는 방식은 벽을 고른 뒤 오른쪽 <b>3D 배치</b>에서 바꿔요</span>
     </div>
-    <div class="toolbar sub" id="tb2d">
+    <div class="cvwrap">
+    <div class="canvas" id="canvas"><div class="stage" id="stage"></div><div id="three" hidden></div>
+      <div class="walkpad" id="walkPad" hidden><button data-k="w" aria-label="앞으로" data-en-aria="Forward">▲</button><button data-k="arrowleft" aria-label="왼쪽으로 돌기" data-en-aria="Turn left">↺</button><button data-k="s" aria-label="뒤로" data-en-aria="Back">▼</button><button data-k="arrowright" aria-label="오른쪽으로 돌기" data-en-aria="Turn right">↻</button></div></div>
+      <div class="wallchip" id="wallChip" hidden></div>
+      <div class="szcard" id="szCard" hidden></div>
+      <div class="zoombar" id="zoomBar">
       <button class="btn sm ghost" id="zoomOut" aria-label="축소" data-en-aria="Zoom out">−</button>
       <span class="zoom-label num" id="zoomLabel">100%</span>
       <button class="btn sm ghost" id="zoomIn" aria-label="확대" data-en-aria="Zoom in">+</button>
       <button class="btn sm" id="zoomFit" data-en="Fit">화면 맞춤</button>
-      <span class="vsep"></span>
+      </div>
+    <div class="toolbar sub" id="tb2d">
       <label><input type="checkbox" id="optGrid"> <span data-en="Grid">격자</span></label>
       <label><input type="checkbox" id="optDims"> <span data-en="Dimensions">치수 표시</span></label>
       <label><input type="checkbox" id="optLabels"> <span data-en="Captions">캡션</span></label>
-      <span class="vsep"></span>
       <label><span data-en="Units">단위</span> <select id="optUnit"><option value="cm">cm</option><option value="in" data-en="inch">inch</option></select></label>
       <label title="작품을 끌 때 움직이는 간격이에요" data-en-title="How far works move when dragged"><span data-en="Snap">이동 간격</span> <select id="optSnap"></select></label>
       <label><span data-en="Center line">중심 기준선</span> <input type="text" inputmode="decimal" id="optEye" style="width:64px"> <span id="optEyeU">cm</span></label>
+      <div class="hint" id="hint2d" data-en="Drag to move · Drag on empty wall to select several (&lt;kbd&gt;Shift&lt;/kbd&gt;+click adds) · Arrow keys nudge (&lt;kbd&gt;Shift&lt;/kbd&gt; more) · &lt;kbd&gt;Alt&lt;/kbd&gt;+drag skips guides · &lt;kbd&gt;Delete&lt;/kbd&gt; take off wall · &lt;kbd&gt;Ctrl&lt;/kbd&gt;+wheel zoom">드래그로 이동 · 빈 곳을 드래그해 여러 개 선택 (<kbd>Shift</kbd>+클릭으로 추가) · 방향키로 조금씩 (<kbd>Shift</kbd> 크게) · <kbd>Alt</kbd>+드래그 정렬 가이드 끔 · <kbd>Delete</kbd> 벽에서 내리기 · <kbd>Ctrl</kbd>+휠 확대</div>
     </div>
-    <div class="canvas" id="canvas"><div class="stage" id="stage"></div><div id="three" hidden></div>
-      <div class="walkpad" id="walkPad" hidden><button data-k="w" aria-label="앞으로" data-en-aria="Forward">▲</button><button data-k="arrowleft" aria-label="왼쪽으로 돌기" data-en-aria="Turn left">↺</button><button data-k="s" aria-label="뒤로" data-en-aria="Back">▼</button><button data-k="arrowright" aria-label="오른쪽으로 돌기" data-en-aria="Turn right">↻</button></div></div>
+    </div>
     <div class="hint" id="hint3d" hidden></div>
-    <div class="hint" id="hint2d" data-en="Drag to move · Drag on empty wall to select several (&lt;kbd&gt;Shift&lt;/kbd&gt;+click adds) · Arrow keys nudge (&lt;kbd&gt;Shift&lt;/kbd&gt; more) · &lt;kbd&gt;Alt&lt;/kbd&gt;+drag skips guides · &lt;kbd&gt;Delete&lt;/kbd&gt; take off wall · &lt;kbd&gt;Ctrl&lt;/kbd&gt;+wheel zoom">드래그로 이동 · 빈 곳을 드래그해 여러 개 선택 (<kbd>Shift</kbd>+클릭으로 추가) · 방향키로 조금씩 (<kbd>Shift</kbd> 크게) · <kbd>Alt</kbd>+드래그 정렬 가이드 끔 · <kbd>Delete</kbd> 벽에서 내리기 · <kbd>Ctrl</kbd>+휠 확대</div>
   </section>
 
   <aside class="inspector" id="inspector"></aside>
@@ -525,6 +584,8 @@ a.brand{color:inherit;text-decoration:none}
 <nav class="mtabs" id="mtabs"><button data-mt="lib"><i>▦</i><span data-en="Artworks">작품</span></button><button data-mt="insp"><i>⚙</i><span id="mtInspLbl">설정</span><span class="dot" id="mtDot" hidden></span></button><button data-mt="out"><i>↗</i><span data-en="Save · Share">저장·공유</span></button></nav>
 <footer class="credit"><span><span data-en="Exhibition Simulator">전시 시뮬레이터</span> · made by <a class="home" href="../">gallery MEOT</a></span><a class="tip" id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer">☕ 커피 한 잔으로 응원하기</a><a class="tip2" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a></footer>
 <div class="qr-pop" id="qrPop" hidden role="dialog" aria-label="카카오페이 QR"><button class="btn ghost qr-x" id="qrClose" aria-label="닫기">✕</button><b>☕ 커피 한 잔으로 응원하기</b><svg viewBox="-2 -2 41 41" role="img" aria-label="카카오페이 송금 QR"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#111b33" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM25 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM35 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM34 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM36 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM36 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM27 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM0 23h1v1h-1zM1 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM0 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM3 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM0 27h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM0 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM0 30h1v1h-1zM1 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM9 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM17 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM36 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM14 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM25 36h1v1h-1zM28 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1z"/><image href="data:image/png;base64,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" x="12.60" y="15.33" width="11.80" height="6.34"/></svg><p>휴대폰 카메라로 찍으면<br>카카오페이로 보낼 수 있어요.</p></div>
+
+<div class="modal-back" id="chkModal" role="dialog" aria-modal="true"><div class="modal" style="width:min(560px,100%)"><div class="modal-head"><h3 data-en="Check sizes">크기 확인</h3><div class="spacer"></div><button class="btn ghost" id="chkX" aria-label="닫기" data-en-aria="Close">✕</button></div><div class="chk-body" id="chkBody"></div><div class="modal-foot"><button class="btn primary" id="chkGo" data-en="Make install plan">배치도 만들기</button></div></div></div>
 
 <div class="modal-back" id="sizeModal" role="dialog" aria-modal="true">
   <div class="modal">
@@ -637,10 +698,10 @@ function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('sh
 // 인치는 미국 영어(en-US, 지역 없는 en)일 때만. 나머지는 cm
 const INCH_DEFAULT=EN&&/^en(-US)?$/i.test(navigator.language||'');
 const unitNow=()=>{try{return S.unit;}catch(e){return INCH_DEFAULT?'in':'cm';}};
-function newWall(n,h){const d=unitNow()==='in'?304.8:300;return {id:uid('w'),name:TR('벽 ','Wall ')+n,width:d,height:h||d,color:'#f6f4ef'};}
+function newWall(n,h){const d=unitNow()==='in'?304.8:300;return {id:uid('w'),name:TR('벽 ','Wall ')+n,width:d,height:h||d,color:'#f6f4ef',wGuess:true};}
 function defaultState(){
   const inch=INCH_DEFAULT,d=inch?304.8:300;
-  return {version:1,unit:inch?'in':'cm',title:'',artist:'',eyeLine:inch?144.78:145,snap:inch?1.27:5,grid:true,showDims:true,showLabels:true,exportNums:true,
+  return {version:1,unit:inch?'in':'cm',title:'',artist:'',eyeLine:inch?144.78:145,snap:inch?1.27:5,grid:false,showDims:true,showLabels:true,exportNums:true,
           caption:inch?{show:true,w:10.16,h:6.35,gap:5.08,price:true}:{show:true,w:10,h:6,gap:5,price:true},
           walls:[{...newWall(1),width:d,height:d}],artworks:[],obstacles:[],floor:FLOOR_DEF()};
 }
@@ -693,7 +754,7 @@ function spotObs(o,w){
 const artById=id=>S.artworks.find(a=>a.id===id);
 const obsById=id=>S.obstacles.find(o=>o.id===id);
 const sizeTag=a=>a.sizeType==='C'?TR('직접','Custom'):a.sizeType+a.sizeNo;
-const sizeLabel=a=>a.sizeType==='C'?(a.sizeText?a.sizeText+(/\d$/.test(a.sizeText)?'cm':''):TR('직접 입력','Custom')):hoLabel(a.sizeType,a.sizeNo);
+const sizeLabel=a=>a.guess?TR('크기 확인 전','Size not set'):a.sizeType==='C'?(a.sizeText?a.sizeText+(/\d$/.test(a.sizeText)?'cm':''):TR('직접 입력','Custom')):hoLabel(a.sizeType,a.sizeNo);
 function hoLabel(t,n){return EN?t+' No.'+n:t+' '+n+'호';}
 const isPh=a=>!a.imageId;
 const phSize=a=>(a.sizeType==='C'?'':hoLabel(a.sizeType,a.sizeNo)+' · ')+fmtL(a.w)+' × '+fmtL(a.h)+UL();
@@ -745,7 +806,7 @@ function cleanProject(st,imgs){
   out.caption={show:c.show!==false,w:num(c.w,10,2,200),h:num(c.h,6,2,200),gap:num(c.gap,5,0,200),price:c.price!==false};
   const walls=Array.isArray(st.walls)?st.walls.filter(w=>w&&typeof w==='object').slice(0,200):[];
   out.walls=walls.map((w,i)=>({id:nid(w.id,'w'),name:str(w.name,TR('벽 ','Wall ')+(i+1),200),width:num(w.width,300,30,100000),height:num(w.height,300,50,10000),
-    color:col(w.color,'#f6f4ef'),turn:num(w.turn,90,-180,180),gap:num(w.gap,0,0,100000),...(w.hGuess===true?{hGuess:true}:{})}));
+    color:col(w.color,'#f6f4ef'),turn:num(w.turn,90,-180,180),gap:num(w.gap,0,0,100000),...(w.hGuess===true?{hGuess:true}:{}),...(w.wGuess===true?{wGuess:true}:{})}));
   if(!out.walls.length)out.walls=[newWall(1)];
   const images={};const imgIds=new Map();
   Object.entries(imgs&&typeof imgs==='object'?imgs:{}).forEach(([k,v])=>{if(typeof v==='string'&&SAFE_IMG.test(v)){const n=SAFE_ID.test(k)?k:uid('img');imgIds.set(k,n);images[n]=v;}});
@@ -763,6 +824,7 @@ function cleanProject(st,imgs){
       rot:[0,90,180,270].includes(Number(a.rot))?Number(a.rot):0,x:num(a.x,0),fy:num(a.fy,0),
       iw:a.iw==null?null:num(a.iw,null,1,100000),ih:a.ih==null?null:num(a.ih,null,1,100000)});
     if(!r.wallId)r.wallId=null;
+    if(r.guess!==true)delete r.guess;
     return r;
   });
   const obs=Array.isArray(st.obstacles)?st.obstacles.filter(o=>o&&typeof o==='object').slice(0,2000):[];
@@ -1046,18 +1108,194 @@ function loadAndResize(file){
     im.src=url;
   });
 }
-const queue=[];
-async function handleFiles(files,placement){
+/* 파일 이름이 카톡·카메라가 붙인 것이면 제목으로 쓰지 않음 */
+const photoTitle=n=>{n=n.replace(/\.[^.]+$/,'').trim();return !n||/^(kakaotalk|img|dsc|dscn|dscf|pxl|image|photo|picture|screenshot|스크린샷|사진|이미지|캡처|untitled|무제)(?![a-z가-힣])/i.test(n)||/^kakaotalk/i.test(n)||/^[\d\s_().\-]+$/.test(n)?UNTITLED:n.slice(0,300);};
+/* 사진을 넣으면 묻지 않고 바로 건다. 크기는 긴 변 53cm로 잡아 두고 '크기 확인 전'(guess)으로 표시 */
+async function handleFiles(files,at){
   const list=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name));
   if(!list.length){toast(FORMAT_MSG());return;}
-  let at=placement; // 놓은 자리에는 첫 장만, 나머지는 그 벽의 빈자리에
-  for(const f of list){
-    try{const r=await loadAndResize(f);queue.push({name:f.name.replace(/\.[^.]+$/,''),...r,placement:at});if(at)at={wallId:at.wallId};}
-    catch(e){toast(f.name+' — '+FORMAT_MSG());}
-  }
-  openNext();
+  if(list.length>2)toast(TR('사진 여는 중…','Opening photos…'),8000);
+  const got=[],bad=[];
+  for(const f of list){try{got.push({name:f.name,...await loadAndResize(f)});}catch(e){bad.push(f.name);}}
+  if(!got.length){toast(FORMAT_MSG());return;}
+  record();
+  const L=isIn()?50.8:53;
+  const news=got.map(g=>{const id=uid('img');IMAGES[id]=g.dataUrl;cacheImage(id);persistImage(id);const k=L/Math.max(g.iw,g.ih);
+    return {id:uid('a'),imageId:id,iw:g.iw,ih:g.ih,title:photoTitle(g.name),year:'',medium:'',price:'',note:'',sizeType:'C',sizeNo:'',w:r1(g.iw*k),h:r1(g.ih*k),guess:true,capPos:'auto',
+      frame:0,frameColor:'#1d1d1d',fit:'cover',rot:0,wallId:null,x:0,fy:0,canvasColor:'#ffffff',canvasText:'',showSize:true};});
+  const w=(at&&wallById(at.wallId))||activeWall();let rest=[];
+  const a0=news[0],drop=at&&at.cx!=null&&news.length===1&&artsOn(w.id).length>0;
+  S.artworks.push(...news);
+  // 한 장을 작품이 있는 벽의 빈 곳에 놓으면 그 자리에. 높이가 기준선과 비슷하면 기준선에 맞춤
+  if(drop){placeArt(a0,w,at.cx,Math.abs(at.cy-S.eyeLine)<30?S.eyeLine:at.cy);if(Math.abs(at.cy-S.eyeLine)<30)a0.fy=rowFy(a0,w);if(issues(a0).length){a0.wallId=null;rest=hangOn(w,news);}}
+  else rest=hangOn(w,news);
+  U.activeWallId=w.id;U.libFilter='all';if(U.view==='3d')U.view='wall';
+  setSel('art',[(news.find(a=>a.wallId)||a0).id]);
+  SHEET=null;applySheet();renderAll();saveSoon();
+  if(bad.length)toast(bad[0]+' — '+FORMAT_MSG(),4000);
+  else if(rest.length)toast(TR(`벽에 자리가 없어 ${rest.length}점은 목록에 있음`,`No room on the wall. ${rest.length} left in the list`),4000);
+  else if(news.length>2)toast(TR(`작품 ${news.length}점 걸림`,`${news.length} works hung`));
 }
-function openNext(){if(M)return;const it=queue.shift();if(it)openSizeModal({mode:'new',item:it});}
+/* ── 한 줄로 나란히: 손으로 옮기지 않은 벽은 작품이 늘거나 크기가 바뀌어도 줄을 다시 맞춘다 ── */
+const ROW_GAP=INCH_DEFAULT?20.32:20,ROW_MIN=5,WALL_AUTO_MAX=1000;
+const byX=(a,b)=>a.x-b.x;
+const rowSum=arts=>arts.reduce((t,a)=>t+outerW(a),0);
+const rowGap=(arts,W)=>Math.min(ROW_GAP,(W-rowSum(arts))/(arts.length+1));
+const rowFy=(a,w)=>r2(clamp(S.eyeLine-outerH(a)/2,0,Math.max(0,w.height-outerH(a))));
+function rowXs(arts,W){const g=rowGap(arts,W);let x=(W-rowSum(arts)-g*(arts.length-1))/2;return arts.map(a=>{const v=x;x+=outerW(a)+g;return r1(v);});}
+function isRow(w){const arts=artsOn(w.id).sort(byX);if(!arts.length||obsOn(w.id).length)return false;const xs=rowXs(arts,w.width);return arts.every((a,i)=>Math.abs(a.x-xs[i])<.35&&Math.abs(a.fy-rowFy(a,w))<.35);}
+/* 벽 길이를 아직 안 적었으면 작품이 들어갈 만큼 늘린다 */
+function growWall(w,need){if(!w.wGuess||need<=w.width)return;const u=isIn()?60.96:50;w.width=r1(Math.max(w.width,Math.min(WALL_AUTO_MAX,Math.ceil(need/u)*u)));}
+function layRow(w,arts){growWall(w,rowSum(arts)+ROW_GAP*(arts.length+1));
+  let off=0;while(arts.length>1&&rowGap(arts,w.width)<ROW_MIN){arts.pop().wallId=null;off++;}
+  if(off)toast(TR(`벽이 좁아 ${off}점은 목록으로 옮김`,`Wall too short. ${off} moved to the list`),4000);
+  const xs=rowXs(arts,w.width);arts.forEach((a,i)=>{a.x=xs[i];a.fy=rowFy(a,w);});}
+/* 새 작품들을 벽에 건다. 자리가 없어 못 건 작품을 돌려줌 */
+function hangOn(w,news){
+  const cur=artsOn(w.id).sort(byX),rest=[];
+  if((!cur.length||isRow(w))&&!obsOn(w.id).length){
+    const put=news.slice();growWall(w,rowSum([...cur,...put])+ROW_GAP*(cur.length+put.length+1));
+    while(put.length&&cur.length+put.length>1&&rowGap([...cur,...put],w.width)<ROW_MIN)rest.unshift(put.pop());
+    put.forEach(a=>{a.wallId=w.id;});layRow(w,[...cur,...put]);return rest;
+  }
+  news.forEach(a=>{
+    if(placeArt(a,w))return;
+    const x=Math.max(0,...artsOn(w.id).filter(b=>b!==a).map(b=>b.x+outerW(b)),...obsOn(w.id).map(o=>o.x+o.w))+ROW_GAP,need=x+outerW(a)+ROW_GAP;
+    if(w.wGuess&&need<=WALL_AUTO_MAX){growWall(w,need);a.x=r1(x);return;}
+    a.wallId=null;rest.push(a);
+  });
+  return rest;
+}
+/* ── 실제 크기 ── */
+function findHo(w,h){const L=Math.max(w,h),m=Math.min(w,h);for(const t of ['F','P','M','S'])for(const n in SIZES[t]){const q=SIZES[t][n];if(Math.abs(q[0]-L)<.15&&Math.abs(q[1]-m)<.15)return [t,n];}return null;}
+const photoRatio=a=>a.imageId&&a.iw&&a.ih?((a.rot||0)%180?a.ih/a.iw:a.iw/a.ih):null;
+/* 크기를 바꿔도 작품 중심은 그대로. 나란히 걸린 벽이면 줄을 다시 맞춤 */
+function resizeArt(a,fn){const w=a.wallId&&wallById(a.wallId),row=w&&isRow(w),cx=a.x+outerW(a)/2,cy=centerH(a);fn();if(!w)return;
+  if(row){layRow(w,artsOn(w.id).sort(byX));return;}
+  a.x=r1(cx-outerW(a)/2);a.fy=r2(cy-outerH(a)/2);}
+function setSize(a,w,h,ho,noRec){
+  const r=photoRatio(a);
+  if(a.guess&&r&&((r<.97&&w>h*1.03)||(r>1.03&&h>w*1.03))){[w,h]=[h,w];if(!ho)toast(r<1?TR('세로 사진이라 세로로 맞춤','Set to portrait to match the photo'):TR('가로 사진이라 가로로 맞춤','Set to landscape to match the photo'));}
+  if(!noRec)record();ho=ho||findHo(w,h);
+  resizeArt(a,()=>{Object.assign(a,{w:r1(w),h:r1(h),sizeType:ho?ho[0]:'C',sizeNo:ho?ho[1]:'',sizeText:''});delete a.guess;});
+}
+const guessLeft=()=>{const i=new Map(S.walls.map((w,k)=>[w.id,k]));return S.artworks.filter(a=>a.guess&&a.wallId).sort((a,b)=>i.get(a.wallId)-i.get(b.wallId)||a.x-b.x);};
+const sizeInputs=a=>`<span class="sz-in"><input type="text" inputmode="decimal" data-sz="w" value="${fmtL(a.w)}" aria-label="${TR('가로','Width')}"> × <input type="text" inputmode="decimal" data-sz="h" value="${fmtL(a.h)}" aria-label="${TR('세로','Height')}"> ${UL()}</span>`;
+/* 가로·세로 칸. 크기 확인 전이면 한쪽만 적어도 사진 비율로 나머지를 채움. Enter나 칸을 벗어나면 적용 */
+function bindSize(box,a,done){
+  const W=box.querySelector('[data-sz="w"]'),H=box.querySelector('[data-sz="h"]'),t={w:false,h:false};
+  const other=(me,ot,k,ok,f)=>me.addEventListener('input',()=>{t[k]=true;const v=parseLen(me.value),r=photoRatio(a);if(a.guess&&r&&!t[ok]&&v>0)ot.value=fmtL(f(v,r));});
+  other(W,H,'w','h',(v,r)=>v/r);other(H,W,'h','w',(v,r)=>v*r);
+  let gone=false;
+  const go=key=>{if(gone)return;const w=parseLen(W.value),h=parseLen(H.value);
+    if(!(w>0&&h>0&&w<=100000&&h<=100000)){W.value=fmtL(a.w);H.value=fmtL(a.h);t.w=t.h=false;return;}
+    if(!a.guess&&!t.w&&!t.h)return;gone=true;setSize(a,w,h);done(key);};
+  [W,H].forEach(i=>{i.addEventListener('focus',()=>i.select());
+    i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(true);}else if(e.key==='Escape'){e.stopPropagation();gone=true;i.blur();cardKey='';renderAll();}});});
+  box.addEventListener('focusout',e=>{if((t.w||t.h)&&!box.contains(e.relatedTarget))setTimeout(()=>{if(document.hasFocus())go(false);},0);});
+  return go;
+}
+function afterSize(key){cardKey='';const n=key&&guessLeft()[0];if(n){setSel('art',[n.id]);U.activeWallId=n.wallId;}renderAll();saveSoon();return n;}
+/* ── 고른 작품 옆에 뜨는 작은 판: 크기 입력과 자주 쓰는 일 ── */
+let cardKey='';
+function renderCard(){
+  const c=$('#szCard');if(!c)return;
+  const it=sel.kind==='art'?sel.ids.map(artById).filter(Boolean):sel.kind==='obs'?sel.ids.map(obsById).filter(Boolean):[];
+  if(!it.length||U.bgEdit){c.hidden=true;cardKey='';return;}
+  const a=it[0],art=sel.kind==='art',key=[U.view,S.unit,sel.kind,sel.ids.join(),a.w,a.h,a.frame,a.guess,a.wallId,a.label,guessLeft().length].join('|');
+  if(key!==cardKey){cardKey=key;
+    const more=`<button class="btn sm" data-c="more">${TR('자세히','Details')}</button>`;
+    if(art&&it.length===1){
+      const left=guessLeft().length;
+      c.innerHTML=(a.guess?`<div class="sz-t"><b>${TR('실제 크기','Actual size')}</b>${left>1?`<span>${TR(`확인 전 ${left}점`,`${left} to set`)}</span>`:''}</div>
+        <div class="sz-r">${sizeInputs(a)}<button class="btn sm primary" data-c="ok">${TR('확인','OK')}</button></div>`
+        :`<div class="sz-t"><b class="num">${fmtL(a.w)} × ${fmtL(a.h)}${UL()}</b>${a.sizeType==='C'?'':`<span>${esc(sizeLabel(a))}</span>`}</div>`)
+        +`<div class="sz-r">${a.guess?`<select data-c="ho" aria-label="${TR('호수로 고르기','Pick a standard size')}">${hoOptions(a)}</select>`:''}<button class="btn sm" data-c="size">${a.guess?TR('액자','Frame'):TR('크기·액자','Size & frame')}</button>${more}${a.wallId?`<button class="btn sm" data-c="off">${TR('내리기','Take down')}</button>`:''}</div>`;
+      if(a.guess){const go=bindSize(c.querySelector('.sz-in'),a,k=>{const n=afterSize(k);if(n&&k){const i=$('#szCard [data-sz="w"]');if(i)i.focus();}});
+        c.querySelector('[data-c="ok"]').onclick=()=>go(true);
+        c.querySelector('[data-c="ho"]').onchange=e=>{const [t,n]=e.target.value.split(':');if(!n)return;const q=SIZES[t][n],r=photoRatio(a)||a.w/a.h;setSize(a,r<1?q[1]:q[0],r<1?q[0]:q[1],[t,n]);afterSize(true);};}
+    }else if(art){
+      c.innerHTML=`<div class="sz-t"><b>${TR(`${it.length}점 선택`,`${it.length} selected`)}</b></div><div class="sz-r"><button class="btn sm" data-c="row">${TR('나란히','Line up')}</button><button class="btn sm" data-c="eye">${TR('높이 맞추기','Same height')}</button>${more}</div>`;
+    }else c.innerHTML=`<div class="sz-t"><b>${esc(a.label)}</b><span class="num">${fmtL(a.w)} × ${fmtL(a.h)}${UL()}</span></div><div class="sz-r">${more}<button class="btn sm" data-c="del">${TR('삭제','Delete')}</button></div>`;
+    c.querySelectorAll('button[data-c]').forEach(b=>{const k=b.dataset.c;if(k==='ok')return;b.onclick=()=>{
+      if(k==='more')openInsp();
+      else if(k==='size')openSizeModal({mode:'edit',art:a});
+      else if(k==='off'){record();a.wallId=null;setSel(null);renderAll();saveSoon();toast(TR('벽에서 내림 (목록에는 남아 있어요)','Taken off the wall (still in the list)'));}
+      else if(k==='row')doAlign('gap',selArtsOnOneWall(),ROW_GAP);
+      else if(k==='eye')doAlign('eye',selArtsOnOneWall());
+      else if(k==='del'){record();const ids=new Set(sel.ids);S.obstacles=S.obstacles.filter(o=>!ids.has(o.id));setSel(null);renderAll();saveSoon();}
+    };});
+  }
+  c.hidden=false;placeCard();
+}
+function hoOptions(a){
+  const r=photoRatio(a)||a.w/a.h,R=Math.max(r,1/r),best=['F','P','M','S'].map(t=>[t,Math.abs(Math.log(SIZES[t]['10'][0]/SIZES[t]['10'][1]/R))]).sort((p,q)=>p[1]-q[1]).map(x=>x[0]);
+  return `<option value="">${TR('호수로 고르기','Standard size')}</option>`+best.map(t=>`<optgroup label="${TYPE_LABEL[t]}">${Object.entries(SIZES[t]).map(([n,q])=>`<option value="${t}:${n}">${hoLabel(t,n)} · ${fmtL(q[0])}×${fmtL(q[1])}</option>`).join('')}</optgroup>`).join('');
+}
+/* 작품 바로 아래, 자리가 없으면 위. 폰과 3D에서는 화면 아래 */
+function placeCard(){
+  const c=$('#szCard');if(!c||c.hidden)return;
+  const box=c.parentElement.getBoundingClientRect();
+  const els=MOB()||U.view==='3d'?[]:sel.ids.map(id=>$('#stage').querySelector(`[data-id="${id}"]`)).filter(Boolean).map(n=>n.getBoundingClientRect());
+  c.classList.toggle('dock',!els.length);c.style.left=c.style.top='';if(!els.length)return;
+  const L=Math.min(...els.map(r=>r.left)),R=Math.max(...els.map(r=>r.right)),T=Math.min(...els.map(r=>r.top)),B=Math.max(...els.map(r=>r.bottom)),w=c.offsetWidth,h=c.offsetHeight;
+  let y=B-box.top+14;if(y+h>box.height-8)y=T-box.top-h-30;if(y<8)y=box.height-h-8;
+  c.style.left=clamp((L+R)/2-box.left-w/2,8,Math.max(8,box.width-w-8))+'px';c.style.top=Math.max(8,y)+'px';
+}
+/* PC: 크기 확인 전 작품은 모서리를 끌어 크기를 어림잡는다. 비율과 중심은 그대로 */
+function cornerDrag(e,a,w,sc,wallEl){
+  if(e.button!==0)return;e.preventDefault();e.stopPropagation();
+  const r=wallEl.getBoundingClientRect(),cx=a.x+outerW(a)/2,cy=centerH(a),ratio=a.w/a.h,row=isRow(w),f=a.frame||0;let on=false,raf=0;
+  const mv=ev=>{
+    if(!on){on=true;record();$('#szCard').classList.add('live');}
+    const hw=Math.abs((ev.clientX-r.left)/sc-cx)-f,hh=Math.abs(w.height-(ev.clientY-r.top)/sc-cy)-f;
+    let nw=2*Math.max(hw,hh*ratio);nw=Math.min(nw,w.width-2*f,(w.height-2*f)*ratio);
+    const long=Math.max(5,Math.round(Math.max(nw,nw/ratio)));nw=ratio>=1?long:long*ratio;
+    a.w=r1(nw);a.h=r1(nw/ratio);a.x=r1(cx-outerW(a)/2);a.fy=r2(cy-outerH(a)/2);
+    if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderStage();renderLibrary();});
+  };
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);cancelAnimationFrame(raf);$('#szCard').classList.remove('live');
+    if(on){if(row)layRow(w,artsOn(w.id).sort(byX));renderAll();saveSoon();}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+}
+/* ── 벽 크기 칸 (벽 위쪽) ── */
+let chipKey='';
+function renderWallChip(){
+  const c=$('#wallChip'),w=activeWall();c.hidden=U.view!=='wall';if(c.hidden)return;
+  const key=[w.id,w.width,w.height,w.wGuess,S.unit].join('|');if(key===chipKey)return;chipKey=key;
+  c.innerHTML=`<b>${TR('벽 크기','Wall size')}</b><span class="sz-in"><label>${TR('가로','W')} <input type="text" inputmode="decimal" id="wcW" value="${fmtL(w.width)}"></label> × <label>${TR('높이','H')} <input type="text" inputmode="decimal" id="wcH" value="${fmtL(w.height)}"></label> ${UL()}</span>`;
+  const set=(id,f)=>{const i=$(id);i.addEventListener('focus',()=>i.select());i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur();});
+    i.addEventListener('change',()=>{const v=wzParse(i.value);chipKey='';if(!(v>=30)){renderWallChip();return;}record();f(r1(Math.min(v,100000)));renderAll();saveSoon();});};
+  set('#wcW',v=>setWallW(w,v));set('#wcH',v=>{const row=isRow(w);w.height=Math.max(50,v);delete w.hGuess;if(row)layRow(w,artsOn(w.id).sort(byX));});
+}
+function setWallW(w,v){const row=isRow(w);w.width=v;delete w.wGuess;if(row)layRow(w,artsOn(w.id).sort(byX));}
+/* 처음 화면: 아무것도 걸지 않은 빈 벽 하나 */
+const isStart=()=>!S.artworks.length&&!S.obstacles.length&&S.walls.length===1&&!S.walls[0].bg&&U.view==='wall';
+function openInsp(sec){
+  if(sec)SECS[sec]=true;
+  if(MOB()){SHEET='insp';applySheet();}else if(!PANELS.insp){PANELS.insp=true;applyPanels(true);}
+  renderInspector();if(sec){const h=[...insp.querySelectorAll('.sec>h4')].find(x=>x.dataset.k===sec);if(h)h.scrollIntoView({block:'start'});}
+}
+/* ── 배치도를 뽑기 전: 크기를 안 적은 작품과 벽을 한 번에 ── */
+function askSizes(next){
+  const arts=guessLeft(),walls=S.walls.filter(w=>w.wGuess&&artsOn(w.id).length);
+  if(!arts.length&&!walls.length)return next();
+  const m=$('#chkModal');
+  $('#chkBody').innerHTML=`<p class="note" style="margin:0 0 12px">${TR('설치할 때 쓸 치수예요. 비워 두면 배치도에 ‘크기 확인 전’으로 적혀요.','These become the install measurements. Anything left blank is marked ‘Size not set’.')}</p>
+    ${walls.map(w=>`<div class="chk-r" data-w="${w.id}"><i class="chk-w"></i><span>${esc(w.name)} ${TR('가로 길이','width')}</span><span class="sz-in"><input type="text" inputmode="decimal" placeholder="${fmtL(w.width)}" aria-label="${TR('가로 길이','Width')}"> ${UL()}</span></div>`).join('')}
+    ${arts.map(a=>`<div class="chk-r" data-a="${a.id}">${thumb(a,'lib-thumb')}<span>${esc(a.title||UNTITLED)}</span><span class="sz-in"><input type="text" inputmode="decimal" placeholder="${TR('가로','Width')}" aria-label="${TR('가로','Width')}"> × <input type="text" inputmode="decimal" placeholder="${TR('세로','Height')}" aria-label="${TR('세로','Height')}"> ${UL()}</span></div>`).join('')}`;
+  m.classList.add('show');
+  const close=()=>{m.classList.remove('show');};
+  $('#chkX').onclick=close;
+  $('#chkGo').onclick=()=>{
+    const jobs=[];
+    $('#chkBody').querySelectorAll('[data-w]').forEach(r=>{const v=wzParse(r.querySelector('input').value);if(v>=30)jobs.push(()=>setWallW(wallById(r.dataset.w),r1(Math.min(v,100000))));});
+    $('#chkBody').querySelectorAll('[data-a]').forEach(r=>{const a=artById(r.dataset.a),q=photoRatio(a);let [w,h]=[...r.querySelectorAll('input')].map(i=>parseLen(i.value));
+      if(w>0&&!(h>0)&&q)h=w/q;if(h>0&&!(w>0)&&q)w=h*q;if(w>0&&h>0)jobs.push(()=>setSize(a,w,h,null,true));});
+    close();if(jobs.length){record();jobs.forEach(f=>f());cardKey='';renderAll();saveSoon();}
+    next();
+  };
+}
 
 /* ───────── size modal ───────── */
 let M=null;
@@ -1096,7 +1334,7 @@ function computeSize(){
 function renderModal(){
   const ph=!M.src;
   $('#mHeading').textContent=M.mode==='new'?(ph?TR('빈 캔버스 걸기','Hang a blank canvas'):TR('작품 등록','Add artwork')):(ph?TR('빈 캔버스 수정','Edit blank canvas'):TR('사이즈·액자 변경','Size & frame'));
-  $('#mQueue').textContent=M.mode==='new'&&queue.length?(EN?`${queue.length} photo(s) left`:`남은 사진 ${queue.length}장`):'';
+  $('#mQueue').textContent='';
   const isSquare=M.type==='S'||(M.type==='C'&&false);
   let h=`<label class="field"><span>${TR('작품 제목','Title')}</span><input id="mTitleIn" value="${esc(M.title)}" placeholder="${ph?TR('가제 (예: 바다 연작 3)','Working title (e.g. Sea series 3)'):UNTITLED}"></label>
   ${ph?'<p class="note" style="margin-top:-4px">'+TR('아직 만들지 않은 작품의 자리를 잡아 볼 수 있어요. 나중에 사진을 넣으면 그대로 바뀌어요.','Reserve a spot for a work you haven\'t made yet. Add a photo later and it swaps in place.')+'</p>':''}
@@ -1141,9 +1379,9 @@ function renderModal(){
   }else $('#mFit').addEventListener('change',e=>{M.fit=e.target.checked?'contain':'cover';renderModalPreview();});
   // footer
   $('#mFoot').innerHTML=M.mode==='new'
-    ?`<button class="btn ghost" id="mSkip">${queue.length?TR('이 사진 건너뛰기','Skip this photo'):TR('취소','Cancel')}</button><button class="btn" id="mLib">${TR('목록에만 추가','Add to list only')}</button><button class="btn primary" id="mPlace">${TR('벽에 걸기','Hang on wall')}</button>`
+    ?`<button class="btn ghost" id="mSkip">${TR('취소','Cancel')}</button><button class="btn" id="mLib">${TR('목록에만 추가','Add to list only')}</button><button class="btn primary" id="mPlace">${TR('벽에 걸기','Hang on wall')}</button>`
     :`<button class="btn ghost" id="mCancel">${TR('취소','Cancel')}</button><button class="btn primary" id="mApply">${TR('적용','Apply')}</button>`;
-  if(M.mode==='new'){$('#mSkip').onclick=()=>{closeModal();openNext();};$('#mLib').onclick=()=>confirmModal(false);$('#mPlace').onclick=()=>confirmModal(true);}
+  if(M.mode==='new'){$('#mSkip').onclick=closeModal;$('#mLib').onclick=()=>confirmModal(false);$('#mPlace').onclick=()=>confirmModal(true);}
   else{$('#mCancel').onclick=closeModal;$('#mApply').onclick=()=>confirmModal(false);}
   renderModalPreview();
 }
@@ -1176,26 +1414,22 @@ function confirmModal(place){
   record();
   if(M.mode==='new'){
     let imageId=null;if(M.src){imageId=uid('img');IMAGES[imageId]=M.src;cacheImage(imageId);persistImage(imageId);}
-    const a={id:uid('a'),imageId,iw:M.iw,ih:M.ih,title:(M.title||'').trim()||UNTITLED,year:'',medium:'',price:'',note:'',
+    const a={id:uid('a'),imageId,iw:M.iw,ih:M.ih,title:(M.title||'').trim()||UNTITLED,year:'',medium:'',price:'',note:'',capPos:'auto',
       sizeType:M.type,sizeNo:M.type==='C'?'':M.no,w:r1(w),h:r1(h),frame:M.frame,frameColor:M.frameColor,fit:M.fit,rot:0,wallId:null,x:0,fy:0,
       canvasColor:M.canvasColor,canvasText:M.canvasText,showSize:M.showSize};
     S.artworks.push(a);
-    if(place){const p=M.item.placement;const wall=(p&&wallById(p.wallId))||activeWall();if(!placeArt(a,wall,p?.cx,p?.cy)){a.wallId=null;toast(TR('벽에 빈자리가 없어 목록에 넣음','No room on the wall. Added to the list'));}U.activeWallId=wall.id;}
+    if(place){const wall=activeWall();if(hangOn(wall,[a]).length)toast(TR('벽에 빈자리가 없어 목록에 넣음','No room on the wall. Added to the list'));U.activeWallId=wall.id;}
     setSel('art',[a.id]);
   }else{
     const a=artById(M.artId);
     if(a){
-      const cx=a.x+outerW(a)/2,cy=centerH(a);
-      if(M.type!==a.sizeType||r1(w)!==a.w||r1(h)!==a.h)a.sizeText='';
-      Object.assign(a,{title:(M.title||'').trim()||UNTITLED,sizeType:M.type,sizeNo:M.type==='C'?'':M.no,w:r1(w),h:r1(h),frame:M.frame,frameColor:M.frameColor,fit:M.fit,canvasColor:M.canvasColor,canvasText:M.canvasText,showSize:M.showSize});
-      if(a.wallId){a.x=r1(cx-outerW(a)/2);a.fy=r2(cy-outerH(a)/2);}
+      const same=r1(w)===a.w&&r1(h)===a.h&&M.type===a.sizeType;if(!same)a.sizeText='';
+      resizeArt(a,()=>{Object.assign(a,{title:(M.title||'').trim()||UNTITLED,sizeType:M.type,sizeNo:M.type==='C'?'':M.no,w:r1(w),h:r1(h),frame:M.frame,frameColor:M.frameColor,fit:M.fit,canvasColor:M.canvasColor,canvasText:M.canvasText,showSize:M.showSize});if(!same)delete a.guess;});
     }
   }
-  closeModal();renderAll();saveSoon();openNext();
+  closeModal();cardKey='';renderAll();saveSoon();
 }
-/* 닫아도 남은 사진은 이어서 — 사진을 잃지 않게 */
-function dismissModal(){closeModal();openNext();}
-$('#mClose').onclick=dismissModal;
+$('#mClose').onclick=closeModal;
 
 /* 작품 시각 요소 (벽 & 미리보기 공용) */
 function artVisual(a,sc){
@@ -1226,7 +1460,7 @@ function placeArt(a,wall,cx,cy){
   if(cx==null){
     a.fy=r2(Math.max(0,S.eyeLine-oh/2));
     // 기존 작품과 겹치지 않는 자리 찾기: 가운데 → 작품 옆 빈 곳 (간격 20cm, 좁으면 10·5cm). 없으면 가운데에 두고 false
-    const others=artsOn(wall.id).filter(b=>b!==a).map(rectA);
+    const others=[...artsOn(wall.id).filter(b=>b!==a).map(rectA),...obsOn(wall.id).map(rectO)];
     const free=x=>x>=-.05&&x+ow<=wall.width+.05&&!others.some(o=>overlap({x,y:a.fy,w:ow,h:oh},o));
     const mid=(wall.width-ow)/2;let x=others.length&&!free(mid)?null:mid;
     if(x===null)for(const g of [20,10,5]){
@@ -1257,7 +1491,7 @@ function doAlign(kind,list,arg){if(!list.length)return;record();ALIGN[kind](list
 
 /* ───────── rendering ───────── */
 const MQ=matchMedia('(max-width:900px)');const MOB=()=>MQ.matches;
-function renderAll(){fixState();renderHeader();renderTabs();renderStage();renderLibrary();renderInspector();updateUndo();renderMTabs();tbFade();}
+function renderAll(){fixState();document.body.classList.toggle('start',isStart());renderHeader();renderTabs();renderStage();renderLibrary();renderInspector();updateUndo();renderMTabs();tbFade();}
 /* 휴대폰: 옆으로 밀리는 도구줄 오른쪽 끝을 흐리게 해서 더 있다는 걸 보여 줌 */
 function tbFade(){document.querySelectorAll('.center>.toolbar').forEach(t=>t.classList.toggle('fade-r',t.scrollLeft+t.clientWidth<t.scrollWidth-4));}
 document.querySelectorAll('.center>.toolbar').forEach(t=>t.addEventListener('scroll',tbFade,{passive:true}));window.addEventListener('resize',tbFade);
@@ -1297,9 +1531,10 @@ let lastScale=1;
 function renderStage(){
   const canvas=$('#canvas'),stage=$('#stage');stage.innerHTML='';
   const is3=U.view==='3d';
-  $('#three').hidden=!is3;$('#tb3d').hidden=!is3;$('#tb2d').hidden=is3;$('#hint3d').hidden=!is3;$('#hint2d').hidden=is3;
+  $('#three').hidden=!is3;$('#tb3d').hidden=!is3;$('#hint3d').hidden=!is3;$('#hint2d').hidden=is3;
   $('#walkPad').hidden=!(is3&&V3.mode==='walk');
-  if(is3){stage.className='stage off';render3D();return;}
+  $('#viewBtn').hidden=$('#zoomBar').hidden=is3;if(is3)$('#tb2d').classList.remove('open');renderWallChip();
+  if(is3){stage.className='stage off';render3D();renderCard();return;}
   const cw=canvas.clientWidth,ch=canvas.clientHeight;
   if(U.view==='wall'){
     const w=activeWall();
@@ -1312,7 +1547,7 @@ function renderStage(){
     const sc=fit*U.zoom;lastScale=sc;stage.className='stage elev';
     const row=el('div','elev-row');S.walls.forEach(w=>row.appendChild(buildWall(w,sc,{caption:true})));stage.appendChild(row);
   }
-  $('#zoomLabel').textContent=Math.round(U.zoom*100)+'%';
+  $('#zoomLabel').textContent=Math.round(U.zoom*100)+'%';renderCard();
 }
 function bindBgEdit(wallEl,w,sc,im){
   wallEl.classList.add('bg-edit');
@@ -1347,7 +1582,7 @@ function buildWall(w,sc,opts){
   const gBig=isIn()?12*IN:50,gSmall=isIn()?IN:10;
   wallEl.style.setProperty('--g50',gBig*sc+'px');
   wallEl.style.setProperty('--g10',(gSmall*sc<4?gBig:gSmall)*sc+'px');
-  if(opts.rulers){
+  if(opts.rulers&&S.grid){
     const st=pickStep(sc);
     for(let v=0;v<=W+0.01;v+=st){const r=el('div','rx num',tickLabel(v));r.style.left=v*sc+'px';wallEl.appendChild(r);}
     for(let v=st;v<=H+0.01;v+=st){const r=el('div','ry num',tickLabel(v));r.style.top=(H-v)*sc+'px';wallEl.appendChild(r);}
@@ -1357,8 +1592,9 @@ function buildWall(w,sc,opts){
   obsOn(w.id).forEach(o=>wallEl.appendChild(buildObs(o,w,sc)));
   const nums=numbering(w.id);
   artsOn(w.id).forEach(a=>wallEl.appendChild(buildArt(a,w,sc,nums.get(a.id))));
-  if(!artsOn(w.id).length&&!obsOn(w.id).length&&opts.rulers){
-    wallEl.appendChild(el('div','wall-empty','<div>'+(MOB()?(S.artworks.length?TR('아래 <b>작품</b> 탭에서 작품을 누르면 이 벽에 걸려요.','Tap a work in the <b>Artworks</b> tab below to hang it here.'):TR('아래 <b>작품</b> 탭에서 사진을 올리거나 <b>빈 캔버스</b>를 만들어 보세요.<br>벽 크기는 <b>벽 설정</b> 탭에서 맞춰요.','Add photos or a <b>blank canvas</b> in the <b>Artworks</b> tab below.<br>Set the wall size in the <b>Wall</b> tab.')):S.artworks.length?TR('왼쪽 목록의 작품을 이 벽으로 끌어오세요.<br>더블클릭하면 벽 가운데에 걸려요.','Drag works from the list on the left onto this wall.<br>Double-click a work to hang it at the wall\'s center.'):TR('<b>+ 작품 사진</b>을 누르거나 사진을 이 벽에 끌어다 놓으세요.<br>아직 없는 작품은 <b>+ 빈 캔버스</b>로 걸어 볼 수 있어요.<br>벽 크기는 오른쪽 <b>벽 설정</b>에서 먼저 맞춰 두면 좋아요.','Click <b>+ Artwork photo</b> or drop photos onto this wall.<br>Works you haven\'t made yet can go up as a <b>+ Blank canvas</b>.<br>It helps to set the wall size first in <b>Wall settings</b> on the right.'))+'</div>'));
+  if(!artsOn(w.id).length&&opts.rulers){
+    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin"><button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button><span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸려요','or drop photos onto the wall')}</span>${un?`<span>${TR('목록의 작품을 누르면 이 벽에 걸려요','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
+    box.querySelector('[data-b="photo"]').onclick=()=>$('#fileInput').click();box.querySelector('[data-b="ph"]').onclick=()=>$('#addPhBtn').click();wallEl.appendChild(box);
   }
   refreshDims(wallEl,w,sc);
   // 빈 곳 클릭 → 선택 해제
@@ -1412,6 +1648,8 @@ function buildArt(a,w,sc,num){
   posEl(d,rectA(a),w,sc);
   if(sel.kind==='art'&&sel.ids.includes(a.id))d.classList.add('sel');
   if(issues(a).length)d.classList.add('bad');
+  if(a.guess){d.classList.add('guess');d.appendChild(el('span','gz',TR('크기 확인 전','Size not set')));
+    if(U.view==='wall'&&sel.ids.length<2)['nw','ne','sw','se'].forEach(k=>{const h=el('i','hd '+k);h.addEventListener('pointerdown',e=>cornerDrag(e,a,w,sc,d.parentElement));d.appendChild(h);});}
   const cb=buildCaption(a,sc);if(cb)d.appendChild(cb);
   d.title=`${a.title||UNTITLED} · ${sizeLabel(a)}`;
   d.addEventListener('pointerdown',e=>itemPointerDown(e,'art',a,w,sc,d));
@@ -1422,7 +1660,7 @@ function buildArt(a,w,sc,num){
 const CAP_POS={
   'left-top':TR('왼쪽 위','Left, top'),'left-bottom':TR('왼쪽 아래','Left, bottom'),'right-top':TR('오른쪽 위','Right, top'),'right-bottom':TR('오른쪽 아래','Right, bottom'),
   'below-left':TR('아래 왼쪽','Below, left'),'below-right':TR('아래 오른쪽','Below, right'),'none':TR('없음','None')};
-const capPos=a=>a.capPos||'right-bottom';
+const capPos=a=>a.capPos==='auto'?(capLines(a).length?'right-bottom':'none'):a.capPos||'right-bottom'; // auto: 적은 내용이 있을 때만
 function capLines(a){
   const L=[];const m=String(a.medium||'').trim(),y=String(a.year||'').trim(),pr=String(a.price||'').trim();
   if(m)L.push(m);if(y)L.push(y);if(S.caption.price&&pr)L.push(pr);
@@ -1528,7 +1766,7 @@ function itemPointerDown(e,kind,item,w,sc,d){
   const cross=kind==='art'&&U.view==='elev'&&S.walls.length>1;
   d.setPointerCapture(e.pointerId);
   const onMove=ev=>{
-    if(!moved){if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)<3)return;moved=true;record();wallEl.classList.add('dragging');
+    if(!moved){if(Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)<3)return;moved=true;record();wallEl.classList.add('dragging');$('#szCard').classList.add('off');
       const wr=wallEl.closest('.wall-wrap');if(wr)wr.style.zIndex=20;}
     if(cross){const t=wallElAt(ev.clientX);document.querySelectorAll('.wall').forEach(n=>n.classList.toggle('drop-over',!!t&&n===t&&n!==wallEl));}
     let nx=snapV(ox+(ev.clientX-sx)/sc),nfy=snapV(ofy-(ev.clientY-sy)/sc);
@@ -1552,7 +1790,7 @@ function itemPointerDown(e,kind,item,w,sc,d){
         U.activeWallId=tw.id;toast(EN?`Moved ${start.length>1?start.length+' works ':''}to '${tw.name}'`:`${start.length>1?start.length+'점을 ':''}'${tw.name}'(으)로 옮김`);
       }
     }
-    if(moved){saveSoon();renderAll();}};
+    $('#szCard').classList.remove('off');if(moved){saveSoon();renderAll();}};
   d.addEventListener('pointermove',onMove);d.addEventListener('pointerup',onUp);d.addEventListener('pointercancel',onUp);
 }
 
@@ -1560,7 +1798,8 @@ function itemPointerDown(e,kind,item,w,sc,d){
 function renderLibrary(){
   const list=$('#libList');list.innerHTML='';
   const unplaced=S.artworks.filter(a=>!a.wallId).length;
-  $('#libCount').textContent=S.artworks.length?(EN?`${S.artworks.length} · ${unplaced} unplaced`:`${S.artworks.length}점 · 미배치 ${unplaced}`):'';
+  $('#libCount').textContent=S.artworks.length?(EN?S.artworks.length:S.artworks.length+'점'):'';
+  if(!unplaced)U.libFilter='all';$('#libFilter').hidden=!unplaced;
   $('#libFilter').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.f===U.libFilter));
   let arts=S.artworks;
   if(U.libFilter==='unplaced')arts=arts.filter(a=>!a.wallId);
@@ -1569,19 +1808,22 @@ function renderLibrary(){
   arts.forEach(a=>{
     const w=a.wallId&&wallById(a.wallId);const bad=issues(a).length>0;
     const li=el('li','lib-item'+(sel.kind==='art'&&sel.ids.includes(a.id)?' sel':''),
-      `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num">${esc(sizeLabel(a))} · ${fmtL(outerW(a))}×${fmtL(outerH(a))}</div></div><span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('미배치','Unplaced')}</span>`);
+      `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num${a.guess?' guess':''}">${sizeInputs(a)}<em>${a.guess?TR('확인 전','not set'):a.sizeType==='C'?'':esc(hoLabel(a.sizeType,a.sizeNo))}</em></div></div>${w&&!bad&&S.walls.length<2?'':`<span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('안 걸림','Not hung')}</span>`}`);
+    {const box=li.querySelector('.sz-in');bindSize(box,a,k=>{afterSize(false);if(k){const n=guessLeft()[0],i=n&&$(`#libList [data-lid="${n.id}"] [data-sz="w"]`);if(i)i.focus();}});li.dataset.lid=a.id;
+      box.addEventListener('click',e=>e.stopPropagation());box.addEventListener('dblclick',e=>e.stopPropagation());
+      box.addEventListener('pointerdown',()=>{li.draggable=false;});box.addEventListener('focusout',()=>{li.draggable=true;});}
     li.draggable=true;
     li.addEventListener('dragstart',e=>{e.dataTransfer.setData('application/x-exhibit-art',a.id);e.dataTransfer.effectAllowed='move';});
     li.addEventListener('click',e=>{
       if(MOB()&&!e.shiftKey){
-        if(!a.wallId){record();placeArt(a,activeWall(),null,null);saveSoon();toast(TR(`${activeWall().name}에 걸림 · 손가락으로 끌어 옮겨요`,`Hung on ${activeWall().name}. Drag with your finger to move it`));}
+        if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}saveSoon();toast(TR(`${activeWall().name}에 걸림 · 손가락으로 끌어 옮겨요`,`Hung on ${activeWall().name}. Drag with your finger to move it`));}
         setSel('art',[a.id]);U.activeWallId=a.wallId;if(U.view!=='wall'){U.view='wall';U.zoom=1;}SHEET=null;applySheet();renderAll();return;
       }
       if(e.shiftKey&&sel.kind==='art'){const i=sel.ids.indexOf(a.id);i>=0?sel.ids.splice(i,1):sel.ids.push(a.id);}
       else setSel('art',[a.id]);
       if(a.wallId&&!e.shiftKey)U.activeWallId=a.wallId;renderAll();
     });
-    li.addEventListener('dblclick',()=>{if(!a.wallId){record();placeArt(a,activeWall(),null,null);setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}});
+    li.addEventListener('dblclick',()=>{if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}});
     list.appendChild(li);
   });
 }
@@ -1599,7 +1841,14 @@ function renderInspector(){
   else inspWall(activeWall());
   const h=el('div','sheet-head',`<b>${$('#mtInspLbl')?esc($('#mtInspLbl').textContent):''}</b><button class="btn ghost" data-close-sheet aria-label="${TR('닫기','Close')}">✕</button>`);
   insp.prepend(h);renderMTabs();h.querySelector('b').textContent=$('#mtInspLbl').textContent;
+  // 덩어리마다 접었다 펼치기
+  insp.querySelectorAll('.sec>h4').forEach(t=>{const k=(t.firstChild&&t.firstChild.textContent||'').trim();t.dataset.k=k;t.tabIndex=0;t.setAttribute('role','button');
+    const set=()=>{const o=SECS[k]!==false;t.parentElement.classList.toggle('shut',!o);t.setAttribute('aria-expanded',o);};set();
+    t.onclick=()=>{SECS[k]=SECS[k]===false;set();};t.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t.onclick();}};});
+  renderCard();
 }
+const SEC_OB=TR('문·창문·가구','Doors, windows, furniture');
+const SECS=Object.fromEntries([SEC_OB,TR('바닥','Floor'),TR('캡션 설정','Caption settings'),TR('벽 순서·복제·삭제','Order, duplicate, delete'),TR('캡션','Caption'),TR('사진','Photo')].map(k=>[k,false]));
 function inspArt(a){
   const w=a.wallId&&wallById(a.wallId);const iss=issues(a);
   const num=w?numbering(w.id).get(a.id):null;
@@ -1741,6 +1990,8 @@ function inspWall(w){
     <div class="grid2"><label class="field"><span>${TR('꺾는 각도','Turn angle')}</span>${unitInput('wTurn',String(r1(w.turn??90)),{step:5,unit:'°'})}</label><label class="field"><span>${TR('이전 벽과의 간격','Gap from previous wall')}</span>${unitInput('wGap',fmtL(w.gap||0),{step:10,min:0})}</label></div>
     <p class="note" style="margin-top:0">${TR('입구처럼 이전 벽과 사이가 비어 있으면 그 너비를 넣어요.','If there\'s an opening before this wall (like an entrance), enter its width as the gap.')}</p>`
     :`<p class="note" style="margin-top:0">${TR('3D에서는 이 벽이 기준이고, 다음 벽들이 순서대로 이어 붙어요.','In 3D this wall is the starting point; the next walls join on in order.')}</p>`}
+    <div class="btn-row"><button class="btn sm" id="wWz">${TR('ㄱ자·ㄷ자 벽 만들기','Build L or U shaped walls')}</button></div></div>
+  <div class="sec"><h4>${TR('벽 색·사진','Wall color & photo')}</h4>
     <span class="m-label">${TR('벽 색','Wall color')}</span>
     <div class="swatches" style="margin-bottom:12px">${WALL_COLORS.map(c=>`<button class="sw ${w.color===c?'active':''}" data-wc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="wColor" value="${w.color}"></div>
     <span class="m-label">${TR('벽 사진','Wall photo')}</span>
@@ -1749,6 +2000,8 @@ function inspWall(w){
     <label class="field"><span>${TR('사진 가로 크기','Photo width')}</span>${unitInput('wBgW',fmtL(w.bg.w),{min:1})}</label>
     ${U.bgEdit===w.id?`<p class="note" style="margin-top:0">${TR('벽 위에서 끌면 사진이 움직이고, 마우스 휠로 크기를 바꿔요. 사진 속 벽 모서리를 벽 끝선에 맞춰 보세요.','Drag on the wall to move the photo; use the mouse wheel to resize. Line up the wall edges in the photo with the wall outline.')}</p>`:''}`
     :`<div class="btn-row"><button class="btn sm" id="wBgAdd">${TR('벽 사진 넣기','Add wall photo')}</button></div><p class="note" style="margin-top:0">${TR('전시장 벽을 정면에서 찍은 사진을 깔고 그 위에 작품을 걸어 볼 수 있어요.','Put a straight-on photo of the real wall behind your works.')}</p>`}
+  </div>
+  <div class="sec"><h4>${TR('벽 순서·복제·삭제','Order, duplicate, delete')}</h4>
     <div class="btn-row"><button class="btn sm" id="wLeft" ${idx===0?'disabled':''}>← ${TR('앞으로','Earlier')}</button><button class="btn sm" id="wRight" ${idx===S.walls.length-1?'disabled':''}>${TR('뒤로','Later')} →</button><button class="btn sm" id="wDup">${TR('벽 복제','Duplicate wall')}</button><button class="btn sm danger" id="wDel" ${S.walls.length<2?'disabled':''}>${TR('벽 삭제','Delete wall')}</button></div>
   </div>
   <div class="sec"><h4>${TR('이 벽의 작품','Works on this wall')} <span>${EN?arts.length:arts.length+'점'}</span></h4>
@@ -1770,14 +2023,15 @@ function inspWall(w){
     <label class="check"><input type="checkbox" id="cPrice" ${S.caption.price?'checked':''}> ${TR('가격 표시','Show price')}</label>
     ${arts.length?`<span class="m-label">${TR('이 벽 작품 캡션 위치 한꺼번에','Caption position for all works on this wall')}</span>${(()=>{const ps=[...new Set(arts.map(capPos))];return capPicker(ps.length===1?ps[0]:'mixed','wCap');})()}`:''}
   </div>
-  <div class="sec"><h4>${TR('문·창문·가구 추가','Add obstacle')}</h4><p class="note" style="margin-top:0">${TR('작품이 피해야 할 문·창문·콘센트나 벽 앞 가구를 넣어요.','Mark spots to keep clear, like doors, windows and outlets.')}</p>
+  <div class="sec"><h4>${SEC_OB}</h4><p class="note" style="margin-top:0">${TR('작품이 피해야 할 문·창문·콘센트나 벽 앞 가구를 넣어요.','Mark spots to keep clear, like doors, windows and outlets.')}</p>
     <div class="btn-row">${Object.entries(OBSTACLES).map(([k,v])=>`<button class="btn sm" data-ob="${k}">+ ${v.name}</button>`).join('')}</div></div>`;
   bindText('wName',()=>w.name,v=>w.name=v);
   $('#cShow').onchange=e=>{record();S.caption.show=e.target.checked;renderAll();saveSoon();};
   $('#cPrice').onchange=e=>{record();S.caption.price=e.target.checked;renderAll();saveSoon();};
   bindNum('cW',v=>S.caption.w=r1(v),{min:2});bindNum('cH',v=>S.caption.h=r1(v),{min:2});bindNum('cGap',v=>S.caption.gap=r1(v),{min:0});
   bindCapPicker('wCap',()=>artsOn(w.id));
-  bindNum('wW',v=>w.width=r1(v),{min:30});bindNum('wH',v=>{w.height=r1(v);delete w.hGuess;},{min:50});
+  $('#wWz').onclick=()=>wzOpen(false);
+  bindNum('wW',v=>setWallW(w,r1(v)),{min:30});bindNum('wH',v=>{w.height=r1(v);delete w.hGuess;},{min:50});
   bindNum('wTurn',v=>w.turn=clamp(r1(v),-180,180));bindNum('wGap',v=>w.gap=r1(v),{min:0});
   const ts=$('#wTurnSeg');if(ts)ts.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;record();w.turn=Number(b.dataset.t);renderAll();saveSoon();});
   const bgPick=()=>{attachTarget='bg:'+w.id;$('#attachInput').click();};
@@ -1900,7 +2154,7 @@ function drawWall(ctx,w,ox,oy,sc,fs){
     ctx.fillText(`${n}. ${a.title||UNTITLED}`,x,y+hh+fs*1.1);
     ctx.fillStyle=dark?'#bbb':'#6a6e74';ctx.font=`${fs*0.75}px Pretendard, 'Malgun Gothic', sans-serif`;
     // 오른쪽 끝 작품의 설명이 그림 밖으로 잘리지 않게 왼쪽으로 당김
-    const info=`${sizeLabel(a)} · ${TR('중심','center')} ${fmtL(centerH(a))}${UL()} · ${TR('왼쪽','left')} ${fmtL(a.x)}${UL()}`;
+    const info=`${sizeLabel(a)} · ${TR('중심','center')} ${fmtL(centerH(a))}${UL()}`+(a.guess?'':` · ${TR('왼쪽','left')} ${fmtL(a.x)}${UL()}`);
     ctx.fillText(info,Math.max(ox,Math.min(x,ox+w.width*sc-ctx.measureText(info).width)),y+hh+fs*2.05);
   });
   // 전시대: 벽 앞에 있으므로 작품 위에 그림
@@ -1983,7 +2237,7 @@ async function exportSheet(){
     const img=wallCanvas(w,2400).toDataURL('image/png');const rows=rowsFor(w);
     return `<section><h2>${esc(w.name)} <small>${cm(w.width)} × ${cm(w.height)} · ${EN?rows.length+' works':'작품 '+rows.length+'점'}</small></h2><img src="${img}">
     ${rows.length?`<table><thead><tr>${EN?'<th>No.</th><th>Title</th><th>Size</th><th>Overall</th><th>Wall left edge →<br>work left</th><th>Work right →<br>wall right edge</th><th>Floor →<br>work bottom</th><th>Floor →<br>work top</th><th>Center height</th><th>Notes</th>':'<th>번호</th><th>제목</th><th>규격</th><th>전체 크기</th><th>벽 왼쪽 끝 →<br>작품 왼쪽</th><th>작품 오른쪽 →<br>벽 오른쪽 끝</th><th>바닥 →<br>작품 아래</th><th>바닥 →<br>작품 위</th><th>중심 높이</th><th>메모</th>'}</tr></thead><tbody>
-    ${rows.map(r=>`<tr><td class="c">${r.n}</td><td>${esc(r.a.title)}${isPh(r.a)?' <span class="muted">'+TR('(빈 캔버스)','(blank canvas)')+'</span>':''}</td><td>${esc(sizeLabel(r.a))}</td><td class="r">${fmtL(outerW(r.a))} × ${fmtL(outerH(r.a))}</td><td class="r">${fmtL(r.left)}</td><td class="r">${fmtL(r.right)}</td><td class="r">${fmtL(r.bottom)}</td><td class="r">${fmtL(r.top)}</td><td class="r"><b>${fmtL(r.center)}</b></td><td>${esc(r.a.note)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">'+TR('걸린 작품 없음','No works hung')+'</p>'}</section>`;
+    ${rows.map(r=>`<tr><td class="c">${r.n}</td><td>${esc(r.a.title)}${isPh(r.a)?' <span class="muted">'+TR('(빈 캔버스)','(blank canvas)')+'</span>':''}</td><td>${esc(sizeLabel(r.a))}</td><td class="r">${r.a.guess?'–':fmtL(outerW(r.a))+' × '+fmtL(outerH(r.a))}</td><td class="r">${r.a.guess?'–':fmtL(r.left)}</td><td class="r">${r.a.guess||w.wGuess?'–':fmtL(r.right)}</td><td class="r">${r.a.guess?'–':fmtL(r.bottom)}</td><td class="r">${r.a.guess?'–':fmtL(r.top)}</td><td class="r"><b>${fmtL(r.center)}</b></td><td>${esc(r.a.note)}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">'+TR('걸린 작품 없음','No works hung')+'</p>'}</section>`;
   }).join('');
   const un=S.artworks.filter(a=>!a.wallId);
   const html=(`<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><title>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</title>
@@ -1997,9 +2251,9 @@ async function exportSheet(){
   @media screen and (max-width:760px){body{margin:14px}section{overflow-x:auto}table{min-width:720px}}
   @media print{.bar{display:none}body{margin:0}}</style></head><body>
   <div class="bar"><button data-print onclick="print()">${TR('인쇄 / PDF로 저장','Print / save as PDF')}</button></div>
-  <header><h1>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</h1><div class="muted">${S.artist?esc(S.artist)+' · ':''}${new Date().toLocaleDateString(EN?'en-US':'ko-KR')} · ${EN?`${S.walls.length} walls · units ${isIn()?'inches':'cm'} · center line ${fmtL(S.eyeLine)}${UL()} · all measurements to outside of frame`:`벽 ${S.walls.length}면 · 단위 ${isIn()?'인치':'cm'} · 중심 기준선 ${fmtL(S.eyeLine)}${UL()} · 모든 치수는 액자 바깥 기준`}</div><div class="muted" style="margin-top:2px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</div></header>
+  <header><h1>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</h1><div class="muted">${S.artist?esc(S.artist)+' · ':''}${new Date().toLocaleDateString(EN?'en-US':'ko-KR')} · ${EN?`${S.walls.length} walls · units ${isIn()?'inches':'cm'} · center line ${fmtL(S.eyeLine)}${UL()} · all measurements to outside of frame, not nail positions`:`벽 ${S.walls.length}면 · 단위 ${isIn()?'인치':'cm'} · 중심 기준선 ${fmtL(S.eyeLine)}${UL()} · 모든 치수는 액자 바깥 기준 · 못 위치 아님`}</div>${guessLeft().length||S.walls.some(w=>w.wGuess&&artsOn(w.id).length)?`<div style="margin-top:8px;padding:8px 10px;background:#fbebe7;color:#b3402f;font-weight:700">${TR('크기를 확인하지 않은 작품이나 벽이 있어요. 설치 치수로 쓰지 마세요.','Some works or walls have no confirmed size. Do not install from this plan.')}</div>`:''}<div class="muted" style="margin-top:2px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</div></header>
   ${parts}
-  ${un.length?`<section><h2>${TR('미배치 작품','Unplaced works')}</h2><table><thead><tr><th>${TR('제목','Title')}</th><th>${TR('규격','Size')}</th><th>${TR('전체 크기','Overall')}</th></tr></thead><tbody>${un.map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(sizeLabel(a))}</td><td>${fmtL(outerW(a))} × ${fmtL(outerH(a))}</td></tr>`).join('')}</tbody></table></section>`:''}
+  ${un.length?`<section><h2>${TR('미배치 작품','Unplaced works')}</h2><table><thead><tr><th>${TR('제목','Title')}</th><th>${TR('규격','Size')}</th><th>${TR('전체 크기','Overall')}</th></tr></thead><tbody>${un.map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(sizeLabel(a))}</td><td>${a.guess?'–':fmtL(outerW(a))+' × '+fmtL(outerH(a))}</td></tr>`).join('')}</tbody></table></section>`:''}
   <footer class="muted" style="text-align:center;margin-top:18px;font-size:11px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</footer>
   </body></html>`);
   const win=window.open('','_blank');
@@ -2053,15 +2307,15 @@ const dz=$('#dropzone');
 dz.addEventListener('click',()=>$('#fileInput').click());
 dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
 dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
-dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');if(e.dataTransfer.files.length)handleFiles(e.dataTransfer.files,null);});
+dz.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();dz.classList.remove('over');if(e.dataTransfer.files.length)handleFiles(e.dataTransfer.files,null);});
 // 라이브러리 위에 작품을 놓으면 벽에서 내리기
 $('.library').addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('application/x-exhibit-art'))e.preventDefault();});
 $('.library').addEventListener('drop',e=>{const id=e.dataTransfer.getData('application/x-exhibit-art');if(!id)return;e.preventDefault();const a=artById(id);if(a&&a.wallId){record();a.wallId=null;renderAll();saveSoon();}});
 document.addEventListener('dragover',e=>e.preventDefault());
-document.addEventListener('drop',e=>e.preventDefault());
+document.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer.files.length&&!M&&!PM&&!WZ.open)handleFiles(e.dataTransfer.files,null);}); // 벽 바깥에 놓아도 걸림
 $('#libFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;U.libFilter=b.dataset.f;renderLibrary();});
 $('#viewSeg').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;U.view=b.dataset.v;U.bgEdit=null;U.zoom=1;renderAll();saveSoon();});
-$('#addWallBtn').onclick=()=>{record();const last=S.walls[S.walls.length-1];const w=newWall(S.walls.length+1,last?.height);if(last)w.color=last.color;S.walls.push(w);U.activeWallId=w.id;U.view='wall';setSel(null);renderAll();saveSoon();toast(EN?`Added '${w.name}'. Set its size on the right.`:`'${w.name}' 추가됨 · 오른쪽에서 크기를 맞춰 주세요`);};
+$('#addWallBtn').onclick=()=>{record();const last=S.walls[S.walls.length-1];const w=newWall(S.walls.length+1,last?.height);if(last)w.color=last.color;S.walls.push(w);U.activeWallId=w.id;U.view='wall';setSel(null);renderAll();saveSoon();toast(EN?`Added '${w.name}'`:`'${w.name}' 추가됨`);};
 const setZoom=z=>{U.zoom=clamp(z,0.25,6);renderStage();};
 $('#zoomIn').onclick=()=>setZoom(U.zoom*1.25);$('#zoomOut').onclick=()=>setZoom(U.zoom/1.25);$('#zoomFit').onclick=()=>setZoom(1);
 $('#canvas').addEventListener('wheel',e=>{if(U.view==='3d'||!(e.ctrlKey||e.metaKey))return;e.preventDefault();setZoom(U.zoom*(e.deltaY<0?1.1:1/1.1));},{passive:false});
@@ -2133,7 +2387,7 @@ $('#pmList').addEventListener('click',async e=>{
     renderProjects();toast(TR('전시 삭제됨','Exhibition deleted'));
   }
 });
-$('#pmNew').onclick=async()=>{await startProject(defaultState(),{});closeProjects();wzOpen(true);};
+$('#pmNew').onclick=async()=>{await startProject(defaultState(),{});closeProjects();};
 $('#pmImport').onclick=()=>$('#projInput').click();
 $('#pmClose').onclick=closeProjects;
 $('#projModal').addEventListener('click',e=>{if(e.target.id==='projModal')closeProjects();});
@@ -2143,16 +2397,16 @@ $('#exportBtn').onclick=e=>{e.stopPropagation();menu.classList.toggle('open');ma
 document.addEventListener('click',()=>menu.classList.remove('open'));
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;menu.classList.remove('open');
   const k=b.dataset.exp;
-  if(k==='sheet'&&!S.artworks.some(a=>a.wallId)&&k!=='elevpng'&&k!=='wallpng'){toast(TR('벽에 걸린 작품이 없어요','No works are hung'));}
+  if(k==='sheet'&&!S.artworks.some(a=>a.wallId)){toast(TR('벽에 걸린 작품이 없어요','No works are hung'));}
   if(k==='backup'){saveProjectFile();return;}
   if(k==='restore'){$('#projInput').click();return;}
-  ({wallpng:exportWallPNG,elevpng:exportElevPNG,sheet:exportSheet,csv:exportCSV})[k]();});
+  ({wallpng:exportWallPNG,elevpng:exportElevPNG,sheet:()=>askSizes(exportSheet),csv:exportCSV})[k]();});
 
 let lastNudge=0;
 document.addEventListener('keydown',e=>{
   const t=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable;
   if(WZ.open){if(e.key==='Escape')wzClose();return;}
-  if(M){if(e.key==='Escape')dismissModal();return;}
+  if(M){if(e.key==='Escape')closeModal();return;}
   if(PM){if(e.key==='Escape')closeProjects();return;}
   if(U.bgEdit&&e.key==='Escape'){U.bgEdit=null;renderAll();return;}
   if((e.ctrlKey||e.metaKey)&&!typing){
@@ -2500,20 +2754,25 @@ window.addEventListener('keyup',e=>V3.keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>V3.keys.clear());
 
 /* 양옆 패널 접기 — 이 브라우저에만 기억 (Ctrl+[ / Ctrl+]) */
-const PANELS={lib:true,insp:true};
-try{Object.assign(PANELS,JSON.parse(localStorage.getItem('exhibit-sim-panels')||'{}'));}catch(e){}
+const PANELS={lib:true,insp:false};
+try{Object.assign(PANELS,JSON.parse(localStorage.getItem('exhibit-sim-panels2')||'{}'));}catch(e){}
 function applyPanels(save){
   const L=$('.layout');
   L.classList.toggle('no-lib',!PANELS.lib);L.classList.toggle('no-insp',!PANELS.insp);
   const lt=$('#libToggle'),it=$('#inspToggle');
   lt.textContent=PANELS.lib?'«':TR('작품 »','Works »');lt.title=PANELS.lib?TR('작품 목록 접기 (Ctrl+[)','Hide works (Ctrl+[)'):TR('작품 목록 펼치기 (Ctrl+[)','Show works (Ctrl+[)');
-  it.textContent=PANELS.insp?'»':TR('« 설정','« Settings');it.title=PANELS.insp?TR('설정 패널 접기 (Ctrl+])','Hide settings (Ctrl+])'):TR('설정 패널 펼치기 (Ctrl+])','Show settings (Ctrl+])');
+  it.textContent=PANELS.insp?TR('설정 닫기 »','Close »'):TR('벽 설정','Wall settings');it.title=PANELS.insp?TR('설정 패널 접기 (Ctrl+])','Hide settings (Ctrl+])'):TR('설정 패널 펼치기 (Ctrl+])','Show settings (Ctrl+])');
   lt.setAttribute('aria-expanded',PANELS.lib);it.setAttribute('aria-expanded',PANELS.insp);
-  if(save){try{localStorage.setItem('exhibit-sim-panels',JSON.stringify(PANELS));}catch(e){}renderStage();}
+  if(save){try{localStorage.setItem('exhibit-sim-panels2',JSON.stringify(PANELS));}catch(e){}renderStage();}
 }
 function togglePanel(k){PANELS[k]=!PANELS[k];applyPanels(true);}
 $('#libToggle').onclick=()=>togglePanel('lib');
-$('#inspToggle').onclick=()=>togglePanel('insp');
+$('#inspToggle').onclick=()=>{if(!PANELS.insp)setSel(null);togglePanel('insp');renderAll();};
+$('#obsBtn').onclick=()=>{setSel(null);renderAll();openInsp(SEC_OB);};
+$('#viewBtn').onclick=e=>{e.stopPropagation();$('#tb2d').classList.toggle('open');};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tb2d,#viewBtn'))$('#tb2d').classList.remove('open');});
+$('#canvas').addEventListener('scroll',placeCard,{passive:true});
+$('#chkModal').addEventListener('keydown',e=>{if(e.key==='Escape')$('#chkX').click();if(e.key==='Enter'&&e.target.tagName==='INPUT'){const l=[...$('#chkBody').querySelectorAll('input')],n=l[l.indexOf(e.target)+1];(n||$('#chkGo')).focus();e.preventDefault();}});
 window.addEventListener('keydown',e=>{
   if(!(e.ctrlKey||e.metaKey)||e.altKey)return;
   if(e.key==='['){e.preventDefault();togglePanel('lib');}
@@ -2583,7 +2842,7 @@ const TIPS=[
 ['#exportBtn','그림, 배치도, 작품 목록을 받거나 백업 파일을 저장·열어요','Save images, the install plan or the artwork list, or save and open a backup file'],
 ['#exportMenu .menu-opt','켜면 저장한 그림의 작품마다 왼쪽 위에 번호가 붙어요',"Adds a number at each work's top-left in saved images"],
 ['#langBtn','영어 화면으로 바꿔요','Switch to Korean'],
-['#addArtBtn','작품 사진을 올리고 크기를 정해요. 로그인 전엔 내 기기에만 저장돼요','Add photos of your works and set their sizes. Saved only on this device until you log in'],
+['#addArtBtn','작품 사진을 고르면 벽에 바로 걸려요. 로그인 전엔 내 기기에만 저장돼요','Pick photos and they hang on the wall right away. Saved only on this device until you log in'],
 ['#libFilter [data-f="all"]','모든 작품','All works'],
 ['#libFilter [data-f="unplaced"]','아직 벽에 걸지 않은 작품만','Only works not on a wall yet'],
 ['#libFilter [data-f="placed"]','벽에 건 작품만','Only works on a wall'],
@@ -2591,7 +2850,7 @@ const TIPS=[
 ['#viewSeg [data-v="elev"]','모든 벽을 나란히 이어서 봐요','See all walls side by side'],
 ['#viewSeg [data-v="3d"]','전시장을 3D로 둘러봐요','Look around the space in 3D'],
 ['#addWallBtn','같은 높이의 벽을 하나 더 만들어요','Add another wall of the same height'],
-['#wzBtn','모양(일자·ㄱ·ㄷ)을 고르거나 직접 만들어 벽 여러 개를 한 번에 만들어요','Pick a shape (straight, L, U) or build your own to make several walls at once'],
+['#obsBtn','작품이 피해야 할 문·창문이나 가구를 넣어요','Add doors, windows or furniture to hang around'],
 ['#mode3d [data-m="orbit"]','위에서 전시장을 돌려 봐요','Orbit the space from above'],
 ['#mode3d [data-m="walk"]','사람 눈높이로 걸어 다니며 봐요','Walk through at eye level'],
 ['#reset3d','처음 보던 시점으로 돌아가요','Go back to the starting view'],
@@ -2751,7 +3010,7 @@ function wzApply(){
   toast(EN?`Created ${nw.length} wall${nw.length>1?'s':''}. Mark doors or text panels under Wall settings > Add obstacle.`:`벽 ${nw.length}개 만들어짐 · 문이나 서문 자리는 벽 설정의 '문·창문·가구 추가'에서 넣어요.`,4500);
 }
 $('#wzClose').onclick=wzClose;
-$('#wzBtn').onclick=()=>wzOpen(false);
+
 (async function init(){
   const ok=await loadFromDB();
   Object.keys(IMAGES).forEach(cacheImage);
@@ -2765,7 +3024,6 @@ $('#wzBtn').onclick=()=>wzOpen(false);
   if(!wallById(U.activeWallId))U.activeWallId=S.walls[0].id;
   U.zoom=1;U.bgEdit=null;
   renderAll();
-  if(!ok)wzOpen(true); // 처음 온 사람: 벽 모양부터
   if(INAPP)tipTimer=setTimeout(showTip,1500);
   cloudInit();
 })();
