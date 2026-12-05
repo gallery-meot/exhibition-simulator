@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-faQJjLwXq6nSzn8aXWLgLLuOCgZcMLIwNwSZBnG6FYU=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-g5mZEaC2m23M7SYwFOKdcVAlZNDABad9UEQ/2Cgkcy0=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -636,6 +636,10 @@ a.brand{color:inherit;text-decoration:none}
 <div class="toast" id="toast"></div>
 
 <script>
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
+(()=>{if(location.hostname!=='gallery-meot.github.io')return;const ev={"#addArtBtn": "시뮬레이터: 작품 사진 추가", "#addPhBtn": "시뮬레이터: 빈 캔버스 추가", "#chkGo": "시뮬레이터: 배치도 만들기", "#outSheetBtn": "시뮬레이터: 배치도 인쇄", "#outSave,#imgBtn": "시뮬레이터: 이미지 저장", "#sendBtn": "시뮬레이터: 이미지 공유"};
+const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
+go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 /* 언어: 저장된 선택 → 없으면 브라우저 언어 */
 const LANG=(()=>{try{const v=localStorage.getItem('exhibit-sim-lang');if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})(); // 브라우저가 한국어면 한국어, 나머지는 영어. 언어 단추로 고른 값이 먼저
 const EN=LANG==='en';
