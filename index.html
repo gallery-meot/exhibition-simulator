@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-4E4sq+oyIcKEeFPd8Uhryxd9hASyqCvmeSqn9P6LMNY=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-AqN1Hr3NOaFMkfaq+Z9O5R7KRVzbL7yizpNsg76Q81M=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -20,16 +20,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
 :root{
-  --bg:#efece6; --panel:#fbfaf8; --ink:#1e2124; --muted:#6a6e74; --faint:#9a9ea4;
-  --line:#e2ded6; --line-strong:#cdc7bc; --accent:#2d5f66; --accent-hover:#234e54; --accent-soft:#e1ecec;
-  --danger:#b3402f; --danger-soft:#fbebe7; --dim:#c4552c; --guide:#d9417a; --canvas:#e3dfd7;
+  --bg:var(--meot-paper,#f4f4f0); --panel:var(--meot-surface,#fff); --ink:var(--meot-ink,#151515); --muted:var(--meot-caption,#5d5d5a); --faint:var(--meot-caption,#5d5d5a);
+  --line:var(--meot-line,#e2e2dc); --line-strong:var(--meot-stone,#8c8c88); --accent:var(--meot-ink,#151515); --accent-hover:var(--meot-ink-hover,#333); --accent-soft:var(--meot-soft,#eaeae4);
+  --danger:var(--meot-danger,#b3261e); --danger-soft:#fbebe7; --dim:#c4552c; --guide:#d9417a; --canvas:#e3dfd7;
   --font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:13px;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-.btn{border:1px solid var(--line-strong);background:#fff;border-radius:6px;padding:6px 10px;line-height:1.25;white-space:nowrap}
+.btn{border:1px solid var(--line-strong);background:#fff;border-radius:var(--meot-radius,8px);padding:6px 10px;line-height:1.25;white-space:nowrap}
 .btn:hover:not(:disabled){background:#f6f4f0;border-color:#b9b2a5}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
@@ -40,7 +40,7 @@ a.btn{color:inherit;text-decoration:none;display:inline-block}
 .btn.sm{padding:4px 8px;font-size:12px}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.4;cursor:default}
-input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line-strong);border-radius:6px;padding:6px 8px;background:#fff;min-width:0;width:100%}
+input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line-strong);border-radius:var(--meot-radius,8px);padding:6px 8px;background:#fff;min-width:0;width:100%}
 textarea{resize:vertical;min-height:54px}
 input[type=checkbox]{width:auto;margin:0;accent-color:var(--accent)}
 input[type=color]{padding:2px;height:30px;width:40px;cursor:pointer}
@@ -95,7 +95,7 @@ a.brand{color:inherit;text-decoration:none}
 .tabs{display:flex;gap:4px;align-items:center;overflow-x:auto;min-width:0;flex:1;padding:1px}
 .tab{border:1px solid transparent;background:transparent;border-radius:6px;padding:5px 10px;white-space:nowrap;color:var(--muted)}
 .tab small{color:var(--faint);margin-left:3px}
-.tab:hover{background:#efece6}
+.tab:hover{background:#eaeae4}
 .tab.active{background:#fff;border-color:var(--line-strong);color:var(--ink);font-weight:600}
 .zoom-label{min-width:44px;text-align:center}
 
@@ -141,7 +141,7 @@ a.brand{color:inherit;text-decoration:none}
 .rx{top:-17px;transform:translateX(-50%)}
 .ry{left:-8px;transform:translate(-100%,-50%)}
 .ry.unit,.rx.unit{color:#a39f97}
-.eye-line{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(45,95,102,.75);pointer-events:none;z-index:1}
+.eye-line{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(21,21,21,.75);pointer-events:none;z-index:1}
 .eye-line span{position:absolute;right:4px;top:-17px;font-size:10px;color:var(--accent);background:rgba(255,255,255,.85);padding:1px 5px;border-radius:3px;white-space:nowrap}
 .wall-empty{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:7%!important;text-align:center;color:#8d887e;font-size:13px;line-height:1.7;pointer-events:none;padding:20px}
 .wall-empty>div{position:relative;z-index:3;background:rgba(246,244,239,.94);padding:10px 16px;border-radius:8px;max-width:100%}
@@ -156,7 +156,7 @@ a.brand{color:inherit;text-decoration:none}
 .art-inner.ph.dark::after{border-color:rgba(255,255,255,.3)}
 .ph-text{display:grid;gap:.3em;padding:9%;line-height:1.25;color:#33363a;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;max-height:100%;overflow:hidden}
 .ph-text strong{font-size:1em;font-weight:700}
-.ph-text span{font-size:.7em;color:#6a6e74;font-variant-numeric:tabular-nums}
+.ph-text span{font-size:.7em;color:#5d5d5a;font-variant-numeric:tabular-nums}
 .ph-text em{font-style:normal;font-size:.7em;white-space:pre-line}
 .ph.dark .ph-text{color:#eee}.ph.dark .ph-text span{color:#bbb}
 .thumb-ph{display:grid!important;place-items:center;font-size:10px;color:#7a7e84;border:1px dashed #c9c3b8;box-sizing:border-box}
@@ -399,9 +399,9 @@ a.brand{color:inherit;text-decoration:none}
 .wz-body{padding:16px 20px;overflow:auto;display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
 .wz-body.pick{display:block}
 .wz-flow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 10px;padding:0;counter-reset:wf;font-size:12px}
-.wz-flow li{counter-increment:wf;padding:4px 10px;border-radius:999px;background:var(--line,#ece8e0);color:var(--muted,#6a6e74)}
+.wz-flow li{counter-increment:wf;padding:4px 10px;border-radius:999px;background:var(--line,#ece8e0);color:var(--muted,#5d5d5a)}
 .wz-flow li::before{content:counter(wf) '. '}
-.wz-flow li.on{background:#2d5f66;color:#fff}
+.wz-flow li.on{background:#151515;color:#fff}
 .wz-shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:10px}
 .wz-shape{border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:12px 8px 9px;display:grid;justify-items:center;gap:7px;font-size:13px;font-weight:600}
 .wz-shape:hover,.wz-shape:focus-visible{border-color:var(--accent);background:var(--accent-soft)}
@@ -502,6 +502,7 @@ a.brand{color:inherit;text-decoration:none}
 /* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드·펼친 폴드에서 공유창이 깨져 보임 */
 @media(min-width:600px){#sendBtn{display:none}}
 </style>
+<link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/exhibition-simulator/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "전시 시뮬레이터", "alternateName": "Exhibition Simulator", "url": "https://gallerymeot.com/exhibition-simulator/", "description": "벽과 작품 크기를 cm로 넣고 끌어다 걸면 설치 치수가 적힌 배치도 PDF를 만들어 주는 무료 도구. 3D 전시장 보기, 작품 목록 엑셀.", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 </head>
@@ -2156,7 +2157,7 @@ function drawPlaceholder(ctx,a,x,y,w,h){
   const m=Math.min(w,h)*0.05;ctx.setLineDash([5,4]);ctx.strokeStyle=dark?'rgba(255,255,255,.35)':'rgba(0,0,0,.25)';ctx.lineWidth=1;ctx.strokeRect(x+m,y+m,w-2*m,h-2*m);ctx.setLineDash([]);
   const base=Math.max(8,Math.min(w/8,h/4.5,44));const maxW=w*0.82;
   const lines=[{t:a.title||UNTITLED,k:1,b:true,c:dark?'#eee':'#2b2e32'}];
-  if(a.showSize!==false)lines.push({t:phSize(a),k:.7,c:dark?'#bbb':'#6a6e74'});
+  if(a.showSize!==false)lines.push({t:phSize(a),k:.7,c:dark?'#bbb':'#5d5d5a'});
   (a.canvasText||'').split('\n').filter(Boolean).forEach(t=>lines.push({t,k:.7,c:dark?'#ddd':'#44484d'}));
   const fnt=(l,s)=>`${l.b?'700 ':''}${s}px Pretendard, 'Malgun Gothic', sans-serif`;
   lines.forEach(l=>{let s=base*l.k;ctx.font=fnt(l,s);while(s>6&&ctx.measureText(l.t).width>maxW){s-=0.5;ctx.font=fnt(l,s);}l.s=s;});
@@ -2187,8 +2188,8 @@ function drawWall(ctx,w,ox,oy,sc,fs){
   ctx.strokeStyle='#8f8a80';ctx.lineWidth=1;ctx.strokeRect(ox+.5,oy+.5,W*sc,H*sc);
   ctx.fillStyle='#55524c';ctx.fillRect(ox-8,oy+H*sc,W*sc+16,4);
   const dark=isDark(w.color);
-  if(S.eyeLine>0&&S.eyeLine<H){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(45,95,102,.6)';ctx.beginPath();const y=oy+(H-S.eyeLine)*sc+.5;ctx.moveTo(ox,y);ctx.lineTo(ox+W*sc,y);ctx.stroke();ctx.restore();
-    ctx.fillStyle='#2d5f66';ctx.font=`${fs*0.8}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='right';ctx.fillText(`${TR('중심 기준선','Center line')} ${fmtL(S.eyeLine)}${UL()}`,ox+W*sc-6,y-5);}
+  if(S.eyeLine>0&&S.eyeLine<H){ctx.save();ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(21,21,21,.6)';ctx.beginPath();const y=oy+(H-S.eyeLine)*sc+.5;ctx.moveTo(ox,y);ctx.lineTo(ox+W*sc,y);ctx.stroke();ctx.restore();
+    ctx.fillStyle='#151515';ctx.font=`${fs*0.8}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='right';ctx.fillText(`${TR('중심 기준선','Center line')} ${fmtL(S.eyeLine)}${UL()}`,ox+W*sc-6,y-5);}
   const pedestals=[];
   obsOn(w.id).forEach(o=>{
     const x=ox+o.x*sc,y=oy+(H-o.fy-o.h)*sc,ww=o.w*sc,hh=o.h*sc;
@@ -2214,7 +2215,7 @@ function drawWall(ctx,w,ox,oy,sc,fs){
     if(S.caption.show)return;
     ctx.textAlign='left';ctx.fillStyle=dark?'#eee':'#2b2e32';ctx.font=`600 ${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;
     ctx.fillText(`${n}. ${a.title||UNTITLED}`,x,y+hh+fs*1.1);
-    ctx.fillStyle=dark?'#bbb':'#6a6e74';ctx.font=`${fs*0.75}px Pretendard, 'Malgun Gothic', sans-serif`;
+    ctx.fillStyle=dark?'#bbb':'#5d5d5a';ctx.font=`${fs*0.75}px Pretendard, 'Malgun Gothic', sans-serif`;
     // 오른쪽 끝 작품의 설명이 그림 밖으로 잘리지 않게 왼쪽으로 당김
     const info=`${sizeLabel(a)} · ${TR('중심','center')} ${fmtL(centerH(a))}${UL()}`+(a.guess?'':` · ${TR('왼쪽','left')} ${fmtL(a.x)}${UL()}`);
     ctx.fillText(info,Math.max(ox,Math.min(x,ox+w.width*sc-ctx.measureText(info).width)),y+hh+fs*2.05);
@@ -2252,9 +2253,9 @@ function wallCanvas(w,maxPx){
   const ml=fs*4,mr=40,mt=fs*4.5,mb=fs*3;
   const c=document.createElement('canvas');c.width=Math.ceil(w.width*sc+ml+mr);c.height=Math.ceil(w.height*sc+mt+mb);
   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-  ctx.fillStyle='#1e2124';ctx.font=`700 ${fs*1.2}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='left';
+  ctx.fillStyle='#151515';ctx.font=`700 ${fs*1.2}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='left';
   ctx.fillText(`${S.title||TR('전시 배치도','Exhibition layout')} — ${w.name}`,ml,fs*1.8);
-  ctx.fillStyle='#6a6e74';ctx.font=`${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;
+  ctx.fillStyle='#5d5d5a';ctx.font=`${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;
   ctx.fillText((EN?`${S.artist?S.artist+' · ':''}Wall ${cm(w.width)} × ${cm(w.height)} · ${artsOn(w.id).length} works · units ${isIn()?'inches':'cm'}`:`${S.artist?S.artist+' · ':''}벽 ${cm(w.width)} × ${cm(w.height)} · 작품 ${artsOn(w.id).length}점 · 단위 ${isIn()?'인치':'cm'}`),ml,fs*3.1);
   drawWall(ctx,w,ml,mt,sc,fs);
   drawCredit(ctx,c,fs*0.85);
@@ -2269,10 +2270,10 @@ function elevCanvas(){
   const sc=Math.min(3,7000/sum);const fs=Math.max(14,Math.min(36,sum*sc/110));const gap=fs*5,ml=fs*4,mt=fs*6,mb=fs*3.2;
   const c=document.createElement('canvas');c.width=Math.ceil(sum*sc+gap*(S.walls.length-1)+ml+50);c.height=Math.ceil(maxH*sc+mt+mb);
   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
-  ctx.fillStyle='#1e2124';ctx.font=`700 ${fs*1.3}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.fillText(`${S.title||TR('전시','Exhibition')} — ${TR('전체 벽','All walls')}`,ml,fs*1.9);
-  ctx.fillStyle='#6a6e74';ctx.font=`${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.fillText((EN?`${S.artist?S.artist+' · ':''}${S.walls.length} walls · total ${dimM(sum)} · ${S.artworks.filter(a=>a.wallId).length} works`:`${S.artist?S.artist+' · ':''}벽 ${S.walls.length}면 · 총 길이 ${dimM(sum)} · 작품 ${S.artworks.filter(a=>a.wallId).length}점`),ml,fs*3.2);
+  ctx.fillStyle='#151515';ctx.font=`700 ${fs*1.3}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.fillText(`${S.title||TR('전시','Exhibition')} — ${TR('전체 벽','All walls')}`,ml,fs*1.9);
+  ctx.fillStyle='#5d5d5a';ctx.font=`${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.fillText((EN?`${S.artist?S.artist+' · ':''}${S.walls.length} walls · total ${dimM(sum)} · ${S.artworks.filter(a=>a.wallId).length} works`:`${S.artist?S.artist+' · ':''}벽 ${S.walls.length}면 · 총 길이 ${dimM(sum)} · 작품 ${S.artworks.filter(a=>a.wallId).length}점`),ml,fs*3.2);
   let x=ml;
-  S.walls.forEach(w=>{const oy=mt+(maxH-w.height)*sc;ctx.fillStyle='#1e2124';ctx.font=`600 ${fs}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='left';ctx.fillText(`${w.name} (${dimM(w.width)})`,x,oy-fs*0.9);drawWall(ctx,w,x,oy,sc,fs);x+=w.width*sc+gap;});
+  S.walls.forEach(w=>{const oy=mt+(maxH-w.height)*sc;ctx.fillStyle='#151515';ctx.font=`600 ${fs}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.textAlign='left';ctx.fillText(`${w.name} (${dimM(w.width)})`,x,oy-fs*0.9);drawWall(ctx,w,x,oy,sc,fs);x+=w.width*sc+gap;});
   drawCredit(ctx,c,fs*0.85);
   return c;
 }
@@ -2304,12 +2305,12 @@ async function exportSheet(){
   const un=S.artworks.filter(a=>!a.wallId);
   const html=(`<!doctype html><html lang="${LANG}"><head><meta charset="utf-8"><title>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
-  <style>@page{size:A4 landscape;margin:12mm}body{font-family:Pretendard,'Malgun Gothic',sans-serif;color:#1e2124;margin:24px;font-size:12px}
-  header{border-bottom:2px solid #1e2124;padding-bottom:10px;margin-bottom:18px}h1{margin:0 0 4px;font-size:20px}.muted{color:#6a6e74}
+  <style>@page{size:A4 landscape;margin:12mm}body{font-family:Pretendard,'Malgun Gothic',sans-serif;color:#151515;margin:24px;font-size:12px}
+  header{border-bottom:2px solid #151515;padding-bottom:10px;margin-bottom:18px}h1{margin:0 0 4px;font-size:20px}.muted{color:#5d5d5a}
   section{page-break-inside:avoid;break-inside:avoid;margin-bottom:28px}section+section{page-break-before:always;break-before:page}
-  h2{font-size:15px;margin:0 0 8px}h2 small{font-weight:400;color:#6a6e74;margin-left:6px}img{max-width:100%;max-height:135mm;display:block;margin-bottom:10px;border:1px solid #eee}
+  h2{font-size:15px;margin:0 0 8px}h2 small{font-weight:400;color:#5d5d5a;margin-left:6px}img{max-width:100%;max-height:135mm;display:block;margin-bottom:10px;border:1px solid #eee}
   table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{border:1px solid #cfc9be;padding:5px 7px;text-align:left;vertical-align:top}th{background:#f3f1ec;font-weight:600;font-size:11px}
-  td.r{text-align:right}td.c{text-align:center}.bar{position:fixed;top:12px;right:16px}.bar button{font:inherit;padding:8px 14px;border-radius:6px;border:0;background:#2d5f66;color:#fff;cursor:pointer}
+  td.r{text-align:right}td.c{text-align:center}.bar{position:fixed;top:12px;right:16px}.bar button{font:inherit;padding:8px 14px;border-radius:8px;border:0;background:#151515;color:#fff;cursor:pointer}
   @media screen and (max-width:760px){body{margin:14px}section{overflow-x:auto}table{min-width:720px}}
   @media print{.bar{display:none}body{margin:0}}</style></head><body>
   <div class="bar"><button data-print onclick="print()">${TR('인쇄 / PDF로 저장','Print / save as PDF')}</button></div>
@@ -2990,7 +2991,7 @@ function planSVG(list,{W=300,H=200,pad=28,from=0,on=-1,labels=true,stroke=5}={})
   const span=Math.max(x1-x0,y1-y0,1),k=Math.min((W-2*pad)/Math.max(x1-x0,span*0.02),(H-2*pad)/Math.max(y1-y0,span*0.02));
   const ox=(W-(x1-x0)*k)/2-x0*k,oy=(H-(y1-y0)*k)/2-y0*k,X=v=>r1(v*k+ox),Y=v=>r1(v*k+oy);
   let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
-  P.forEach((q,i)=>{const old=i<from,c=i===on?'#2d5f66':old?'#bdb7ab':'#2b2e33';
+  P.forEach((q,i)=>{const old=i<from,c=i===on?'#151515':old?'#bdb7ab':'#2b2e33';
     s+=`<line x1="${X(q.a[0])}" y1="${Y(q.a[1])}" x2="${X(q.b[0])}" y2="${Y(q.b[1])}" stroke="${c}" stroke-width="${stroke}" stroke-linecap="square"/>`;
     if(labels){const mx=(X(q.a[0])+X(q.b[0]))/2,my=(Y(q.a[1])+Y(q.b[1]))/2,cx=r1(mx+q.n[0]*15),cy=r1(my+q.n[1]*15);
       s+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${c}"/><text x="${cx}" y="${r1(cy+4)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${i+1}</text>`;

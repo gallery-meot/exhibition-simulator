@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com; media-src 'self'; script-src 'sha256-30MBj7wXbwOID/M1ODUI9QDdylw5DyX2JDUfpGiiaPg=' 'sha256-N+/ABjqZQd6zJ3MeN8oMRlOJ+yTcA3jpPmoCXiON8Rg='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com; media-src 'self'; script-src 'sha256-30MBj7wXbwOID/M1ODUI9QDdylw5DyX2JDUfpGiiaPg=' 'sha256-N+/ABjqZQd6zJ3MeN8oMRlOJ+yTcA3jpPmoCXiON8Rg='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 시뮬레이터 사용법 | gallery MEOT</title>
 <meta name="description" content="작품 사진 넣기부터 크기 적기, 높이·간격 맞추기, 전시장 둘러보기, 배치도 인쇄까지. 전시 시뮬레이터를 순서대로 따라 해 보십시오.">
 <meta property="og:type" content="article">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://gallerymeot.com/exhibition-simulator/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
-:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--teal:#1f6f6b}
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--teal:var(--meot-ink,#151515)}
 *{box-sizing:border-box}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7;word-break:keep-all}
 .wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
@@ -23,9 +23,9 @@ body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);c
 .top a{color:var(--ink);text-decoration:none}
 .brand{font-weight:700;letter-spacing:-.01em}
 h1{font-size:30px;margin:40px 0 10px;letter-spacing:-.03em;line-height:1.3}
-.lead{font-size:17px;color:#333;margin:0 0 6px}
+.lead{font-size:17px;color:var(--ink);margin:0 0 6px}
 .lead2{font-size:15px;color:var(--muted);margin:0 0 22px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:var(--meot-radius,8px);font-size:15px}
 .btn:hover{background:#000}
 .toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:28px 0 8px}
 .toc ol{margin:0;padding-left:20px}
@@ -41,7 +41,7 @@ ol.do li{font-size:16px;margin:6px 0}
 ol.do ul{margin:6px 0;padding-left:18px}
 ol.do ul li{font-size:15px;margin:3px 0}
 b{font-weight:700;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px;white-space:nowrap}
-.tip{background:#eef4f3;border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 16px}
+.tip{background:#eaeae4;border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 16px}
 .tip::before{content:"팁  ";font-weight:700;color:var(--teal)}
 figure{margin:14px 0 6px}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -65,6 +65,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
 footer a{color:var(--muted)}
 @media (max-width:560px){h1{font-size:25px}.figs{grid-template-columns:1fr}h2{font-size:21px}}
 </style>
+<link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/exhibition-simulator/guide/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전시 배치도는 어떻게 만듭니까?", "acceptedAnswer": {"@type": "Answer", "text": "벽과 작품 크기를 cm로 넣고, 작품을 벽에 끌어다 겁니다. 저장·인쇄 ▾에서 배치도(PDF)를 받으면 벽마다 작품 자리와 설치 치수가 적혀 나옵니다."}}, {"@type": "Question", "name": "작품은 바닥에서 몇 cm 높이에 겁니까?", "acceptedAnswer": {"@type": "Answer", "text": "보통 작품 중심을 바닥에서 145cm쯤에 맞춥니다. 전시 시뮬레이터도 145cm를 기본으로 두며, 바꿀 수 있습니다."}}, {"@type": "Question", "name": "로그인하지 않아도 쓸 수 있습니까?", "acceptedAnswer": {"@type": "Answer", "text": "네. 로그인은 선택입니다. 로그인하지 않으면 작업은 지금 쓰는 인터넷 창(브라우저)에만 저장되고, 다른 기기에서는 보이지 않습니다."}}, {"@type": "Question", "name": "폰에서 하던 걸 컴퓨터에서 이어서 할 수 있습니까?", "acceptedAnswer": {"@type": "Answer", "text": "네. 구글, 카카오, 네이버로 로그인해 두면, 같은 계정으로 다른 기기에서 이어서 작업할 수 있습니다."}}, {"@type": "Question", "name": "작업을 파일로 보관할 수도 있습니까?", "acceptedAnswer": {"@type": "Answer", "text": "네. 저장·인쇄 ▾에서 백업 파일 저장을 누르면 사진까지 모두 담긴 파일이 저장됩니다. 나중에 백업 파일 열기로 다시 열어 이어서 고칠 수 있습니다. 배치도(PDF)는 인쇄용이라 다시 고칠 수는 없습니다."}}, {"@type": "Question", "name": "무료입니까?", "acceptedAnswer": {"@type": "Answer", "text": "네. 누구나 무료로 쓸 수 있습니다."}}, {"@type": "Question", "name": "폰에서도 쓸 수 있습니까?", "acceptedAnswer": {"@type": "Answer", "text": "네. 폰에서는 화면 아래 버튼으로 작품 목록, 작품 정보, 저장·공유를 엽니다. 3D로 전시장을 둘러보는 것도 됩니다."}}]}</script>
 </head>
