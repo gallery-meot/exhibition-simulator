@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-j0otMQQKu1+hTzXwPS+Uidcjn3j9jGfWNuGV96yBx0w=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-OJ3xdnAYy9Ikg3SZxtoULYZKjzjsYt4c78SWm/Wt1oY=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -3090,9 +3090,6 @@ $('#wzClose').onclick=wzClose;
   cloudInit();
 })();
 
-/* 주소 이사 안내 (12/11 gallerymeot.com). 새 주소에서는 안 뜸 */
-function moveNote(t,close){if(/(^|\.)gallerymeot\.com$/.test(location.hostname))return;const d=document.createElement('div');d.setAttribute('role','status');Object.assign(d.style,{position:'fixed',left:'50%',bottom:'16px',transform:'translateX(-50%)',zIndex:'9999',width:'min(560px,calc(100% - 24px))',boxSizing:'border-box',background:'#151515',color:'#fff',padding:'12px 40px 12px 14px',borderRadius:'10px',fontSize:'14px',lineHeight:'1.55',boxShadow:'0 4px 18px rgba(0,0,0,.25)',whiteSpace:'pre-line'});d.textContent=t;const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',close);Object.assign(x.style,{position:'absolute',top:'6px',right:'8px',background:'none',border:'0',color:'#fff',fontSize:'22px',cursor:'pointer',lineHeight:'1',padding:'4px'});x.onclick=()=>d.remove();d.appendChild(x);document.body.appendChild(d);}
-setTimeout(async()=>{try{if((await listProjects()).length)moveNote(TR('12월 11일부터 주소가 gallerymeot.com으로 바뀌어요.\n이 기기에 저장된 전시는 새 주소에서 보이지 않아요. 전시마다 \'저장·인쇄 → 백업 파일 저장\'으로 받아 두세요. 로그인해서 클라우드에 저장한 전시는 그대로예요.','From Dec 11 this site moves to gallerymeot.com.\nExhibitions saved on this device won\'t show there. Save a backup file for each one (Save · Print → Save backup file). Exhibitions saved to the cloud stay.'),TR('닫기','Close'));}catch(e){}},2500);
 </script>
 </body>
 </html>
