@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-OJ3xdnAYy9Ikg3SZxtoULYZKjzjsYt4c78SWm/Wt1oY=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-4E4sq+oyIcKEeFPd8Uhryxd9hASyqCvmeSqn9P6LMNY=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
-<meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
+<meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT">
-<meta property="og:description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
+<meta property="og:description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:url" content="https://gallerymeot.com/exhibition-simulator/">
 <meta property="og:image" content="https://gallerymeot.com/exhibition-simulator/og.png">
 <meta property="og:image:width" content="1200">
@@ -520,19 +520,19 @@ a.brand{color:inherit;text-decoration:none}
   <div class="menu">
     <button class="btn primary" id="exportBtn" data-en="Save · Print ▾">저장·인쇄 ▾</button>
     <div class="menu-list" id="exportMenu">
-      <button data-exp="wallpng" data-en="This wall as an image&lt;small&gt;Saves the wall you are looking at as a picture&lt;/small&gt;">지금 벽 이미지<small>보고 있는 벽을 그림으로 받아요</small></button>
-      <button data-exp="sheet" data-en="Install plan (print · PDF)&lt;small&gt;Comes with the install measurements&lt;/small&gt;">배치도 인쇄 (PDF)<small>설치할 때 쓸 치수표가 함께 나와요</small></button>
-      <button data-exp="elevpng" data-en="All walls as an image&lt;small&gt;Puts every wall on one sheet&lt;/small&gt;">모든 벽 이미지<small>벽 전체를 한 장에 담아요</small></button>
-      <button data-exp="csv" data-en="Artwork list (Excel)&lt;small&gt;Artwork details and positions as a table&lt;/small&gt;">작품 목록 (엑셀)<small>작품 정보와 위치를 표로 받아요</small></button>
+      <button data-exp="wallpng" data-en="This wall as an image&lt;small&gt;Saves the wall you are looking at as a picture&lt;/small&gt;">지금 벽 이미지<small>보고 있는 벽을 그림으로 받습니다</small></button>
+      <button data-exp="sheet" data-en="Install plan (print · PDF)&lt;small&gt;Comes with the install measurements&lt;/small&gt;">배치도 인쇄 (PDF)<small>설치할 때 쓸 치수표가 함께 나옵니다</small></button>
+      <button data-exp="elevpng" data-en="All walls as an image&lt;small&gt;Puts every wall on one sheet&lt;/small&gt;">모든 벽 이미지<small>벽 전체를 한 장에 담습니다</small></button>
+      <button data-exp="csv" data-en="Artwork list (Excel)&lt;small&gt;Artwork details and positions as a table&lt;/small&gt;">작품 목록 (엑셀)<small>작품 정보와 위치를 표로 받습니다</small></button>
       <div class="menu-sep" role="separator"></div>
-      <div class="menu-field"><label for="projArtist"><span data-en="Artist name">작가 이름</span><small data-en="Shown on saved images and the install plan">저장한 그림과 배치도에 함께 적혀요</small></label><input id="projArtist" placeholder="안 적어도 괜찮아요" aria-label="작가 이름" data-en-ph="Optional" data-en-aria="Artist name" autocomplete="off"></div>
+      <div class="menu-field"><label for="projArtist"><span data-en="Artist name">작가 이름</span><small data-en="Shown on saved images and the install plan">저장한 그림과 배치도에 함께 적힙니다</small></label><input id="projArtist" placeholder="안 적어도 괜찮습니다" aria-label="작가 이름" data-en-ph="Optional" data-en-aria="Artist name" autocomplete="off"></div>
       <label class="menu-opt"><input type="checkbox" id="optExpNums"> <span data-en="Number the works in images">그림에 작품 번호 넣기</span></label>
       <div class="menu-sep" role="separator"></div>
-      <button data-exp="backup" data-en="Save backup file&lt;small&gt;To move to another computer or keep a copy&lt;/small&gt;">백업 파일 저장<small>다른 컴퓨터로 옮기거나 보관할 때 써요</small></button>
-      <button data-exp="restore" data-en="Open backup file&lt;small&gt;Opens a backup file you saved&lt;/small&gt;">백업 파일 열기<small>저장해 둔 백업 파일을 불러와요</small></button>
+      <button data-exp="backup" data-en="Save backup file&lt;small&gt;To move to another computer or keep a copy&lt;/small&gt;">백업 파일 저장<small>다른 컴퓨터로 옮기거나 보관할 때 씁니다</small></button>
+      <button data-exp="restore" data-en="Open backup file&lt;small&gt;Opens a backup file you saved&lt;/small&gt;">백업 파일 열기<small>저장해 둔 백업 파일을 불러옵니다</small></button>
     </div>
   </div>
-  <a class="btn ghost" id="helpBtn" href="guide/" target="_blank" rel="noopener" title="사용법을 옆에 따로 띄워, 보면서 따라 할 수 있어요" data-en-title="Opens the how-to guide (Korean) in a separate window" data-en="How to use">사용법</a>
+  <a class="btn ghost" id="helpBtn" href="guide/" target="_blank" rel="noopener" title="사용법을 옆에 따로 띄워, 보면서 따라 할 수 있습니다" data-en-title="Opens the how-to guide (Korean) in a separate window" data-en="How to use">사용법</a>
   <button class="btn ghost" id="langBtn"></button>
 </header>
 
@@ -546,8 +546,8 @@ a.brand{color:inherit;text-decoration:none}
   <aside class="library">
     <div class="sheet-head"><b data-en="Artworks">작품</b><button class="btn ghost" data-close-sheet aria-label="닫기" data-en-aria="Close">✕</button></div>
     <div class="lib-head"><h2 data-en="Artworks">작품</h2><span class="lib-count" id="libCount"></span></div>
-    <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 사이즈만으로 걸어 봐요" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
-    <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 끌어다 놓아도 돼요</div>
+    <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 사이즈만으로 걸어 봅니다" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
+    <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 끌어다 놓아도 됩니다</div>
     <div class="seg" id="libFilter" style="align-self:flex-start">
       <button data-f="all" data-en="All">전체</button><button data-f="unplaced" data-en="Not hung">안 건 작품</button><button data-f="placed" data-en="Hung">건 작품</button>
     </div>
@@ -570,7 +570,7 @@ a.brand{color:inherit;text-decoration:none}
       <span class="vsep"></span>
       <button class="btn sm" id="png3d" data-en="Save this view as PNG">이 화면 PNG 저장</button>
       <span class="vsep"></span>
-      <span data-en="Select a wall, then change how it joins in &lt;b&gt;3D layout&lt;/b&gt; on the right">벽이 이어지는 방식은 벽을 고른 뒤 오른쪽 <b>3D 배치</b>에서 바꿔요</span>
+      <span data-en="Select a wall, then change how it joins in &lt;b&gt;3D layout&lt;/b&gt; on the right">벽이 이어지는 방식은 벽을 고른 뒤 오른쪽 <b>3D 배치</b>에서 바꿉니다</span>
     </div>
     <div class="cvwrap">
     <div class="canvas" id="canvas"><div class="stage" id="stage"></div><div id="three" hidden></div>
@@ -588,7 +588,7 @@ a.brand{color:inherit;text-decoration:none}
       <label><input type="checkbox" id="optDims"> <span data-en="Dimensions">치수 표시</span></label>
       <label><input type="checkbox" id="optLabels"> <span data-en="Captions">캡션</span></label>
       <label><span data-en="Units">단위</span> <select id="optUnit"><option value="cm">cm</option><option value="in" data-en="inch">inch</option></select></label>
-      <label title="작품을 끌 때 움직이는 간격이에요" data-en-title="How far works move when dragged"><span data-en="Snap">이동 간격</span> <select id="optSnap"></select></label>
+      <label title="작품을 끌 때 움직이는 간격입니다" data-en-title="How far works move when dragged"><span data-en="Snap">이동 간격</span> <select id="optSnap"></select></label>
       <label><span data-en="Center line">중심 기준선</span> <input type="text" inputmode="decimal" id="optEye" style="width:64px"> <span id="optEyeU">cm</span></label>
       <div class="hint" id="hint2d" data-en="Drag to move · Drag on empty wall to select several (&lt;kbd&gt;Shift&lt;/kbd&gt;+click adds) · Arrow keys nudge (&lt;kbd&gt;Shift&lt;/kbd&gt; more) · &lt;kbd&gt;Alt&lt;/kbd&gt;+drag skips guides · &lt;kbd&gt;Delete&lt;/kbd&gt; take off wall · &lt;kbd&gt;Ctrl&lt;/kbd&gt;+wheel zoom">드래그로 이동 · 빈 곳을 드래그해 여러 개 선택 (<kbd>Shift</kbd>+클릭으로 추가) · 방향키로 조금씩 (<kbd>Shift</kbd> 크게) · <kbd>Alt</kbd>+드래그 정렬 가이드 끔 · <kbd>Delete</kbd> 벽에서 내리기 · <kbd>Ctrl</kbd>+휠 확대</div>
     </div>
@@ -600,7 +600,7 @@ a.brand{color:inherit;text-decoration:none}
 </main>
 <nav class="mtabs" id="mtabs"><button data-mt="lib"><i>▦</i><span data-en="Artworks">작품</span></button><button data-mt="insp"><i>⚙</i><span id="mtInspLbl">설정</span><span class="dot" id="mtDot" hidden></span></button><button data-mt="out"><i>↗</i><span data-en="Save · Share">저장·공유</span></button></nav>
 <footer class="credit"><span><span data-en="Exhibition Simulator">전시 시뮬레이터</span> · made by <a class="home" href="../">gallery MEOT</a></span><a class="tip" id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer">☕ 커피 한 잔으로 응원하기</a><a class="tip2" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a></footer>
-<div class="qr-pop" id="qrPop" hidden role="dialog" aria-label="카카오페이 QR"><button class="btn ghost qr-x" id="qrClose" aria-label="닫기">✕</button><b>☕ 커피 한 잔으로 응원하기</b><svg viewBox="-2 -2 41 41" role="img" aria-label="카카오페이 송금 QR"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#111b33" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM25 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM35 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM34 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM36 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM36 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM27 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM0 23h1v1h-1zM1 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM0 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM3 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM0 27h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM0 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM0 30h1v1h-1zM1 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM9 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM17 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM36 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM14 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM25 36h1v1h-1zM28 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1z"/><image href="data:image/png;base64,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" x="12.60" y="15.33" width="11.80" height="6.34"/></svg><p>휴대폰 카메라로 찍으면<br>카카오페이로 보낼 수 있어요.</p></div>
+<div class="qr-pop" id="qrPop" hidden role="dialog" aria-label="카카오페이 QR"><button class="btn ghost qr-x" id="qrClose" aria-label="닫기">✕</button><b>☕ 커피 한 잔으로 응원하기</b><svg viewBox="-2 -2 41 41" role="img" aria-label="카카오페이 송금 QR"><rect x="-2" y="-2" width="41" height="41" fill="#fff"/><path fill="#111b33" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM25 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM23 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM21 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM30 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM33 11h1v1h-1zM35 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM8 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM34 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM32 15h1v1h-1zM33 15h1v1h-1zM34 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM31 17h1v1h-1zM34 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM36 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM33 19h1v1h-1zM36 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM27 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM33 20h1v1h-1zM34 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM11 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM33 21h1v1h-1zM35 21h1v1h-1zM36 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM0 23h1v1h-1zM1 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM0 25h1v1h-1zM3 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM24 25h1v1h-1zM26 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM34 25h1v1h-1zM0 26h1v1h-1zM3 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM30 26h1v1h-1zM33 26h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM36 26h1v1h-1zM0 27h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM27 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM0 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM0 30h1v1h-1zM1 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM11 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM35 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM23 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM15 33h1v1h-1zM18 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM34 33h1v1h-1zM35 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM9 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM23 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM11 35h1v1h-1zM13 35h1v1h-1zM17 35h1v1h-1zM20 35h1v1h-1zM23 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM31 35h1v1h-1zM32 35h1v1h-1zM33 35h1v1h-1zM36 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM11 36h1v1h-1zM14 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM25 36h1v1h-1zM28 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1z"/><image href="data:image/png;base64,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" x="12.60" y="15.33" width="11.80" height="6.34"/></svg><p>휴대폰 카메라로 찍으면<br>카카오페이로 보낼 수 있습니다.</p></div>
 
 <div class="modal-back" id="chkModal" role="dialog" aria-modal="true"><div class="modal" style="width:min(560px,100%)"><div class="modal-head"><h3 data-en="Check sizes">크기 확인</h3><div class="spacer"></div><button class="btn ghost" id="chkX" aria-label="닫기" data-en-aria="Close">✕</button></div><div class="chk-body" id="chkBody"></div><div class="modal-foot"><button class="btn primary" id="chkGo" data-en="Make install plan">배치도 만들기</button></div></div></div>
 
@@ -623,7 +623,7 @@ a.brand{color:inherit;text-decoration:none}
   <div class="modal" style="width:min(640px,100%)">
     <div class="modal-head"><h3 data-en="My exhibitions">내 전시</h3><div class="spacer"></div><button class="btn ghost" id="pmClose" aria-label="닫기" data-en-aria="Close">✕</button></div>
     <div class="pm-list" id="pmList"></div>
-    <div class="modal-foot"><span class="pm-note" id="pmNote">이 브라우저에만 저장돼요.</span><button class="btn" id="pmImport" data-en="Open backup file">백업 파일 열기</button><button class="btn primary" id="pmNew" data-en="+ New exhibition">+ 새 전시</button></div>
+    <div class="modal-foot"><span class="pm-note" id="pmNote">이 브라우저에만 저장됩니다.</span><button class="btn" id="pmImport" data-en="Open backup file">백업 파일 열기</button><button class="btn primary" id="pmNew" data-en="+ New exhibition">+ 새 전시</button></div>
   </div>
 </div>
 <div class="modal-back" id="wallModal" role="dialog" aria-modal="true" aria-labelledby="wzHead">
@@ -638,7 +638,7 @@ a.brand{color:inherit;text-decoration:none}
 <div class="toast" id="toast"></div>
 
 <script>
-/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
 (()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#addArtBtn": "시뮬레이터: 작품 사진 추가", "#addPhBtn": "시뮬레이터: 빈 캔버스 추가", "#chkGo": "시뮬레이터: 배치도 만들기", "#outSheetBtn": "시뮬레이터: 배치도 인쇄", "#outSave,#imgBtn": "시뮬레이터: 이미지 저장", "#sendBtn": "시뮬레이터: 이미지 공유"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
@@ -789,9 +789,9 @@ function issues(a){
   if(!a.wallId)return[];
   const w=wallById(a.wallId);if(!w)return[];
   const R=rectA(a),out=[];
-  if(R.x<-0.01||R.y<-0.01||R.x+R.w>w.width+0.01||R.y+R.h>w.height+0.01)out.push(TR('작품 일부가 벽 밖으로 나갔어요.','Part of the work is off the wall.'));
-  artsOn(w.id).forEach(b=>{if(b!==a&&overlap(R,rectA(b)))out.push(EN?`Overlaps '${b.title||UNTITLED}'.`:`'${b.title||'무제'}'와 겹쳐요.`);});
-  obsOn(w.id).forEach(o=>{if(overlap(R,rectO(o)))out.push(EN?`Overlaps ${o.label}.`:`${o.label}과(와) 겹쳐요.`);});
+  if(R.x<-0.01||R.y<-0.01||R.x+R.w>w.width+0.01||R.y+R.h>w.height+0.01)out.push(TR('작품 일부가 벽 밖으로 나갔습니다.','Part of the work is off the wall.'));
+  artsOn(w.id).forEach(b=>{if(b!==a&&overlap(R,rectA(b)))out.push(EN?`Overlaps '${b.title||UNTITLED}'.`:`'${b.title||'무제'}'와 겹칩니다.`);});
+  obsOn(w.id).forEach(o=>{if(overlap(R,rectO(o)))out.push(EN?`Overlaps ${o.label}.`:`${o.label}과(와) 겹칩니다.`);});
   return out;
 }
 
@@ -905,10 +905,10 @@ function showTip(){
   const tip=nextTip();if(!tip)return;
   if(document.hidden||$('#toast').classList.contains('show')){tipTimer=setTimeout(showTip,1500);return;}
   tipShownThisVisit=true;markTip(tip);
-  if(tip==='inapp'){toast(TR("다른 브라우저에선 작업이 안 보일 수 있어요.\n옮길 땐 '저장·인쇄 ▾ > 백업 파일 저장' → '백업 파일 열기'","Your work may not show up in other browsers.\nTo move it: Save · Print ▾ > Save backup file → Open backup file"),10000);return;}
-  toast(tip==='walk'?TR('3D에서 전시장 안을 걸어 볼 수 있어요',(MOB()?'Tap':'Click')+' 3D to walk through your show')
-    :MOB()?TR('아래 저장·공유에서 배치도를 인쇄하거나 PDF로 받을 수 있어요','Print or save your install plan from Save · Share below')
-    :TR('저장·인쇄에서 배치도를 인쇄하거나 PDF로 받을 수 있어요','Print or save your install plan from Save · Print'),7000);
+  if(tip==='inapp'){toast(TR("다른 브라우저에선 작업이 안 보일 수 있습니다.\n옮길 땐 '저장·인쇄 ▾ > 백업 파일 저장' → '백업 파일 열기'","Your work may not show up in other browsers.\nTo move it: Save · Print ▾ > Save backup file → Open backup file"),10000);return;}
+  toast(tip==='walk'?TR('3D에서 전시장 안을 걸어 볼 수 있습니다',(MOB()?'Tap':'Click')+' 3D to walk through your show')
+    :MOB()?TR('아래 저장·공유에서 배치도를 인쇄하거나 PDF로 받을 수 있습니다','Print or save your install plan from Save · Share below')
+    :TR('저장·인쇄에서 배치도를 인쇄하거나 PDF로 받을 수 있습니다','Print or save your install plan from Save · Print'),7000);
 }
 /* 브라우저에 "이 사이트 데이터는 지우지 말아 달라"고 한 번 요청 (허락은 브라우저가 정함) */
 let persistAsked=false;
@@ -923,7 +923,7 @@ function saveSoon(){
   saveTimer=setTimeout(async()=>{
     try{await writeProject();checkTips();askPersist();cloudPushSoon();
       const t=new Date();$('#saveStatus').textContent=TR('이 기기에 저장됨 ','Saved in this browser ')+t.toTimeString().slice(0,5);}
-    catch(e){$('#saveStatus').textContent=TR('자동 저장 안 됨 · 백업 파일로 저장하세요','Autosave failed — save a backup file');}
+    catch(e){$('#saveStatus').textContent=TR('자동 저장 안 됨 · 백업 파일로 저장하십시오','Autosave failed — save a backup file');}
   },500);
 }
 /* ───────── 클라우드 저장 (gallery MEOT 로그인했을 때만) ─────────
@@ -1062,8 +1062,8 @@ async function cloudInit(){
 function renderCloudNote(){
   const n=$('#pmNote');if(!n)return;
   n.innerHTML=CLOUD.uid
-    ?TR('로그인돼 있어요. 전시가 클라우드에도 저장돼 다른 기기에서 이어서 할 수 있어요.','You are signed in. Exhibitions are saved to the cloud so you can continue on another device.')
-    :TR('이 브라우저에만 저장돼요. ','Saved in this browser only. ')+`<a href="${LOGIN_URL}">${TR('로그인하면 다른 기기에서도 이어서 할 수 있어요','Sign in to continue on other devices')}</a>`;
+    ?TR('로그인돼 있습니다. 전시가 클라우드에도 저장돼 다른 기기에서 이어서 할 수 있습니다.','You are signed in. Exhibitions are saved to the cloud so you can continue on another device.')
+    :TR('이 브라우저에만 저장됩니다. ','Saved in this browser only. ')+`<a href="${LOGIN_URL}">${TR('로그인하면 다른 기기에서도 이어서 할 수 있습니다','Sign in to continue on other devices')}</a>`;
 }
 function persistImage(id){idb.run('images','readwrite',s=>s.put(IMAGES[id],imgKey(id))).catch(()=>{});}
 async function replaceAllImages(){
@@ -1128,7 +1128,7 @@ function loadAndResize(file){
       URL.revokeObjectURL(url);
       resolve({dataUrl:c.toDataURL('image/jpeg',0.9),iw:cw,ih:ch});
     };
-    im.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(TR('이미지를 열 수 없어요','Can\'t open image')));};
+    im.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(TR('이미지를 열 수 없습니다','Can\'t open image')));};
     im.src=url;
   });
 }
@@ -1255,7 +1255,7 @@ function renderCard(){
     c.querySelectorAll('button[data-c]').forEach(b=>{const k=b.dataset.c;if(k==='ok')return;b.onclick=()=>{
       if(k==='more')openInsp();
       else if(k==='size')openSizeModal({mode:'edit',art:a});
-      else if(k==='off'){record();a.wallId=null;setSel(null);renderAll();saveSoon();toast(TR('벽에서 내림 (목록에는 남아 있어요)','Taken off the wall (still in the list)'));}
+      else if(k==='off'){record();a.wallId=null;setSel(null);renderAll();saveSoon();toast(TR('벽에서 내림 (목록에는 남아 있습니다)','Taken off the wall (still in the list)'));}
       else if(k==='row')doAlign('gap',selArtsOnOneWall(),ROW_GAP);
       else if(k==='eye')doAlign('eye',selArtsOnOneWall());
       else if(k==='del'){record();const ids=new Set(sel.ids);S.obstacles=S.obstacles.filter(o=>!ids.has(o.id));setSel(null);renderAll();saveSoon();}
@@ -1319,7 +1319,7 @@ function askSizes(next){
   const arts=guessLeft(),walls=S.walls.filter(w=>w.wGuess&&artsOn(w.id).length);
   if(!arts.length&&!walls.length)return next();
   const m=$('#chkModal');
-  $('#chkBody').innerHTML=`<p class="note" style="margin:0 0 12px">${TR('설치할 때 쓸 치수예요. 비워 두면 배치도에 ‘크기 확인 전’으로 적혀요.','These become the install measurements. Anything left blank is marked ‘Size not set’.')}</p>
+  $('#chkBody').innerHTML=`<p class="note" style="margin:0 0 12px">${TR('설치할 때 쓸 치수입니다. 비워 두면 배치도에 ‘크기 확인 전’으로 적힙니다.','These become the install measurements. Anything left blank is marked ‘Size not set’.')}</p>
     ${walls.map(w=>`<div class="chk-r" data-w="${w.id}"><i class="chk-w"></i><span>${esc(w.name)} ${TR('가로 길이','width')}</span><span class="sz-in"><input type="text" inputmode="decimal" placeholder="${fmtL(w.width)}" aria-label="${TR('가로 길이','Width')}"> ${UL()}</span></div>`).join('')}
     ${arts.map(a=>`<div class="chk-r" data-a="${a.id}">${thumb(a,'lib-thumb')}<span>${esc(a.title||UNTITLED)}</span><span class="sz-in"><input type="text" inputmode="decimal" placeholder="${TR('가로','Width')}" aria-label="${TR('가로','Width')}"> × <input type="text" inputmode="decimal" placeholder="${TR('세로','Height')}" aria-label="${TR('세로','Height')}"> ${UL()}</span></div>`).join('')}`;
   m.classList.add('show');
@@ -1375,7 +1375,7 @@ function renderModal(){
   $('#mQueue').textContent='';
   const isSquare=M.type==='S'||(M.type==='C'&&false);
   let h=`<label class="field"><span>${TR('작품 제목','Title')}</span><input id="mTitleIn" value="${esc(M.title)}" placeholder="${ph?TR('가제 (예: 바다 연작 3)','Working title (e.g. Sea series 3)'):UNTITLED}"></label>
-  ${ph?'<p class="note" style="margin-top:-4px">'+TR('아직 만들지 않은 작품의 자리를 잡아 볼 수 있어요. 나중에 사진을 넣으면 그대로 바뀌어요.','Reserve a spot for a work you haven\'t made yet. Add a photo later and it swaps in place.')+'</p>':''}
+  ${ph?'<p class="note" style="margin-top:-4px">'+TR('아직 만들지 않은 작품의 자리를 잡아 볼 수 있습니다. 나중에 사진을 넣으면 그대로 바뀝니다.','Reserve a spot for a work you haven\'t made yet. Add a photo later and it swaps in place.')+'</p>':''}
   <span class="m-label">${TR('규격','Standard size')}</span>
   <div class="seg" id="mTypes" style="margin-bottom:10px">${['F','P','M','S','C'].map(t=>`<button data-t="${t}" class="${M.type===t?'active':''}">${TYPE_LABEL[t]}</button>`).join('')}</div>`;
   if(M.type!=='C'){
@@ -1389,7 +1389,7 @@ function renderModal(){
     h+=`<span class="m-label">${TR('방향','Orientation')}</span><div class="seg" id="mOrient" style="margin-bottom:12px"><button data-o="land" class="${M.orient==='land'?'active':''}">${TR('가로형','Landscape')} ▭</button><button data-o="port" class="${M.orient==='port'?'active':''}">${TR('세로형','Portrait')} ▯</button></div>`;
   }
   h+=`<div class="m-row"><div style="width:110px"><span class="m-label">${TR('액자 두께 (한쪽)','Frame width (each side)')}</span><div class="unit-in"><input ${lenAttr()} id="mFrame" min="0" step="0.5" value="${fmtL(M.frame)}"><i>${UL()}</i></div></div>
-    <div><span class="m-label">${TR('액자 색','Frame color')}</span><div class="swatches ${M.frame>0?'':'off'}" id="mFCWrap" title="${M.frame>0?'':TR('색을 고르면 액자가 생겨요','Pick a color to add a frame')}">${FRAME_COLORS.map(c=>`<button class="sw ${M.frameColor===c?'active':''}" data-fc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="mFC" value="${M.frameColor}"></div></div></div>
+    <div><span class="m-label">${TR('액자 색','Frame color')}</span><div class="swatches ${M.frame>0?'':'off'}" id="mFCWrap" title="${M.frame>0?'':TR('색을 고르면 액자가 생깁니다','Pick a color to add a frame')}">${FRAME_COLORS.map(c=>`<button class="sw ${M.frameColor===c?'active':''}" data-fc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="mFC" value="${M.frameColor}"></div></div></div>
     ${ph?`<label class="field"><span>${TR('캔버스 가운데에 적을 문구 (선택)','Text on the canvas (optional)')}</span><textarea id="mCText" placeholder="${TR('예: 2027 신작 예정 · 유화','e.g. New work 2027 · oil')}">${esc(M.canvasText)}</textarea></label>
     <div class="m-row"><div><span class="m-label">${TR('캔버스 색','Canvas color')}</span><div class="swatches">${CANVAS_COLORS.map(c=>`<button class="sw ${M.canvasColor===c?'active':''}" data-cc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="mCC" value="${M.canvasColor}"></div></div></div>
     <label class="check"><input type="checkbox" id="mShowSize" ${M.showSize?'checked':''}> ${TR('캔버스에 사이즈 적기','Show size on canvas')}</label>`
@@ -1404,7 +1404,7 @@ function renderModal(){
   const cw=$('#mCW'),ch=$('#mCH');
   if(cw){cw.addEventListener('input',()=>{M.cw=r1(parseLen(cw.value)||0);renderModalPreview();});ch.addEventListener('input',()=>{M.ch=r1(parseLen(ch.value)||0);renderModalPreview();});
     const rb=$('#mRatio');if(rb)rb.addEventListener('click',()=>{M.ch=r1((Number(M.cw)||0)/imgRatio());ch.value=fmtL(M.ch);renderModalPreview();});}
-  const fcOn=()=>{const wr=$('#mFCWrap');wr.classList.toggle('off',!(M.frame>0));wr.title=M.frame>0?'':TR('색을 고르면 액자가 생겨요','Pick a color to add a frame');};
+  const fcOn=()=>{const wr=$('#mFCWrap');wr.classList.toggle('off',!(M.frame>0));wr.title=M.frame>0?'':TR('색을 고르면 액자가 생깁니다','Pick a color to add a frame');};
   const fcPick=()=>{if(!(M.frame>0))M.frame=isIn()?2.54:3;};
   $('#mFrame').addEventListener('input',e=>{M.frame=Math.max(0,r1(parseLen(e.target.value)||0));fcOn();renderModalPreview();});
   $('#mForm').querySelectorAll('[data-fc]').forEach(b=>b.addEventListener('click',()=>{M.frameColor=b.dataset.fc;fcPick();renderModal();}));
@@ -1427,7 +1427,7 @@ function computeSizeFromPreset(){try{const t=M.type;M.type=U.lastSize?.type||'F'
 function renderModalPreview(){
   const {w,h}=computeSize();const f=M.frame||0;const ow=w+2*f,oh=h+2*f;
   const box=$('#mPreview');box.innerHTML='';
-  if(!(w>0&&h>0)){$('#mInfo').textContent=TR('크기를 입력해 주세요.','Enter a size.');return;}
+  if(!(w>0&&h>0)){$('#mInfo').textContent=TR('크기를 입력해 주십시오.','Enter a size.');return;}
   const sc=Math.min(250/ow,250/oh);
   const fake={w,h,frame:f,frameColor:M.frameColor,fit:M.fit,rot:M.rot,src:M.src,title:(M.title||'').trim()||UNTITLED,
     sizeType:M.type,sizeNo:M.no,canvasColor:M.canvasColor,canvasText:M.canvasText,showSize:M.showSize};
@@ -1438,16 +1438,16 @@ function renderModalPreview(){
   const warns=[];
   const diff=ir?Math.abs(Math.log(ar/ir)):0;
   if(!ir){}
-  else if((ir>1.03&&ar<0.97)||(ir<0.97&&ar>1.03))warns.push(EN?`The photo is ${ir>1?'landscape':'portrait'} but the work is set to ${ar>1?'landscape':'portrait'}. Check the orientation.`:`사진은 ${ir>1?'가로형':'세로형'}인데 작품은 ${ar>1?'가로형':'세로형'}으로 골랐어요. 방향을 확인해 주세요.`);
-  else if(ir&&diff>0.04&&M.fit==='cover')warns.push('i:'+TR('사진과 작품 비율이 달라 가장자리가 조금 잘려 보여요. 잘리지 않게 하려면 "사진 전체 보이기"를 켜세요.','The photo and work ratios differ, so edges are slightly cropped. Turn on "Show whole photo" to avoid cropping.'));
+  else if((ir>1.03&&ar<0.97)||(ir<0.97&&ar>1.03))warns.push(EN?`The photo is ${ir>1?'landscape':'portrait'} but the work is set to ${ar>1?'landscape':'portrait'}. Check the orientation.`:`사진은 ${ir>1?'가로형':'세로형'}인데 작품은 ${ar>1?'가로형':'세로형'}으로 골랐습니다. 방향을 확인해 주십시오.`);
+  else if(ir&&diff>0.04&&M.fit==='cover')warns.push('i:'+TR('사진과 작품 비율이 달라 가장자리가 조금 잘려 보입니다. 잘리지 않게 하려면 "사진 전체 보이기"를 켜십시오.','The photo and work ratios differ, so edges are slightly cropped. Turn on "Show whole photo" to avoid cropping.'));
   const wall=activeWall();
-  if(ow>wall.width||oh>wall.height)warns.push(EN?`Larger than the current wall (${cm(wall.width)} × ${cm(wall.height)}).`:`현재 벽(${cm(wall.width)} × ${cm(wall.height)})보다 커요.`);
+  if(ow>wall.width||oh>wall.height)warns.push(EN?`Larger than the current wall (${cm(wall.width)} × ${cm(wall.height)}).`:`현재 벽(${cm(wall.width)} × ${cm(wall.height)})보다 큽니다.`);
   $('#mWarn').innerHTML=warns.map(x=>x.startsWith('i:')?`<div class="warn info">${esc(x.slice(2))}</div>`:`<div class="warn">${esc(x)}</div>`).join('');
 }
 function closeModal(){$('#sizeModal').classList.remove('show');M=null;}
 function confirmModal(place){
   const {w,h}=computeSize();
-  if(!(w>0&&h>0)){toast(TR('작품 크기를 입력해 주세요','Enter the artwork size'));return;}
+  if(!(w>0&&h>0)){toast(TR('작품 크기를 입력해 주십시오','Enter the artwork size'));return;}
   U.lastSize={type:M.type,no:M.no,frame:M.frame,frameColor:M.frameColor};
   record();
   if(M.mode==='new'){
@@ -1522,8 +1522,8 @@ const ALIGN={
   middle(list){const c=centerH(list[0]);list.forEach(a=>a.fy=r2(c-outerH(a)/2));},
   hcenter(list){const w=wallById(list[0].wallId);const L=Math.min(...list.map(a=>a.x)),R=Math.max(...list.map(a=>a.x+outerW(a)));const dx=(w.width-(R-L))/2-L;list.forEach(a=>a.x=r1(a.x+dx));},
   between(list){const s=list.slice().sort((a,b)=>a.x-b.x);if(s.length<3)return;const L=s[0].x,R=s[s.length-1].x+outerW(s[s.length-1]);const tot=s.reduce((t,a)=>t+outerW(a),0);const g=(R-L-tot)/(s.length-1);let x=L;s.forEach(a=>{a.x=r1(x);x+=outerW(a)+g;});},
-  even(list){const w=wallById(list[0].wallId);const s=list.slice().sort((a,b)=>a.x-b.x);const tot=s.reduce((t,a)=>t+outerW(a),0);const g=(w.width-tot)/(s.length+1);if(g<0){toast(TR('작품들이 벽보다 넓어요','The works are wider than the wall'));}let x=g;s.forEach(a=>{a.x=r1(x);x+=outerW(a)+g;});},
-  gap(list,gap){const w=wallById(list[0].wallId);const s=list.slice().sort((a,b)=>a.x-b.x);const tot=s.reduce((t,a)=>t+outerW(a),0)+gap*(s.length-1);let x=(w.width-tot)/2;if(tot>w.width)toast(TR('간격을 적용하면 벽보다 넓어져요','With this gap the group is wider than the wall'));s.forEach(a=>{a.x=r1(x);x+=outerW(a)+gap;});}
+  even(list){const w=wallById(list[0].wallId);const s=list.slice().sort((a,b)=>a.x-b.x);const tot=s.reduce((t,a)=>t+outerW(a),0);const g=(w.width-tot)/(s.length+1);if(g<0){toast(TR('작품들이 벽보다 넓습니다','The works are wider than the wall'));}let x=g;s.forEach(a=>{a.x=r1(x);x+=outerW(a)+g;});},
+  gap(list,gap){const w=wallById(list[0].wallId);const s=list.slice().sort((a,b)=>a.x-b.x);const tot=s.reduce((t,a)=>t+outerW(a),0)+gap*(s.length-1);let x=(w.width-tot)/2;if(tot>w.width)toast(TR('간격을 적용하면 벽보다 넓어집니다','With this gap the group is wider than the wall'));s.forEach(a=>{a.x=r1(x);x+=outerW(a)+gap;});}
 };
 function doAlign(kind,list,arg){if(!list.length)return;record();ALIGN[kind](list,arg);renderAll();saveSoon();}
 
@@ -1631,7 +1631,7 @@ function buildWall(w,sc,opts){
   const nums=numbering(w.id);
   artsOn(w.id).forEach(a=>wallEl.appendChild(buildArt(a,w,sc,nums.get(a.id))));
   if(!artsOn(w.id).length&&opts.rulers){
-    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin"><button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button><span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸려요','or drop photos onto the wall')}</span>${un?`<span>${TR('목록의 작품을 누르면 이 벽에 걸려요','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
+    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin"><button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button><span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸립니다','or drop photos onto the wall')}</span>${un?`<span>${TR('목록의 작품을 누르면 이 벽에 걸립니다','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
     box.querySelector('[data-b="photo"]').onclick=()=>$('#fileInput').click();box.querySelector('[data-b="ph"]').onclick=()=>$('#addPhBtn').click();wallEl.appendChild(box);
   }
   refreshDims(wallEl,w,sc);
@@ -1835,7 +1835,7 @@ function itemPointerDown(e,kind,item,w,sc,d){
 /* ───────── library ───────── */
 /* 폰: 안 걸린 작품이면 걸고, 벽에서 보여줌 */
 function showArt(a){
-  if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}saveSoon();toast(TR(`${activeWall().name}에 걸림 · 손가락으로 끌어 옮겨요`,`Hung on ${activeWall().name}. Drag with your finger to move it`));}
+  if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없습니다','No free space left on this wall'));return;}saveSoon();toast(TR(`${activeWall().name}에 걸림 · 손가락으로 끌어 옮깁니다`,`Hung on ${activeWall().name}. Drag with your finger to move it`));}
   setSel('art',[a.id]);U.activeWallId=a.wallId;if(U.view!=='wall'){U.view='wall';U.zoom=1;}SHEET=null;applySheet();renderAll();
 }
 /* 목록 한 줄: ⋯ 또는 왼쪽으로 밀면 벽에 걸기·삭제 */
@@ -1849,7 +1849,7 @@ function bindRow(li,a){
     if(k==='del'){record();S.artworks=S.artworks.filter(x=>x.id!==a.id);if(sel.kind==='art'&&sel.ids.includes(a.id))setSel(null);renderAll();saveSoon();toastUndo(TR('삭제됨','Deleted'));}
     else if(a.wallId){record();a.wallId=null;if(sel.kind==='art'&&sel.ids.includes(a.id))setSel(null);renderAll();saveSoon();toast(TR('벽에서 내림','Taken off the wall'));}
     else if(MOB())showArt(a);
-    else{record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}
+    else{record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없습니다','No free space left on this wall'));return;}setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}
   });
   let p=null,swiped=false;
   li.addEventListener('pointerdown',e=>{swiped=false;p=e.pointerType==='mouse'?null:{x:e.clientX,y:e.clientY};});
@@ -1867,7 +1867,7 @@ function renderLibrary(){
   let arts=S.artworks;
   if(U.libFilter==='unplaced')arts=arts.filter(a=>!a.wallId);
   if(U.libFilter==='placed')arts=arts.filter(a=>a.wallId);
-  if(!arts.length){list.appendChild(el('li','lib-empty',S.artworks.length?TR('해당하는 작품이 없어요.','No matching works.'):TR('아직 작품이 없어요.<br>사진을 올리거나, 사진 없이 크기만 넣어 빈 캔버스로 걸 수 있어요.<br>다 걸면 이미지로 저장하거나 배치도를 인쇄해요.','No works yet.<br>Add a photo, or hang a blank canvas with just its size.<br>When you are done, save an image or print the install plan.')));return;}
+  if(!arts.length){list.appendChild(el('li','lib-empty',S.artworks.length?TR('해당하는 작품이 없습니다.','No matching works.'):TR('아직 작품이 없습니다.<br>사진을 올리거나, 사진 없이 크기만 넣어 빈 캔버스로 걸 수 있습니다.<br>다 걸면 이미지로 저장하거나 배치도를 인쇄합니다.','No works yet.<br>Add a photo, or hang a blank canvas with just its size.<br>When you are done, save an image or print the install plan.')));return;}
   arts.forEach(a=>{
     const w=a.wallId&&wallById(a.wallId);const bad=issues(a).length>0;
     const li=el('li','lib-item'+(sel.kind==='art'&&sel.ids.includes(a.id)?' sel':''),
@@ -1885,7 +1885,7 @@ function renderLibrary(){
       else setSel('art',[a.id]);
       if(a.wallId&&!e.shiftKey)U.activeWallId=a.wallId;renderAll();
     });
-    li.addEventListener('dblclick',()=>{if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}});
+    li.addEventListener('dblclick',()=>{if(!a.wallId){record();if(hangOn(activeWall(),[a]).length){toast(TR('벽에 빈자리가 없습니다','No free space left on this wall'));return;}setSel('art',[a.id]);if(U.view!=='wall')U.view='wall';renderAll();saveSoon();}});
     list.appendChild(li);
   });
 }
@@ -1930,7 +1930,7 @@ function inspArt(a){
       <dt>${TR('바닥 → 작품 위','Floor → work top')}</dt><dd>${cm(a.fy+outerH(a))}</dd>
     </dl>
     <div class="btn-row"><button class="btn sm" data-act="eye">${TR('중심을 기준선','Center on line ')}(${fmtL(S.eyeLine)}${UL()})${TR('에','')}</button><button class="btn sm" data-act="hc">${TR('벽 가로 중앙에','Center on wall')}</button></div>`
-    :`<p class="note">${TR('벽을 고르거나 목록에서 벽으로 끌어다 놓으면 걸려요.','Pick a wall, or drag the work from the list onto a wall.')}</p>`}
+    :`<p class="note">${TR('벽을 고르거나 목록에서 벽으로 끌어다 놓으면 걸립니다.','Pick a wall, or drag the work from the list onto a wall.')}</p>`}
   </div>
   <div class="sec"><h4>${TR('크기·액자','Size & frame')}</h4>
     <dl class="readout">
@@ -1947,11 +1947,11 @@ function inspArt(a){
     <span class="m-label">${TR('캔버스 색','Canvas color')}</span><div class="swatches" style="margin-bottom:8px">${CANVAS_COLORS.map(c=>`<button class="sw ${(a.canvasColor||'#ffffff')===c?'active':''}" data-cc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="iCC" value="${a.canvasColor||'#ffffff'}"></div>
     <label class="check"><input type="checkbox" id="iShowSize" ${a.showSize!==false?'checked':''}> ${TR('캔버스에 사이즈 적기','Show size on canvas')}</label>
     <div class="btn-col"><button class="btn primary" data-act="photo">${TR('작품 사진 넣기','Add artwork photo')}</button></div>
-    <p class="note">${TR('사진을 넣으면 위치와 크기는 그대로 두고 사진만 바뀌어요.','Adding a photo keeps the position and size; only the image changes.')}</p>`
+    <p class="note">${TR('사진을 넣으면 위치와 크기는 그대로 두고 사진만 바뀝니다.','Adding a photo keeps the position and size; only the image changes.')}</p>`
     :`<div class="btn-row"><button class="btn sm" data-act="photo">${TR('사진 바꾸기','Replace photo')}</button><button class="btn sm" data-act="unphoto">${TR('빈 캔버스로 바꾸기','Turn into blank canvas')}</button></div>`}
   </div>
-  <div class="sec"><h4>${TR('캡션','Caption')}</h4>${w?capPicker(capPos(a),'iCap'):'<p class="note">'+TR('벽에 걸면 캡션 위치를 정할 수 있어요.','Hang the work to set its caption position.')+'</p>'}
-    <p class="note">${EN?`The caption shows the details below (title · medium · year${S.caption.price?' · price':''}). Change its size and gap in wall settings.`:`캡션에는 아래 작품 정보(제목·재료·연도${S.caption.price?'·가격':''})가 들어가요. 크기와 간격은 벽 설정에서 바꿔요.`}</p></div>
+  <div class="sec"><h4>${TR('캡션','Caption')}</h4>${w?capPicker(capPos(a),'iCap'):'<p class="note">'+TR('벽에 걸면 캡션 위치를 정할 수 있습니다.','Hang the work to set its caption position.')+'</p>'}
+    <p class="note">${EN?`The caption shows the details below (title · medium · year${S.caption.price?' · price':''}). Change its size and gap in wall settings.`:`캡션에는 아래 작품 정보(제목·재료·연도${S.caption.price?'·가격':''})가 들어갑니다. 크기와 간격은 벽 설정에서 바꿉니다.`}</p></div>
   <div class="sec"><h4>${TR('작품 정보','Artwork details')}</h4>
     <label class="field"><span>${TR('제목','Title')}</span><input id="iTitle"></label>
     <div class="grid2"><label class="field"><span>${TR('제작 연도','Year')}</span><input id="iYear" placeholder="2026"></label><label class="field"><span>${TR('가격','Price')}</span><input id="iPrice" placeholder="${TR('예: 1,200,000원','e.g. $1,200')}"></label></div>
@@ -1989,7 +1989,7 @@ function inspArt(a){
 function inspMulti(list){
   const on=selArtsOnOneWall();const w=on.length&&wallById(on[0].wallId);
   insp.innerHTML=`<div class="insp-kicker">${TR('여러 작품','Multiple works')}</div><h3>${EN?list.length+' selected':list.length+'점 선택됨'}</h3>
-  <p class="note">${TR('정렬 기준은 <b>처음 선택한 작품</b>이에요','Alignment follows the <b>first selected work</b>')}${w?` (${esc(on[0].title||UNTITLED)})`:''}. ${TR('한 벽에 걸린 작품만 정렬돼요.','Only works on one wall are aligned.')}</p>
+  <p class="note">${TR('정렬 기준은 <b>처음 선택한 작품</b>입니다','Alignment follows the <b>first selected work</b>')}${w?` (${esc(on[0].title||UNTITLED)})`:''}. ${TR('한 벽에 걸린 작품만 정렬됩니다.','Only works on one wall are aligned.')}</p>
   ${w?`<div class="sec"><h4>${TR('높이 맞추기','Align height')}</h4>
     <div class="btn-col"><button class="btn" data-al="eye">${TR('모두 중심을 기준선','Center all on line ')}(${fmtL(S.eyeLine)}${UL()})${TR('에','')}</button></div>
     <div class="btn-row"><button class="btn sm" data-al="top">${TR('위 맞춤','Top')}</button><button class="btn sm" data-al="middle">${TR('중심 맞춤','Middle')}</button><button class="btn sm" data-al="bottom">${TR('아래 맞춤','Bottom')}</button></div></div>
@@ -2000,7 +2000,7 @@ function inspMulti(list){
       <button class="btn" data-al="hcenter">${TR('묶음을 벽 가운데로','Center group on wall')}</button>
     </div>
     <div class="m-row" style="margin-top:4px"><div style="width:110px"><span class="m-label">${TR('작품 사이 간격','Gap between works')}</span>${unitInput('iGap',fmtL(U.lastGap??20),{step:1,min:0})}</div><button class="btn" id="iGapBtn">${TR('간격 지정해 가운데 정렬','Center with this gap')}</button></div>
-  </div>`:'<p class="note">'+TR('선택한 작품이 아직 벽에 없어요.','The selected works aren\'t on a wall yet.')+'</p>'}
+  </div>`:'<p class="note">'+TR('선택한 작품이 아직 벽에 없습니다.','The selected works aren\'t on a wall yet.')+'</p>'}
   <div class="sec"><h4>${TR('캡션 위치 (선택한 작품 모두)','Caption position (all selected)')}</h4>${(()=>{const ps=[...new Set(list.map(capPos))];return capPicker(ps.length===1?ps[0]:'mixed','iCapM');})()}</div>
   <div class="sec"><div class="btn-row"><button class="btn sm" data-act="unplace">${TR('모두 벽에서 내리기','Take all off wall')}</button><button class="btn sm danger" data-act="del">${TR('모두 삭제','Delete all')}</button></div></div>`;
   bindCapPicker('iCapM',()=>list);
@@ -2022,8 +2022,8 @@ function inspObs(o){
   ${o.type==='pedestal'||o.type==='table'?`<label class="field"><span>${TR('벽에서 띄운 거리 (3D)','Distance from wall (3D)')}</span>${unitInput('oOff',fmtL(o.off??50),{min:0})}</label>${o.shape==='round'&&o.type==='pedestal'?'<span></span>':''}`:''}
   <label class="field"><span>${TR('벽 왼쪽 끝 → 왼쪽','Wall left edge → left')}</span>${unitInput('oX',fmtL(o.x))}</label><label class="field"><span>${TR('바닥 → 아래','Floor → bottom')}</span>${unitInput('oFy',fmtL(o.fy))}</label></div>
   ${canRot(o)?`<span class="m-label">${TR('돌리기 (위에서 볼 때 시계 방향)','Rotate (clockwise from above)')}</span><div class="btn-row rot-row"><button class="btn sm" data-rot="-15" title="${TR('반시계 방향으로 15° (3D에서 Shift+R)','15° counter-clockwise (Shift+R in 3D)')}">↺ 15°</button><label class="rot-in"><input id="oRot" type="number" step="5" value="${rotOf(o)}" aria-label="${TR('돌린 각도','Rotation')}">°</label><button class="btn sm" data-rot="15" title="${TR('시계 방향으로 15° (3D에서 R)','15° clockwise (R in 3D)')}">↻ 15°</button><button class="btn sm" data-rot="90">90°</button></div>`:''}
-  <p class="note">${EN?(o.type==='table'?`A table standing in front of the wall (${fmtL(o.w)} × ${fmtL(o.d??60)} × ${fmtL(o.h)}${UL()} high). Drawn as top and legs seen from the front; works it hides get a red outline.`:o.type==='pedestal'?`A pedestal standing in front of the wall (${o.shape==='round'?`Ø ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × ${fmtL(o.h)}${UL()} high). Drawn as seen from the front; works it hides get a red outline.`:'Works that overlap an obstacle get a red outline.'):(o.type==='table'?`벽 앞에 놓는 테이블이에요 (${fmtL(o.w)} × ${fmtL(o.d??60)} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 상판과 다리로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려줘요.`:o.type==='pedestal'?`벽 앞에 놓는 전시대예요 (${o.shape==='round'?`지름 ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 모습으로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려줘요.`:'작품과 겹치면 빨간 테두리로 알려줘요.')}</p></div>
-  <div class="sec"><div class="btn-row"><button class="btn sm" id="oDup" title="${TR('같은 크기로 옆에 하나 더 놓아요','Adds another one of the same size next to it')}">${o.type==='etc'?TR('하나 더 추가','Add another'):(EN?'Add '+OBSTACLES[o.type].name.toLowerCase():OBSTACLES[o.type].name+' 추가')}</button><button class="btn sm danger" id="oDel">${TR('삭제','Delete')}</button></div></div>`;
+  <p class="note">${EN?(o.type==='table'?`A table standing in front of the wall (${fmtL(o.w)} × ${fmtL(o.d??60)} × ${fmtL(o.h)}${UL()} high). Drawn as top and legs seen from the front; works it hides get a red outline.`:o.type==='pedestal'?`A pedestal standing in front of the wall (${o.shape==='round'?`Ø ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × ${fmtL(o.h)}${UL()} high). Drawn as seen from the front; works it hides get a red outline.`:'Works that overlap an obstacle get a red outline.'):(o.type==='table'?`벽 앞에 놓는 테이블입니다 (${fmtL(o.w)} × ${fmtL(o.d??60)} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 상판과 다리로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려 줍니다.`:o.type==='pedestal'?`벽 앞에 놓는 전시대입니다 (${o.shape==='round'?`지름 ${fmtL(o.w)}`:`${fmtL(o.w)} × ${fmtL(o.d??30)}`} × 높이 ${fmtL(o.h)}${UL()}). 정면에서 본 모습으로 그려지고, 뒤에 걸린 작품을 가리면 빨간 테두리로 알려 줍니다.`:'작품과 겹치면 빨간 테두리로 알려 줍니다.')}</p></div>
+  <div class="sec"><div class="btn-row"><button class="btn sm" id="oDup" title="${TR('같은 크기로 옆에 하나 더 놓습니다','Adds another one of the same size next to it')}">${o.type==='etc'?TR('하나 더 추가','Add another'):(EN?'Add '+OBSTACLES[o.type].name.toLowerCase():OBSTACLES[o.type].name+' 추가')}</button><button class="btn sm danger" id="oDel">${TR('삭제','Delete')}</button></div></div>`;
   bindText('oLabel',()=>o.label,v=>o.label=v);
   insp.querySelectorAll('[data-rot]').forEach(b=>b.addEventListener('click',()=>rotFurn(o,Number(b.dataset.rot))));
   const ri=document.getElementById('oRot');if(ri)ri.addEventListener('change',()=>{const v=parseFloat(ri.value);if(!Number.isFinite(v)){renderInspector();return;}record();o.rot=normRot(v);renderAll();saveSoon();});
@@ -2034,8 +2034,8 @@ function inspObs(o){
   bindNum('oD',v=>o.d=r1(v),{min:1});bindNum('oOff',v=>o.off=r1(v),{min:0});
   const shp=$('#oShape');if(shp)shp.addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||b.dataset.sh===o.shape)return;record();o.shape=b.dataset.sh;if(o.shape==='round')o.d=o.w;renderAll();saveSoon();});
   $('#oDup').onclick=()=>{const c={...o,id:uid('o')};
-    if(c.type==='table'||c.type==='pedestal'){if(w&&!spotFurn(c,w)){c.x=r1(clamp(o.x+o.w+10,0,Math.max(0,w.width-o.w)));toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주세요','No free spot, so it overlaps. Drag it into place'));}}
-    else if(w&&!spotObs(c,w)){toast(TR('벽에 빈자리가 없어요','No free space left on this wall'));return;}
+    if(c.type==='table'||c.type==='pedestal'){if(w&&!spotFurn(c,w)){c.x=r1(clamp(o.x+o.w+10,0,Math.max(0,w.width-o.w)));toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주십시오','No free spot, so it overlaps. Drag it into place'));}}
+    else if(w&&!spotObs(c,w)){toast(TR('벽에 빈자리가 없습니다','No free space left on this wall'));return;}
     record();S.obstacles.push(c);setSel('obs',[c.id]);renderAll();saveSoon();};
   $('#oDel').onclick=()=>{record();S.obstacles=S.obstacles.filter(x=>x!==o);setSel(null);renderAll();saveSoon();};
 }
@@ -2046,12 +2046,12 @@ function inspWall(w){
   <div class="sec">
     <label class="field"><span>${TR('벽 이름','Wall name')}</span><input id="wName" placeholder="${TR('예: 입구 정면 벽','e.g. Wall facing entrance')}"></label>
     <div class="grid2"><label class="field"><span>${TR('가로 길이','Width')}</span>${unitInput('wW',fmtL(w.width),{step:10,min:30})}</label><label class="field"><span>${TR('높이','Height')}</span>${unitInput('wH',fmtL(w.height),{step:10,min:50})}</label></div>
-    <p class="note num">${dimM(w.width)} × ${dimM(w.height)} · ${w.hGuess?TR('높이는 임시값이에요. ','Height is a placeholder. '):''}${isIn()?TR('인치는 1/8″ 단위로 반올림해 보여 줘요. 24 1/2처럼 분수로 적어도 돼요.','Inches are shown to the nearest 1/8″. You can type fractions like 24 1/2.'):TR('실제 위치와 크기는 모두 cm로 계산돼요.','All positions and sizes are in cm.')}</p>
+    <p class="note num">${dimM(w.width)} × ${dimM(w.height)} · ${w.hGuess?TR('높이는 임시값입니다. ','Height is a placeholder. '):''}${isIn()?TR('인치는 1/8″ 단위로 반올림해 보여 줍니다. 24 1/2처럼 분수로 적어도 됩니다.','Inches are shown to the nearest 1/8″. You can type fractions like 24 1/2.'):TR('실제 위치와 크기는 모두 cm로 계산됩니다.','All positions and sizes are in cm.')}</p>
     ${idx>0?`<span class="m-label">${EN?`3D layout · how it joins '${esc(S.walls[idx-1].name)}'`:`3D 배치 · '${esc(S.walls[idx-1].name)}'에 이어지는 방식`}</span>
     <div class="seg" id="wTurnSeg" style="margin-bottom:8px">${[['90',TR('안쪽 90°','Inward 90°')],['0',TR('일직선','Straight')],['-90',TR('바깥 90°','Outward 90°')]].map(([v,t])=>`<button data-t="${v}" class="${String(w.turn??90)===v?'active':''}">${t}</button>`).join('')}</div>
     <div class="grid2"><label class="field"><span>${TR('꺾는 각도','Turn angle')}</span>${unitInput('wTurn',String(r1(w.turn??90)),{step:5,unit:'°'})}</label><label class="field"><span>${TR('이전 벽과의 간격','Gap from previous wall')}</span>${unitInput('wGap',fmtL(w.gap||0),{step:10,min:0})}</label></div>
-    <p class="note" style="margin-top:0">${TR('입구처럼 이전 벽과 사이가 비어 있으면 그 너비를 넣어요.','If there\'s an opening before this wall (like an entrance), enter its width as the gap.')}</p>`
-    :`<p class="note" style="margin-top:0">${TR('3D에서는 이 벽이 기준이고, 다음 벽들이 순서대로 이어 붙어요.','In 3D this wall is the starting point; the next walls join on in order.')}</p>`}
+    <p class="note" style="margin-top:0">${TR('입구처럼 이전 벽과 사이가 비어 있으면 그 너비를 넣습니다.','If there\'s an opening before this wall (like an entrance), enter its width as the gap.')}</p>`
+    :`<p class="note" style="margin-top:0">${TR('3D에서는 이 벽이 기준이고, 다음 벽들이 순서대로 이어 붙습니다.','In 3D this wall is the starting point; the next walls join on in order.')}</p>`}
     <div class="btn-row"><button class="btn sm" id="wWz">${TR('ㄱ자·ㄷ자 벽 만들기','Build L or U shaped walls')}</button></div></div>
   <div class="sec"><h4>${TR('벽 색·사진','Wall color & photo')}</h4>
     <span class="m-label">${TR('벽 색','Wall color')}</span>
@@ -2060,8 +2060,8 @@ function inspWall(w){
     ${w.bg?`<div class="btn-row"><button class="btn sm ${U.bgEdit===w.id?'primary':''}" id="wBgEdit">${U.bgEdit===w.id?TR('맞추기 끝','Done'):TR('사진 위치 맞추기','Adjust photo')}</button><button class="btn sm" id="wBgFit">${TR('벽에 꽉 채우기','Fill wall')}</button><button class="btn sm" id="wBgChange">${TR('바꾸기','Replace')}</button><button class="btn sm danger" id="wBgDel">${TR('빼기','Remove')}</button></div>
     <div class="range-row"><span>${TR('진하기','Strength')}</span><input type="range" id="wBgOp" min="10" max="100" value="${Math.round(w.bg.op*100)}"></div>
     <label class="field"><span>${TR('사진 가로 크기','Photo width')}</span>${unitInput('wBgW',fmtL(w.bg.w),{min:1})}</label>
-    ${U.bgEdit===w.id?`<p class="note" style="margin-top:0">${TR('벽 위에서 끌면 사진이 움직이고, 마우스 휠로 크기를 바꿔요. 사진 속 벽 모서리를 벽 끝선에 맞춰 보세요.','Drag on the wall to move the photo; use the mouse wheel to resize. Line up the wall edges in the photo with the wall outline.')}</p>`:''}`
-    :`<div class="btn-row"><button class="btn sm" id="wBgAdd">${TR('벽 사진 넣기','Add wall photo')}</button></div><p class="note" style="margin-top:0">${TR('전시장 벽을 정면에서 찍은 사진을 깔고 그 위에 작품을 걸어 볼 수 있어요.','Put a straight-on photo of the real wall behind your works.')}</p>`}
+    ${U.bgEdit===w.id?`<p class="note" style="margin-top:0">${TR('벽 위에서 끌면 사진이 움직이고, 마우스 휠로 크기를 바꿉니다. 사진 속 벽 모서리를 벽 끝선에 맞춰 보십시오.','Drag on the wall to move the photo; use the mouse wheel to resize. Line up the wall edges in the photo with the wall outline.')}</p>`:''}`
+    :`<div class="btn-row"><button class="btn sm" id="wBgAdd">${TR('벽 사진 넣기','Add wall photo')}</button></div><p class="note" style="margin-top:0">${TR('전시장 벽을 정면에서 찍은 사진을 깔고 그 위에 작품을 걸어 볼 수 있습니다.','Put a straight-on photo of the real wall behind your works.')}</p>`}
   </div>
   <div class="sec"><h4>${TR('벽 순서·복제·삭제','Order, duplicate, delete')}</h4>
     <div class="btn-row"><button class="btn sm" id="wLeft" ${idx===0?'disabled':''}>← ${TR('앞으로','Earlier')}</button><button class="btn sm" id="wRight" ${idx===S.walls.length-1?'disabled':''}>${TR('뒤로','Later')} →</button><button class="btn sm" id="wDup">${TR('벽 복제','Duplicate wall')}</button><button class="btn sm danger" id="wDel" ${S.walls.length<2?'disabled':''}>${TR('벽 삭제','Delete wall')}</button></div>
@@ -2069,7 +2069,7 @@ function inspWall(w){
   <div class="sec"><h4>${TR('이 벽의 작품','Works on this wall')} <span>${EN?arts.length:arts.length+'점'}</span></h4>
     ${arts.length?`<ul class="wall-art-list">${arts.map((a,i)=>`<li data-id="${a.id}"><b>${i+1}</b><span>${esc(a.title||UNTITLED)}</span><em class="num">${TR('중심','Center')} ${fmtL(centerH(a))}</em></li>`).join('')}</ul>
     <div class="btn-col"><button class="btn" data-wal="eye">${TR('모두 중심을 기준선','Center all on line ')}(${fmtL(S.eyeLine)}${UL()})${TR('에','')}</button><button class="btn" data-wal="even">${TR('모두 같은 간격으로 배치','Space all evenly')}</button></div>`
-    :`<p class="note">${unplaced?(EN?`${unplaced} unplaced work(s). Drag them in from the list on the left.`:`미배치 작품 ${unplaced}점이 있어요. 왼쪽 목록에서 끌어오세요.`):TR('아직 걸린 작품이 없어요.','Nothing hung yet.')}</p>`}
+    :`<p class="note">${unplaced?(EN?`${unplaced} unplaced work(s). Drag them in from the list on the left.`:`미배치 작품 ${unplaced}점이 있습니다. 왼쪽 목록에서 끌어오십시오.`):TR('아직 걸린 작품이 없습니다.','Nothing hung yet.')}</p>`}
   </div>
   <div class="sec"><h4>${TR('바닥','Floor')} <span>${TR('모든 벽 공통','All walls')}</span></h4>
     <span class="m-label">${TR('바닥 색','Floor color')}</span>
@@ -2077,7 +2077,7 @@ function inspWall(w){
     <span class="m-label">${TR('바닥 이미지','Floor image')}</span>
     ${FLOOR().img?`<div class="btn-row"><button class="btn sm" id="flImgChange">${TR('바꾸기','Replace')}</button><button class="btn sm danger" id="flImgDel">${TR('빼기','Remove')}</button></div>
     <label class="field"><span>${TR('무늬 한 장 가로 크기','Pattern tile width')}</span>${unitInput('flTile',fmtL(FLOOR().tile),{step:5,min:5})}</label>`
-    :`<div class="btn-row"><button class="btn sm" id="flImgAdd">${TR('바닥 이미지 넣기','Add floor image')}</button></div><p class="note" style="margin-top:0">${TR('나무, 콘크리트 같은 바닥 무늬 사진을 넣으면 바닥 전체에 이어 깔아요.','Add a photo of a floor pattern, like wood or concrete. It repeats across the whole floor.')}</p>`}
+    :`<div class="btn-row"><button class="btn sm" id="flImgAdd">${TR('바닥 이미지 넣기','Add floor image')}</button></div><p class="note" style="margin-top:0">${TR('나무, 콘크리트 같은 바닥 무늬 사진을 넣으면 바닥 전체에 이어 깝니다.','Add a photo of a floor pattern, like wood or concrete. It repeats across the whole floor.')}</p>`}
   </div>
   <div class="sec"><h4>${TR('캡션 설정','Caption settings')} <span>${TR('모든 벽 공통','All walls')}</span></h4>
     <label class="check"><input type="checkbox" id="cShow" ${S.caption.show?'checked':''}> ${TR('캡션 보이기','Show captions')}</label>
@@ -2085,7 +2085,7 @@ function inspWall(w){
     <label class="check"><input type="checkbox" id="cPrice" ${S.caption.price?'checked':''}> ${TR('가격 표시','Show price')}</label>
     ${arts.length?`<span class="m-label">${TR('이 벽 작품 캡션 위치 한꺼번에','Caption position for all works on this wall')}</span>${(()=>{const ps=[...new Set(arts.map(capPos))];return capPicker(ps.length===1?ps[0]:'mixed','wCap');})()}`:''}
   </div>
-  <div class="sec"><h4>${SEC_OB}</h4><p class="note" style="margin-top:0">${TR('작품이 피해야 할 문·창문·콘센트나 벽 앞 가구를 넣어요.','Mark spots to keep clear, like doors, windows and outlets.')}</p>
+  <div class="sec"><h4>${SEC_OB}</h4><p class="note" style="margin-top:0">${TR('작품이 피해야 할 문·창문·콘센트나 벽 앞 가구를 넣습니다.','Mark spots to keep clear, like doors, windows and outlets.')}</p>
     <div class="btn-row">${Object.entries(OBSTACLES).map(([k,v])=>`<button class="btn sm" data-ob="${k}">+ ${v.name}</button>`).join('')}</div></div>`;
   bindText('wName',()=>w.name,v=>w.name=v);
   $('#cShow').onchange=e=>{record();S.caption.show=e.target.checked;renderAll();saveSoon();};
@@ -2119,7 +2119,7 @@ function inspWall(w){
   $('#wDup').onclick=()=>{record();const nw={...w,id:uid('w'),name:w.name+TR(' 복사',' copy')};if(w.bg)nw.bg={...w.bg};S.walls.splice(idx+1,0,nw);
     artsOn(w.id).forEach(a=>S.artworks.push({...a,id:uid('a'),wallId:nw.id}));obsOn(w.id).forEach(o=>S.obstacles.push({...o,id:uid('o'),wallId:nw.id}));
     U.activeWallId=nw.id;renderAll();saveSoon();toast(TR('벽과 작품 배치 복제됨','Wall and its layout duplicated'));};
-  $('#wDel').onclick=()=>{if(!confirm(EN?`Delete '${w.name}'?\nIts works go back to unplaced.`:`'${w.name}'을(를) 삭제할까요?\n걸려 있던 작품은 미배치로 돌아가요.`))return;record();
+  $('#wDel').onclick=()=>{if(!confirm(EN?`Delete '${w.name}'?\nIts works go back to unplaced.`:`'${w.name}'을(를) 삭제하시겠습니까?\n걸려 있던 작품은 미배치로 돌아갑니다.`))return;record();
     artsOn(w.id).forEach(a=>a.wallId=null);S.obstacles=S.obstacles.filter(o=>o.wallId!==w.id);S.walls=S.walls.filter(x=>x!==w);renderAll();saveSoon();};
   insp.querySelectorAll('.wall-art-list li').forEach(li=>li.addEventListener('click',()=>{setSel('art',[li.dataset.id]);renderAll();}));
   insp.querySelectorAll('[data-wal]').forEach(b=>b.addEventListener('click',()=>doAlign(b.dataset.wal,artsOn(w.id))));
@@ -2129,7 +2129,7 @@ function inspWall(w){
     const o={id:uid('o'),wallId:w.id,type:b.dataset.ob,label:t.name,w:Math.min(t.w,w.width),h:Math.min(h,w.height),x:r1(Math.max(0,(w.width-t.w)/2)),fy};
     if(t.shape)o.shape=t.shape;if(t.d)o.d=t.d;
     const furn=o.type==='table'||o.type==='pedestal';
-    if(furn&&!spotFurn(o,w))toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주세요','No free spot, so it overlaps. Drag it into place'));
+    if(furn&&!spotFurn(o,w))toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주십시오','No free spot, so it overlaps. Drag it into place'));
     S.obstacles.push(o);setSel('obs',[o.id]);if(!furn)U.view='wall';renderAll();saveSoon();
   }));
 }
@@ -2313,14 +2313,14 @@ async function exportSheet(){
   @media screen and (max-width:760px){body{margin:14px}section{overflow-x:auto}table{min-width:720px}}
   @media print{.bar{display:none}body{margin:0}}</style></head><body>
   <div class="bar"><button data-print onclick="print()">${TR('인쇄 / PDF로 저장','Print / save as PDF')}</button></div>
-  <header><h1>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</h1><div class="muted">${S.artist?esc(S.artist)+' · ':''}${new Date().toLocaleDateString(EN?'en-US':'ko-KR')} · ${EN?`${S.walls.length} walls · units ${isIn()?'inches':'cm'} · center line ${fmtL(S.eyeLine)}${UL()} · all measurements to outside of frame, not nail positions`:`벽 ${S.walls.length}면 · 단위 ${isIn()?'인치':'cm'} · 중심 기준선 ${fmtL(S.eyeLine)}${UL()} · 모든 치수는 액자 바깥 기준 · 못 위치 아님`}</div>${guessLeft().length||S.walls.some(w=>w.wGuess&&artsOn(w.id).length)?`<div style="margin-top:8px;padding:8px 10px;background:#fbebe7;color:#b3402f;font-weight:700">${TR('크기를 확인하지 않은 작품이나 벽이 있어요. 설치 치수로 쓰지 마세요.','Some works or walls have no confirmed size. Do not install from this plan.')}</div>`:''}<div class="muted" style="margin-top:2px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</div></header>
+  <header><h1>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</h1><div class="muted">${S.artist?esc(S.artist)+' · ':''}${new Date().toLocaleDateString(EN?'en-US':'ko-KR')} · ${EN?`${S.walls.length} walls · units ${isIn()?'inches':'cm'} · center line ${fmtL(S.eyeLine)}${UL()} · all measurements to outside of frame, not nail positions`:`벽 ${S.walls.length}면 · 단위 ${isIn()?'인치':'cm'} · 중심 기준선 ${fmtL(S.eyeLine)}${UL()} · 모든 치수는 액자 바깥 기준 · 못 위치 아님`}</div>${guessLeft().length||S.walls.some(w=>w.wGuess&&artsOn(w.id).length)?`<div style="margin-top:8px;padding:8px 10px;background:#fbebe7;color:#b3402f;font-weight:700">${TR('크기를 확인하지 않은 작품이나 벽이 있습니다. 설치 치수로 쓰지 마십시오.','Some works or walls have no confirmed size. Do not install from this plan.')}</div>`:''}<div class="muted" style="margin-top:2px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</div></header>
   ${parts}
   ${un.length?`<section><h2>${TR('미배치 작품','Unplaced works')}</h2><table><thead><tr><th>${TR('제목','Title')}</th><th>${TR('규격','Size')}</th><th>${TR('전체 크기','Overall')}</th></tr></thead><tbody>${un.map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(sizeLabel(a))}</td><td>${a.guess?'–':fmtL(outerW(a))+' × '+fmtL(outerH(a))}</td></tr>`).join('')}</tbody></table></section>`:''}
   <footer class="muted" style="text-align:center;margin-top:18px;font-size:11px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</footer>
   </body></html>`);
   const win=window.open('','_blank');
   if(win){win.document.write(html.replace(' onclick="print()"',''));win.document.close();const pb=win.document.querySelector('[data-print]');if(pb)pb.addEventListener('click',()=>win.print());}
-  else{download(`${safeName(S.title)}_${TR('배치도','install-plan')}.html`,new Blob([html],{type:'text/html'}));toast(TR('팝업이 막혀 배치도가 파일로 저장됨 · 열어서 인쇄하세요','Pop-ups are blocked, so the install plan was downloaded. Open it to print.'));}
+  else{download(`${safeName(S.title)}_${TR('배치도','install-plan')}.html`,new Blob([html],{type:'text/html'}));toast(TR('팝업이 막혀 배치도가 파일로 저장됨 · 열어서 인쇄하십시오','Pop-ups are blocked, so the install plan was downloaded. Open it to print.'));}
 }
 function saveProjectFile(){
   const used=usedImageIds();const images={};used.forEach(id=>{if(IMAGES[id])images[id]=IMAGES[id];});
@@ -2334,8 +2334,8 @@ async function loadProjectFile(file){
     if(!data||data.app!=='exhibit-sim'||!data.state||typeof data.state!=='object')throw new Error('format');
     const cp=cleanProject(data.state,data.images);
     await startProject(cp.state,cp.images);closeProjects();
-    toast(TR('새 전시로 열림 (이전 전시는 \'내 전시\'에 있어요)','Opened as a new exhibition (your other exhibitions are still in My exhibitions)'));
-  }catch(e){toast(TR('불러올 수 없는 파일이에요','This file can\'t be opened'));}
+    toast(TR('새 전시로 열림 (이전 전시는 \'내 전시\'에 있습니다)','Opened as a new exhibition (your other exhibitions are still in My exhibitions)'));
+  }catch(e){toast(TR('불러올 수 없는 파일입니다','This file can\'t be opened'));}
 }
 
 
@@ -2353,7 +2353,7 @@ $('#attachInput').addEventListener('change',async e=>{
   if(f&&String(attachTarget).startsWith('bg:')){const w=wallById(attachTarget.slice(3));if(!w)return;
     try{const r=await loadAndResize(f);record();const id=uid('img');IMAGES[id]=r.dataUrl;cacheImage(id);persistImage(id);
       w.bg={id,x:0,y:0,w:w.width,ar:r.ih/r.iw,op:w.bg?w.bg.op:0.85};fitBg(w);U.bgEdit=w.id;U.view='wall';setSel(null);
-      await ensureImages();renderAll();saveSoon();toast(TR('벽 사진 추가됨 · 끌어서 위치를 맞춰 보세요','Wall photo added. Drag to line it up'));
+      await ensureImages();renderAll();saveSoon();toast(TR('벽 사진 추가됨 · 끌어서 위치를 맞춰 보십시오','Wall photo added. Drag to line it up'));
     }catch(err){toast(FORMAT_MSG());}
     return;}
   const a=artById(attachTarget);if(!f||!a)return;
@@ -2361,7 +2361,7 @@ $('#attachInput').addEventListener('change',async e=>{
     Object.assign(a,{imageId:id,iw:r.iw,ih:r.ih,rot:0});
     const ar=a.w/a.h,ir=r.iw/r.ih;
     renderAll();saveSoon();
-    toast(Math.abs(Math.log(ar/ir))>0.04?TR('사진 추가됨 · 비율이 달라 가장자리가 잘릴 수 있어요','Photo added. The ratio differs, so edges may be cropped'):TR('사진 추가됨','Photo added'));
+    toast(Math.abs(Math.log(ar/ir))>0.04?TR('사진 추가됨 · 비율이 달라 가장자리가 잘릴 수 있습니다','Photo added. The ratio differs, so edges may be cropped'):TR('사진 추가됨','Photo added'));
   }catch(err){toast(FORMAT_MSG());}
 });
 $('#fileInput').addEventListener('change',e=>{handleFiles(e.target.files,null);e.target.value='';});
@@ -2413,7 +2413,7 @@ async function renderProjects(){
       <div class="pm-main"><input class="pm-title" value="${esc(st.title||'')}" placeholder="${TR('제목 없는 전시','Untitled exhibition')}" aria-label="${TR('전시 제목','Exhibition title')}">
         <div class="pm-meta">${EN?`${nw} wall${nw===1?'':'s'} · ${na} work${na===1?'':'s'} hung · edited ${day(p.savedAt)}`:`벽 ${nw}면 · 걸린 작품 ${na}점 · ${day(p.savedAt)} 수정`}${cur?` · <b>${TR('지금 여는 중','Open now')}</b>`:''}</div></div>
       <div class="pm-acts">${cur?'':`<button class="btn sm primary" data-pa="open">${TR('열기','Open')}</button>`}<button class="btn sm" data-pa="dup">${TR('복제','Duplicate')}</button><button class="btn sm danger" data-pa="del">${TR('삭제','Delete')}</button></div></div>`;}).join('')
-    ||`<p class="note">${TR('저장된 전시가 없어요.','No saved exhibitions.')}</p>`;
+    ||`<p class="note">${TR('저장된 전시가 없습니다.','No saved exhibitions.')}</p>`;
   const ids=new Set(list.map(p=>p.id));
   const remote=CLOUD.uid?CLOUD.list.filter(r=>!r.deleted&&SAFE_ID.test(r.id)&&!ids.has(r.id)):[];
   if(remote.length)box.insertAdjacentHTML('beforeend',`<p class="pm-sub">${TR('다른 기기에서 저장한 전시','Saved on other devices')}</p>`+remote.map(r=>`<div class="pm-item" data-pid="${esc(r.id)}">
@@ -2430,7 +2430,7 @@ $('#pmList').addEventListener('click',async e=>{
   if(act==='open'){await switchProject(pid);closeProjects();toast(TR('전시 열림','Exhibition opened'));return;}
   if(act==='pull'){b.disabled=true;b.textContent=TR('가져오는 중…','Loading…');
     try{await cloudPull(pid,pid);await switchProject(pid);closeProjects();toast(TR('다른 기기의 전시 열림','Opened from your other device'));}
-    catch(err){console.warn(err);b.disabled=false;b.textContent=TR('가져와서 열기','Open here');toast(TR('가져오기 안 됨 · 잠시 뒤 다시 해 주세요','Could not load it. Try again shortly'));}
+    catch(err){console.warn(err);b.disabled=false;b.textContent=TR('가져와서 열기','Open here');toast(TR('가져오기 안 됨 · 잠시 뒤 다시 해 주십시오','Could not load it. Try again shortly'));}
     return;}
   if(act==='dup'){
     if(pid===PID){clearTimeout(saveTimer);await writeProject();}
@@ -2442,7 +2442,7 @@ $('#pmList').addEventListener('click',async e=>{
   }
   if(act==='del'){
     const d=(await idb.run('kv','readonly',s=>s.get('proj:'+pid))).result;const name=d&&d.S&&d.S.title||TR('제목 없는 전시','Untitled exhibition');
-    if(!confirm(EN?`Delete '${name}'?${CLOUD.uid?' It will also be removed from the cloud and your other devices.':''}\nThis can't be undone. Save a backup file first if you might need it.`:`'${name}'을(를) 지울까요?${CLOUD.uid?' 클라우드와 다른 기기에서도 지워져요.':''}\n되돌릴 수 없어요. 필요할 수 있으면 먼저 백업 파일로 저장하세요.`))return;
+    if(!confirm(EN?`Delete '${name}'?${CLOUD.uid?' It will also be removed from the cloud and your other devices.':''}\nThis can't be undone. Save a backup file first if you might need it.`:`'${name}'을(를) 지우시겠습니까?${CLOUD.uid?' 클라우드와 다른 기기에서도 지워집니다.':''}\n되돌릴 수 없습니다. 필요할 수 있으면 먼저 백업 파일로 저장하십시오.`))return;
     await idb.run('kv','readwrite',s=>s.delete('proj:'+pid));await idb.run('images','readwrite',s=>s.delete(projRange(pid)));
     await cloudDelete(pid);CLOUD.list=CLOUD.list.filter(r=>r.id!==pid);
     if(pid===PID){const rest=await listProjects();if(rest.length)await switchProject(rest[0].id,true);else await startProject(defaultState(),{},true);}
@@ -2459,7 +2459,7 @@ $('#exportBtn').onclick=e=>{e.stopPropagation();menu.classList.toggle('open');ma
 document.addEventListener('click',()=>menu.classList.remove('open'));
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-exp]');if(!b)return;menu.classList.remove('open');
   const k=b.dataset.exp;
-  if(k==='sheet'&&!S.artworks.some(a=>a.wallId)){toast(TR('벽에 걸린 작품이 없어요','No works are hung'));}
+  if(k==='sheet'&&!S.artworks.some(a=>a.wallId)){toast(TR('벽에 걸린 작품이 없습니다','No works are hung'));}
   if(k==='backup'){saveProjectFile();return;}
   if(k==='restore'){$('#projInput').click();return;}
   ({wallpng:exportWallPNG,elevpng:exportElevPNG,sheet:()=>askSizes(exportSheet),csv:exportCSV})[k]();});
@@ -2487,7 +2487,7 @@ document.addEventListener('keydown',e=>{
   const step=isIn()?(e.shiftKey?IN:IN/8):(e.shiftKey?10:1);const mv={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,step],ArrowDown:[0,-step]}[e.key];
   if(mv&&items.length){e.preventDefault();if(Date.now()-lastNudge>800)record();lastNudge=Date.now();items.forEach(x=>{x.x=r2(x.x+mv[0]);x.fy=r2(x.fy+mv[1]);});renderAll();saveSoon();return;}
   if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();record();
-    if(sel.kind==='art'){items.forEach(a=>a.wallId=null);toast(TR('벽에서 내림 (목록에는 남아 있어요)','Taken off the wall (still in the list)'));}
+    if(sel.kind==='art'){items.forEach(a=>a.wallId=null);toast(TR('벽에서 내림 (목록에는 남아 있습니다)','Taken off the wall (still in the list)'));}
     else{const ids=new Set(sel.ids);S.obstacles=S.obstacles.filter(o=>!ids.has(o.id));setSel(null);}
     renderAll();saveSoon();}
 });
@@ -2526,7 +2526,7 @@ function render3D(){
   const host=$('#three');
   if(!window.THREE){
     host.innerHTML='<div class="three-msg">'+TR('3D 화면을 준비하는 중…','Preparing 3D view…')+'</div>';
-    load3D().then(()=>{if(U.view==='3d')render3D();}).catch(()=>{host.innerHTML='<div class="three-msg">'+TR('3D 화면이 열리지 않아요.<br>인터넷 연결을 확인한 뒤 다시 3D를 눌러 주세요.','Couldn\'t load the 3D library.<br>Check your connection and click 3D again.')+'</div>';});
+    load3D().then(()=>{if(U.view==='3d')render3D();}).catch(()=>{host.innerHTML='<div class="three-msg">'+TR('3D 화면이 열리지 않습니다.<br>인터넷 연결을 확인한 뒤 다시 3D를 눌러 주십시오.','Couldn\'t load the 3D library.<br>Check your connection and click 3D again.')+'</div>';});
     return;
   }
   if(!V3.renderer)init3D(host);
@@ -2804,7 +2804,7 @@ async function makeSendImage(){
 $('#sendBtn').hidden=!CAN_SEND;
 $('#outSave').onclick=async()=>{const f=await makeSendImage();if(f)download(f.name,f);SHEET=null;applySheet();};
 $('#outSheetBtn').onclick=()=>{$('#exportMenu [data-exp=sheet]').click();markTip('sheet');SHEET=null;applySheet();};
-$('#sendBtn').onclick=()=>sendImage(makeSendImage,()=>toast(TR('그림 준비됨 · 한 번 더 눌러 주세요','Image ready. Tap once more'),5000),f=>download(f.name,f));
+$('#sendBtn').onclick=()=>sendImage(makeSendImage,()=>toast(TR('그림 준비됨 · 한 번 더 눌러 주십시오','Image ready. Tap once more'),5000),f=>download(f.name,f));
 document.addEventListener('pointerdown',e=>{if(sendReady&&!e.target.closest('#sendBtn'))sendReady=null;},true);
 window.addEventListener('keydown',e=>{
   if(U.view!=='3d'||M||PM||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -2899,61 +2899,61 @@ $('#langBtn').textContent=EN?'KO':'EN';$('#langBtn').setAttribute('aria-label',E
 $('#langBtn').title=EN?'한국어로 보기':'View in English';
 /* 버튼 툴팁: 마우스를 올리면 뜨는 짧은 설명. 화면이 다시 그려져도 붙도록 바뀔 때마다 다시 붙임. 이미 title이 있으면 그대로 둠 */
 const TIPS=[
-['#newBtn','이 브라우저에 저장된 전시를 열거나 새 전시를 만들어요','Open a saved exhibition or start a new one'],
-['#imgBtn','보고 있는 벽을 번호·치수가 적힌 그림으로 받아요','Saves the wall you are looking at as a picture with numbers and sizes'],
-['#exportBtn','그림, 배치도, 작품 목록을 받거나 백업 파일을 저장·열어요','Save images, the install plan or the artwork list, or save and open a backup file'],
-['#exportMenu .menu-opt','켜면 저장한 그림의 작품마다 왼쪽 위에 번호가 붙어요',"Adds a number at each work's top-left in saved images"],
-['#langBtn','영어 화면으로 바꿔요','Switch to Korean'],
-['#addArtBtn','작품 사진을 고르면 벽에 바로 걸려요. 로그인 전엔 내 기기에만 저장돼요','Pick photos and they hang on the wall right away. Saved only on this device until you log in'],
+['#newBtn','이 브라우저에 저장된 전시를 열거나 새 전시를 만듭니다','Open a saved exhibition or start a new one'],
+['#imgBtn','보고 있는 벽을 번호·치수가 적힌 그림으로 받습니다','Saves the wall you are looking at as a picture with numbers and sizes'],
+['#exportBtn','그림, 배치도, 작품 목록을 받거나 백업 파일을 저장하거나 엽니다','Save images, the install plan or the artwork list, or save and open a backup file'],
+['#exportMenu .menu-opt','켜면 저장한 그림의 작품마다 왼쪽 위에 번호가 붙습니다',"Adds a number at each work's top-left in saved images"],
+['#langBtn','영어 화면으로 바꿉니다','Switch to Korean'],
+['#addArtBtn','작품 사진을 고르면 벽에 바로 걸립니다. 로그인 전엔 내 기기에만 저장됩니다','Pick photos and they hang on the wall right away. Saved only on this device until you log in'],
 ['#libFilter [data-f="all"]','모든 작품','All works'],
 ['#libFilter [data-f="unplaced"]','아직 벽에 걸지 않은 작품만','Only works not on a wall yet'],
 ['#libFilter [data-f="placed"]','벽에 건 작품만','Only works on a wall'],
-['#viewSeg [data-v="wall"]','벽 하나를 정면에서 보며 작품을 배치해요','Arrange works on one wall, seen straight on'],
-['#viewSeg [data-v="elev"]','모든 벽을 나란히 이어서 봐요','See all walls side by side'],
-['#viewSeg [data-v="3d"]','전시장을 3D로 둘러봐요','Look around the space in 3D'],
-['#addWallBtn','같은 높이의 벽을 하나 더 만들어요','Add another wall of the same height'],
-['#obsBtn','작품이 피해야 할 문·창문이나 가구를 넣어요','Add doors, windows or furniture to hang around'],
-['#mode3d [data-m="orbit"]','위에서 전시장을 돌려 봐요','Orbit the space from above'],
-['#mode3d [data-m="walk"]','사람 눈높이로 걸어 다니며 봐요','Walk through at eye level'],
-['#reset3d','처음 보던 시점으로 돌아가요','Go back to the starting view'],
-['#png3d','지금 보이는 3D 화면을 그림으로 저장해요','Save what you see in 3D as an image'],
+['#viewSeg [data-v="wall"]','벽 하나를 정면에서 보며 작품을 배치합니다','Arrange works on one wall, seen straight on'],
+['#viewSeg [data-v="elev"]','모든 벽을 나란히 이어서 봅니다','See all walls side by side'],
+['#viewSeg [data-v="3d"]','전시장을 3D로 둘러봅니다','Look around the space in 3D'],
+['#addWallBtn','같은 높이의 벽을 하나 더 만듭니다','Add another wall of the same height'],
+['#obsBtn','작품이 피해야 할 문·창문이나 가구를 넣습니다','Add doors, windows or furniture to hang around'],
+['#mode3d [data-m="orbit"]','위에서 전시장을 돌려 봅니다','Orbit the space from above'],
+['#mode3d [data-m="walk"]','사람 눈높이로 걸어 다니며 봅니다','Walk through at eye level'],
+['#reset3d','처음 보던 시점으로 돌아갑니다','Go back to the starting view'],
+['#png3d','지금 보이는 3D 화면을 그림으로 저장합니다','Save what you see in 3D as an image'],
 ['#zoomOut','축소 (Ctrl+휠)','Zoom out (Ctrl+wheel)'],
 ['#zoomIn','확대 (Ctrl+휠)','Zoom in (Ctrl+wheel)'],
-['#zoomFit','벽 전체가 화면에 들어오게 맞춰요','Fit the whole wall on screen'],
-['label:has(#optGrid)','벽에 눈금 격자를 보여 줘요','Show a grid on the wall'],
-['label:has(#optDims)','고른 작품에서 벽 끝·바닥까지 거리를 보여 줘요','Show distances from the selected work to the wall edges and floor'],
-['label:has(#optLabels)','작품 옆에 캡션 자리를 보여 줘요','Show caption cards beside works'],
-['label:has(#optUnit)','모든 치수를 cm 또는 inch로 보여 줘요','Show all measurements in cm or inches'],
-['label:has(#optEye)','작품 중심을 맞출 눈높이 선이에요. 보통 145~150cm예요','Eye-level line to center works on, usually 145–150 cm (57–59 in)'],
-['[data-act="eye"]','작품 중심을 중심 기준선 높이에 맞춰요','Center this work on the center line'],
-['[data-act="hc"]','작품을 벽 가로 가운데로 옮겨요','Move this work to the middle of the wall'],
-['[data-act="size"]','호수·크기·액자를 다시 정해요','Change the size and frame'],
-['[data-act="rot"]','가로형과 세로형을 바꿔요','Switch between landscape and portrait'],
-['[data-act="unphoto"]','사진을 빼고 같은 크기의 빈 캔버스로 바꿔요','Remove the photo and keep a blank canvas of the same size'],
-['[data-act="dup"]','같은 작품을 하나 더 만들어요','Make a copy of this work'],
-['[data-act="unplace"]','목록에는 남기고 벽에서만 내려요','Take off the wall but keep in the list'],
-['[data-al="eye"]','고른 작품들의 중심을 모두 기준선 높이에 맞춰요','Center all selected works on the center line'],
-['[data-al="top"]','고른 작품들의 윗선을 맞춰요','Align the tops of the selected works'],
-['[data-al="middle"]','고른 작품들의 가운데 높이를 맞춰요','Align the middles of the selected works'],
-['[data-al="bottom"]','고른 작품들의 아랫선을 맞춰요','Align the bottoms of the selected works'],
-['[data-al="even"]','벽 양 끝까지 같은 간격으로 펼쳐요','Spread them with equal gaps across the whole wall'],
-['[data-al="between"]','맨 왼쪽·오른쪽 작품은 그대로 두고 사이 간격만 같게 해요 (3점 이상)','Keep the two outer works in place and even out the gaps between (3+ works)'],
-['[data-al="hcenter"]','간격은 그대로 두고 묶음째 벽 가운데로 옮겨요','Keep the gaps and move the group to the middle of the wall'],
-['#iGapBtn','입력한 간격으로 나란히 놓고 벽 가운데에 맞춰요','Line them up with this gap, centered on the wall'],
-['[data-wal="eye"]','이 벽의 모든 작품 중심을 기준선에 맞춰요','Center every work on this wall on the center line'],
-['[data-wal="even"]','이 벽의 모든 작품을 같은 간격으로 펼쳐요','Space every work on this wall evenly'],
-['#wBgAdd','실제 벽을 정면에서 찍은 사진을 작품 뒤에 깔아요','Put a straight-on photo of the real wall behind your works'],
-['#wBgFit','벽 사진을 벽 크기에 꽉 맞춰요','Stretch the wall photo to fill the wall'],
-['#wLeft','벽 순서를 앞으로 옮겨요 (3D에서 이어지는 순서)','Move this wall earlier (the order walls join in 3D)'],
-['#wRight','벽 순서를 뒤로 옮겨요 (3D에서 이어지는 순서)','Move this wall later (the order walls join in 3D)'],
-['#wDup','벽과 그 위 작품 배치를 그대로 복제해요','Copy this wall with its layout'],
-['#wDel','벽을 지워요. 걸려 있던 작품은 미배치로 돌아가요','Delete this wall. Its works go back to unplaced'],
-['#mLib','벽에는 걸지 않고 작품 목록에만 넣어요',"Add to the list without hanging it"],
-['#mPlace','지금 보는 벽에 바로 걸어요','Hang it on the current wall'],
-['#wzSkip',"나중에 위의 '벽 만들기'로 다시 열 수 있어요",'You can open this again from Build walls'],
-['#wzBody [data-m="add"]','지금 벽 뒤에 새 벽을 이어 붙여요','Add the new walls after your current ones'],
-['#wzBody [data-m="replace"]','지금 벽을 모두 새 벽으로 바꿔요 (되돌리기 가능)','Replace all current walls (you can undo)'],
-['[data-pa="dup"]','이 전시를 통째로 복사해요','Copy this whole exhibition'],
+['#zoomFit','벽 전체가 화면에 들어오게 맞춥니다','Fit the whole wall on screen'],
+['label:has(#optGrid)','벽에 눈금 격자를 보여 줍니다','Show a grid on the wall'],
+['label:has(#optDims)','고른 작품에서 벽 끝·바닥까지 거리를 보여 줍니다','Show distances from the selected work to the wall edges and floor'],
+['label:has(#optLabels)','작품 옆에 캡션 자리를 보여 줍니다','Show caption cards beside works'],
+['label:has(#optUnit)','모든 치수를 cm 또는 inch로 보여 줍니다','Show all measurements in cm or inches'],
+['label:has(#optEye)','작품 중심을 맞출 눈높이 선입니다. 보통 145~150cm입니다','Eye-level line to center works on, usually 145–150 cm (57–59 in)'],
+['[data-act="eye"]','작품 중심을 중심 기준선 높이에 맞춥니다','Center this work on the center line'],
+['[data-act="hc"]','작품을 벽 가로 가운데로 옮깁니다','Move this work to the middle of the wall'],
+['[data-act="size"]','호수·크기·액자를 다시 정합니다','Change the size and frame'],
+['[data-act="rot"]','가로형과 세로형을 바꿉니다','Switch between landscape and portrait'],
+['[data-act="unphoto"]','사진을 빼고 같은 크기의 빈 캔버스로 바꿉니다','Remove the photo and keep a blank canvas of the same size'],
+['[data-act="dup"]','같은 작품을 하나 더 만듭니다','Make a copy of this work'],
+['[data-act="unplace"]','목록에는 남기고 벽에서만 내립니다','Take off the wall but keep in the list'],
+['[data-al="eye"]','고른 작품들의 중심을 모두 기준선 높이에 맞춥니다','Center all selected works on the center line'],
+['[data-al="top"]','고른 작품들의 윗선을 맞춥니다','Align the tops of the selected works'],
+['[data-al="middle"]','고른 작품들의 가운데 높이를 맞춥니다','Align the middles of the selected works'],
+['[data-al="bottom"]','고른 작품들의 아랫선을 맞춥니다','Align the bottoms of the selected works'],
+['[data-al="even"]','벽 양 끝까지 같은 간격으로 펼칩니다','Spread them with equal gaps across the whole wall'],
+['[data-al="between"]','맨 왼쪽·오른쪽 작품은 그대로 두고 사이 간격만 같게 합니다 (3점 이상)','Keep the two outer works in place and even out the gaps between (3+ works)'],
+['[data-al="hcenter"]','간격은 그대로 두고 묶음째 벽 가운데로 옮깁니다','Keep the gaps and move the group to the middle of the wall'],
+['#iGapBtn','입력한 간격으로 나란히 놓고 벽 가운데에 맞춥니다','Line them up with this gap, centered on the wall'],
+['[data-wal="eye"]','이 벽의 모든 작품 중심을 기준선에 맞춥니다','Center every work on this wall on the center line'],
+['[data-wal="even"]','이 벽의 모든 작품을 같은 간격으로 펼칩니다','Space every work on this wall evenly'],
+['#wBgAdd','실제 벽을 정면에서 찍은 사진을 작품 뒤에 깝니다','Put a straight-on photo of the real wall behind your works'],
+['#wBgFit','벽 사진을 벽 크기에 꽉 맞춥니다','Stretch the wall photo to fill the wall'],
+['#wLeft','벽 순서를 앞으로 옮깁니다 (3D에서 이어지는 순서)','Move this wall earlier (the order walls join in 3D)'],
+['#wRight','벽 순서를 뒤로 옮깁니다 (3D에서 이어지는 순서)','Move this wall later (the order walls join in 3D)'],
+['#wDup','벽과 그 위 작품 배치를 그대로 복제합니다','Copy this wall with its layout'],
+['#wDel','벽을 지웁니다. 걸려 있던 작품은 미배치로 돌아갑니다','Delete this wall. Its works go back to unplaced'],
+['#mLib','벽에는 걸지 않고 작품 목록에만 넣습니다',"Add to the list without hanging it"],
+['#mPlace','지금 보는 벽에 바로 걸 수 있습니다','Hang it on the current wall'],
+['#wzSkip',"나중에 위의 '벽 만들기'로 다시 열 수 있습니다",'You can open this again from Build walls'],
+['#wzBody [data-m="add"]','지금 벽 뒤에 새 벽을 이어 붙입니다','Add the new walls after your current ones'],
+['#wzBody [data-m="replace"]','지금 벽을 모두 새 벽으로 바꿉니다 (되돌리기 가능)','Replace all current walls (you can undo)'],
+['[data-pa="dup"]','이 전시를 통째로 복사합니다','Copy this whole exhibition'],
 ];
 function applyTips(){for(const [s,ko,en] of TIPS){try{document.querySelectorAll(s).forEach(n=>{if(!n.title)n.title=EN?en:ko;});}catch(e){}}}
 applyTips();{let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;applyTips();});}).observe(document.body,{childList:true,subtree:true});}
@@ -3020,7 +3020,7 @@ function wzRender(){
   const body=$('#wzBody'),foot=$('#wzFoot');
   if(WZ.step==='pick'){
     body.className='wz-body pick';
-    body.innerHTML=`${WZ.skip?`<ol class="wz-flow"><li class="on">${TR('벽 만들기','Build walls')}</li><li>${TR('작품 걸기','Hang works')}</li><li>${TR('배치도 인쇄','Export layout & install plan')}</li></ol><p class="note" style="margin:0 0 6px">${TR('벽과 작품 크기를 cm로 넣고 걸면, 갤러리에 낼 배치도가 설치 치수와 함께 나와요.','Enter wall and artwork sizes, hang the works, and get a layout plan with install measurements for the gallery.')}</p>`:''}<p class="note" style="margin:0">${TR('전시장과 가장 비슷한 모양을 골라요. 길이와 방향은 다음 단계에서 고칠 수 있어요.','Pick the shape closest to your space. You can change lengths and turns in the next step.')}</p>
+    body.innerHTML=`${WZ.skip?`<ol class="wz-flow"><li class="on">${TR('벽 만들기','Build walls')}</li><li>${TR('작품 걸기','Hang works')}</li><li>${TR('배치도 인쇄','Export layout & install plan')}</li></ol><p class="note" style="margin:0 0 6px">${TR('벽과 작품 크기를 cm로 넣고 걸면, 갤러리에 낼 배치도가 설치 치수와 함께 나옵니다.','Enter wall and artwork sizes, hang the works, and get a layout plan with install measurements for the gallery.')}</p>`:''}<p class="note" style="margin:0">${TR('전시장과 가장 비슷한 모양을 고릅니다. 길이와 방향은 다음 단계에서 고칠 수 있습니다.','Pick the shape closest to your space. You can change lengths and turns in the next step.')}</p>
       <div class="wz-shapes">${WZ_SHAPES.map(([k])=>`<button class="wz-shape" data-shape="${k}">${wzIcon(k)}<span>${wzName(k)}</span></button>`).join('')}</div>`;
     foot.innerHTML=WZ.skip?`<button class="btn" id="wzSkip">${TR('건너뛰기','Skip')}</button>`:'';
     body.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>wzPick(b.dataset.shape));
@@ -3032,7 +3032,7 @@ function wzRender(){
   body.className='wz-body';
   body.innerHTML=`<div class="wz-side"><div class="wz-plan"><div id="wzPlan"></div><div class="wz-cap">${TR('위에서 본 대략 모양','Rough view from above')}</div></div>
     <label class="field" style="margin:0"><span>${TR('벽 높이 (모든 벽)','Wall height (all walls)')}</span><div class="unit-in"><input type="text" inputmode="decimal" id="wzH" value="${fmtL(WZ.height)}"><i>${UL()}</i></div></label>
-    <p class="note" style="margin:0">${TR('높이를 모르면 그대로 두어도 돼요. 나중에 벽마다 고칠 수 있어요.','Not sure of the height? Leave it as is. You can change each wall later.')}</p></div>
+    <p class="note" style="margin:0">${TR('높이를 모르면 그대로 두어도 됩니다. 나중에 벽마다 고칠 수 있습니다.','Not sure of the height? Leave it as is. You can change each wall later.')}</p></div>
     <div>${blank?'':`<div class="wz-mode"><div class="seg" id="wzMode"><button data-m="add" class="${rep?'':'active'}">${TR('기존 벽에 이어 붙이기','Add to current walls')}</button><button data-m="replace" class="${rep?'active':''}">${TR('모두 바꾸기','Replace all')}</button></div></div>`}
     <div class="wz-cards">${WZ.rows.map((r,i)=>{const showTurn=i>0||!rep;return `<div class="wz-card ${i===WZ.focus?'on':''}" data-i="${i}">
       <div class="wz-row"><b>${TR('벽 ','Wall ')}${from+i+1}</b><div class="unit-in"><input type="text" inputmode="decimal" data-wz="len" value="${fmtL(r.width)}" aria-label="${TR('가로 길이','Width')}"><i>${UL()}</i></div><span class="spacer"></span>${WZ.rows.length>1?`<button class="btn ghost sm" data-wz="del" aria-label="${TR('이 벽 빼기','Remove this wall')}">✕</button>`:''}</div>
@@ -3040,12 +3040,12 @@ function wzRender(){
       <details ${r.gap?'open':''}><summary>${TR('이전 벽과의 간격 (입구 등)','Gap from previous wall (e.g. entrance)')}</summary><div class="unit-in"><input type="text" inputmode="decimal" data-wz="gap" value="${fmtL(r.gap||0)}"><i>${UL()}</i></div></details>`:''}
     </div>`;}).join('')}</div>
     <div class="btn-row" style="margin-top:8px"><button class="btn sm" id="wzAdd">${TR('+ 벽 추가','+ Add wall')}</button></div>
-    ${!EN&&!isIn()?`<p class="note">길이는 557(cm) 또는 5m 57cm처럼 적어도 돼요.</p>`:''}</div>`;
+    ${!EN&&!isIn()?`<p class="note">길이는 557(cm) 또는 5m 57cm처럼 적어도 됩니다.</p>`:''}</div>`;
   foot.innerHTML=`<button class="btn" id="wzBack">← ${TR('모양 다시 고르기','Choose shape again')}</button><button class="btn primary" id="wzGo">${EN?`Create ${WZ.rows.length} wall${WZ.rows.length>1?'s':''}`:`벽 ${WZ.rows.length}개 만들기`}</button>`;
   wzPlan();
   $('#wzBack').onclick=()=>{WZ.step='pick';wzRender();};
   $('#wzGo').onclick=wzApply;
-  $('#wzAdd').onclick=()=>{if(from+WZ.rows.length>=WZ_MAX.walls){toast(EN?`Up to ${WZ_MAX.walls} walls per exhibition`:`벽은 전시 하나에 ${WZ_MAX.walls}개까지예요`);return;}const last=WZ.rows[WZ.rows.length-1];WZ.rows.push({width:last?last.width:wzDef(),turn:90,gap:0});WZ.focus=WZ.rows.length-1;wzRender();};
+  $('#wzAdd').onclick=()=>{if(from+WZ.rows.length>=WZ_MAX.walls){toast(EN?`Up to ${WZ_MAX.walls} walls per exhibition`:`벽은 전시 하나에 ${WZ_MAX.walls}개까지입니다`);return;}const last=WZ.rows[WZ.rows.length-1];WZ.rows.push({width:last?last.width:wzDef(),turn:90,gap:0});WZ.focus=WZ.rows.length-1;wzRender();};
   const hI=$('#wzH');hI.addEventListener('input',()=>{const v=wzParse(hI.value);if(Number.isFinite(v)&&v>=50){WZ.height=r1(Math.min(v,WZ_MAX.h));WZ.hTouched=true;}});
   hI.addEventListener('change',()=>{hI.value=fmtL(WZ.height);});
   if($('#wzMode'))$('#wzMode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;WZ.mode=b.dataset.m;wzRender();});
@@ -3060,16 +3060,16 @@ function wzRender(){
 }
 function wzApply(){
   const {rep,from}=wzList(),blank=wzBlank();
-  if(from+WZ.rows.length>WZ_MAX.walls){toast(EN?`Up to ${WZ_MAX.walls} walls per exhibition`:`벽은 전시 하나에 ${WZ_MAX.walls}개까지예요`);return;}
+  if(from+WZ.rows.length>WZ_MAX.walls){toast(EN?`Up to ${WZ_MAX.walls} walls per exhibition`:`벽은 전시 하나에 ${WZ_MAX.walls}개까지입니다`);return;}
   if(rep&&!blank){const hung=S.artworks.filter(a=>a.wallId).length;
-    if(!confirm(EN?`Replace all ${S.walls.length} current walls?${hung?`\n${hung} hung work${hung>1?'s go':' goes'} back to unplaced.`:''}\nYou can undo this.`:`기존 벽 ${S.walls.length}개를 모두 바꿀까요?${hung?`\n걸려 있던 작품 ${hung}점은 미배치로 돌아가요.`:''}\n되돌리기로 취소할 수 있어요.`))return;}
+    if(!confirm(EN?`Replace all ${S.walls.length} current walls?${hung?`\n${hung} hung work${hung>1?'s go':' goes'} back to unplaced.`:''}\nYou can undo this.`:`기존 벽 ${S.walls.length}개를 모두 바꾸시겠습니까?${hung?`\n걸려 있던 작품 ${hung}점은 미배치로 돌아갑니다.`:''}\n되돌리기로 취소할 수 있습니다.`))return;}
   record();
   const color=S.walls[S.walls.length-1]?.color||'#ffffff',h=r1(clamp(WZ.height,50,10000));
   const nw=WZ.rows.map((r,i)=>{const w={id:uid('w'),name:TR('벽 ','Wall ')+(from+i+1),width:r1(clamp(r.width,30,100000)),height:h,color,turn:(rep&&i===0)?90:r.turn,gap:(rep&&i===0)?0:r1(clamp(r.gap||0,0,WZ_MAX.w))};if(!WZ.hTouched)w.hGuess=true;return w;});
   if(rep){S.artworks.forEach(a=>{a.wallId=null;});S.obstacles=[];S.walls=nw;}else S.walls.push(...nw);
   U.activeWallId=nw[0].id;U.view='wall';U.zoom=1;U.bgEdit=null;setSel(null);
   wzClose();renderAll();saveSoon();
-  toast(EN?`Created ${nw.length} wall${nw.length>1?'s':''}. Mark doors or text panels under Wall settings > Add obstacle.`:`벽 ${nw.length}개 만들어짐 · 문이나 서문 자리는 벽 설정의 '문·창문·가구 추가'에서 넣어요.`,4500);
+  toast(EN?`Created ${nw.length} wall${nw.length>1?'s':''}. Mark doors or text panels under Wall settings > Add obstacle.`:`벽 ${nw.length}개 만들어짐 · 문이나 서문 자리는 벽 설정의 '문·창문·가구 추가'에서 넣습니다.`,4500);
 }
 $('#wzClose').onclick=wzClose;
 
