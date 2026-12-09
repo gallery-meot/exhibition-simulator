@@ -3,7 +3,7 @@
 Plan your artwork layout on real wall dimensions — free and easy for anyone, right in your browser.
 실제 벽 치수에 맞춰 작품을 미리 걸어 보세요. 누구나 쉽게, 무료로 브라우저에서 바로 씁니다.
 
-**→ [Open the simulator / 바로 쓰기](https://gallery-meot.github.io/exhibition-simulator/)**
+**→ [Open the simulator / 바로 쓰기](https://gallerymeot.com/exhibition-simulator/)**
 
 ![Wall view with real dimensions](docs/screenshot-wall.png)
 
@@ -30,7 +30,7 @@ Plan your artwork layout on real wall dimensions — free and easy for anyone, r
 2. Make your walls, add artworks (photo or blank canvas), and drag them into place.
 3. Switch to 3D to look around, then export the install plan.
 
-Step-by-step guide with short videos (Korean): [사용법](https://gallery-meot.github.io/exhibition-simulator/guide/)
+Step-by-step guide with short videos (Korean): [사용법](https://gallerymeot.com/exhibition-simulator/guide/)
 
 ---
 
@@ -53,7 +53,7 @@ Step-by-step guide with short videos (Korean): [사용법](https://gallery-meot.
 2. 벽을 만들고, 작품(사진 또는 빈 캔버스)을 넣어 끌어다 놓습니다.
 3. 3D로 둘러본 뒤 설치 도면을 내보냅니다.
 
-짧은 영상과 함께 차근차근 보려면: [사용법](https://gallery-meot.github.io/exhibition-simulator/guide/)
+짧은 영상과 함께 차근차근 보려면: [사용법](https://gallerymeot.com/exhibition-simulator/guide/)
 
 ---
 

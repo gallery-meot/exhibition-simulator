@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-g5mZEaC2m23M7SYwFOKdcVAlZNDABad9UEQ/2Cgkcy0=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-j0otMQQKu1+hTzXwPS+Uidcjn3j9jGfWNuGV96yBx0w=' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT">
 <meta property="og:description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑아요. 3D로 걸어 보기도 돼요. 누구나 쉽게, 무료.">
-<meta property="og:url" content="https://gallery-meot.github.io/exhibition-simulator/">
-<meta property="og:image" content="https://gallery-meot.github.io/exhibition-simulator/og.png">
+<meta property="og:url" content="https://gallerymeot.com/exhibition-simulator/">
+<meta property="og:image" content="https://gallerymeot.com/exhibition-simulator/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="흰 벽에 작품 네 점을 걸고 설치 치수를 적은 전시 배치도">
@@ -637,7 +637,7 @@ a.brand{color:inherit;text-decoration:none}
 
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
-(()=>{if(location.hostname!=='gallery-meot.github.io')return;const ev={"#addArtBtn": "시뮬레이터: 작품 사진 추가", "#addPhBtn": "시뮬레이터: 빈 캔버스 추가", "#chkGo": "시뮬레이터: 배치도 만들기", "#outSheetBtn": "시뮬레이터: 배치도 인쇄", "#outSave,#imgBtn": "시뮬레이터: 이미지 저장", "#sendBtn": "시뮬레이터: 이미지 공유"};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#addArtBtn": "시뮬레이터: 작품 사진 추가", "#addPhBtn": "시뮬레이터: 빈 캔버스 추가", "#chkGo": "시뮬레이터: 배치도 만들기", "#outSheetBtn": "시뮬레이터: 배치도 인쇄", "#outSave,#imgBtn": "시뮬레이터: 이미지 저장", "#sendBtn": "시뮬레이터: 이미지 공유"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 /* 언어: 저장된 선택 → 없으면 브라우저 언어 */
@@ -3087,6 +3087,10 @@ $('#wzClose').onclick=wzClose;
   if(INAPP)tipTimer=setTimeout(showTip,1500);
   cloudInit();
 })();
+
+/* 주소 이사 안내 (12/11 gallerymeot.com). 새 주소에서는 안 뜸 */
+function moveNote(t,close){if(/(^|\.)gallerymeot\.com$/.test(location.hostname))return;const d=document.createElement('div');d.setAttribute('role','status');Object.assign(d.style,{position:'fixed',left:'50%',bottom:'16px',transform:'translateX(-50%)',zIndex:'9999',width:'min(560px,calc(100% - 24px))',boxSizing:'border-box',background:'#151515',color:'#fff',padding:'12px 40px 12px 14px',borderRadius:'10px',fontSize:'14px',lineHeight:'1.55',boxShadow:'0 4px 18px rgba(0,0,0,.25)',whiteSpace:'pre-line'});d.textContent=t;const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',close);Object.assign(x.style,{position:'absolute',top:'6px',right:'8px',background:'none',border:'0',color:'#fff',fontSize:'22px',cursor:'pointer',lineHeight:'1',padding:'4px'});x.onclick=()=>d.remove();d.appendChild(x);document.body.appendChild(d);}
+setTimeout(async()=>{try{if((await listProjects()).length)moveNote(TR('12월 11일부터 주소가 gallerymeot.com으로 바뀌어요.\n이 기기에 저장된 전시는 새 주소에서 보이지 않아요. 전시마다 \'저장·인쇄 → 백업 파일 저장\'으로 받아 두세요. 로그인해서 클라우드에 저장한 전시는 그대로예요.','From Dec 11 this site moves to gallerymeot.com.\nExhibitions saved on this device won\'t show there. Save a backup file for each one (Save · Print → Save backup file). Exhibitions saved to the cloud stay.'),TR('닫기','Close'));}catch(e){}},2500);
 </script>
 </body>
 </html>

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com; media-src 'self'; script-src 'sha256-B45YsKzSm10e+IactxR4fAwoGAb3RFQ8NpHX9n1Bu0o='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com; media-src 'self'; script-src 'sha256-w7FjWJMVPQrSaOFbsf0MhwMFCCsZvoUKLQyIgWY+JaM='; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 시뮬레이터 사용법 | gallery MEOT</title>
 <meta name="description" content="작품 사진 넣기부터 크기 적기, 높이·간격 맞추기, 전시장 둘러보기, 배치도 인쇄까지. 전시 시뮬레이터를 순서대로 따라 해 보세요.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="전시 시뮬레이터 사용법 | gallery MEOT">
 <meta property="og:description" content="작품 사진만 있으면, 전시장에 걸기 전에 배치를 미리 볼 수 있어요.">
-<meta property="og:url" content="https://gallery-meot.github.io/exhibition-simulator/guide/">
-<meta property="og:image" content="https://gallery-meot.github.io/exhibition-simulator/og.png">
+<meta property="og:url" content="https://gallerymeot.com/exhibition-simulator/guide/">
+<meta property="og:image" content="https://gallerymeot.com/exhibition-simulator/og.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--teal:#1f6f6b}
@@ -209,7 +209,7 @@ footer a{color:var(--muted)}
 </div>
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
-(()=>{if(location.hostname!=='gallery-meot.github.io')return;const ev={};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 /* 짧은 동영상: 보일 때 저절로 재생. 휴대폰이 자동 재생을 막으면(절전 모드·앱 안 브라우저) ▶ 버튼을 띄우고, 화면을 한 번 누르면 재생 */
