@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-u0NC8IxD/r3Vvkb4RSVpfj8J0Gq1nbrYgNp5cMEdW2k=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-L6lKxNieRwMBC+jrM5yK1AsDuQeVRCeAOP4Dmd6IQpM=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -333,7 +333,8 @@ a.brand{color:inherit;text-decoration:none}
   .meta-in{width:160px}
   #undoBtn .lbl,#redoBtn .lbl{display:none}
 }
-#moreBtn,.mtabs,.sheet-head,.walkpad,.outsheet{display:none}
+#moreBtn,.mtabs,.sheet-head,.walkpad,.outsheet,.m-only{display:none}
+.insp-wh{display:flex;align-items:center;justify-content:space-between;gap:8px}.insp-wh h3{min-width:0}
 @media (max-width:900px){
   html,body{height:100%;height:100dvh}
   body{font-size:14px}
@@ -369,6 +370,8 @@ a.brand{color:inherit;text-decoration:none}
   .library .lib-head h2{display:none}
   .dropzone,.panel-tg,.hint,#tb3d>span:last-child,#tb3d>.vsep:last-of-type{display:none!important}
   .toolbar{flex-wrap:nowrap;overflow-x:auto;padding:6px 8px;gap:6px;scrollbar-width:none}
+  /* 폰: '+ 벽 추가'는 설정 판(벽 설정) 벽 이름 옆에 */
+  #addWallBtn{display:none}.inspector .m-only{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:none}
   .toolbar::-webkit-scrollbar{display:none}
   .toolbar.sub{padding:5px 8px}
   .toolbar.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
@@ -1392,7 +1395,9 @@ function cornerDrag(e,a,w,sc,wallEl){
 /* ── 벽 크기 칸 (벽 위쪽) ── */
 let chipKey='';
 function renderWallChip(){
-  const c=$('#wallChip'),w=activeWall();c.hidden=U.view!=='wall';if(c.hidden)return;
+  const c=$('#wallChip'),w=activeWall();
+  /* 폰: 이 벽에 작품을 건 뒤에는 벽 크기를 설정 판에서만 바꾼다(벽 위를 비움) */
+  c.hidden=U.view!=='wall'||(MOB()&&S.artworks.some(a=>a.wallId===w.id));if(c.hidden)return;
   const key=[w.id,w.width,w.height,w.wGuess,S.unit].join('|');if(key===chipKey)return;chipKey=key;
   c.innerHTML=`<b>${TR('벽 크기','Wall size')}</b><button type="button" class="meot-q" aria-controls="wcTip" aria-expanded="false" aria-label="${TR('벽 크기 설명','About wall size')}"></button><span class="sz-in"><label>${TR('가로','W')} <input type="text" inputmode="decimal" id="wcW" value="${fmtL(w.width)}"></label> × <label>${TR('높이','H')} <input type="text" inputmode="decimal" id="wcH" value="${fmtL(w.height)}"></label> ${UL()}</span><p class="meot-tip" id="wcTip" hidden>${TR('실제로 잰 벽의 가로 길이와 높이입니다. 작품 사이 간격과 바닥에서의 높이를 이 값으로 계산합니다. 모르면 그대로 두고 나중에 고쳐도 됩니다.','The real width and height of this wall. Gaps and heights are worked out from these numbers. If you are not sure, leave it and fix it later.')}</p>`;
   const set=(id,f)=>{const i=$(id);i.addEventListener('focus',()=>i.select());i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur();});
@@ -2139,7 +2144,7 @@ function inspObs(o){
 function inspWall(w){
   const arts=artsOn(w.id).slice().sort((a,b)=>a.x-b.x||b.fy-a.fy);const idx=S.walls.indexOf(w);
   const unplaced=S.artworks.filter(a=>!a.wallId).length;
-  insp.innerHTML=`<div class="insp-kicker">${TR('벽 설정','Wall settings')}</div><h3>${esc(w.name)}</h3>
+  insp.innerHTML=`<div class="insp-kicker">${TR('벽 설정','Wall settings')}</div><div class="insp-wh"><h3>${esc(w.name)}</h3><button type="button" class="btn sm m-only" id="wAddBtn">${TR('+ 벽 추가','+ Add wall')}</button></div>
   <div class="sec">
     <label class="field"><span>${TR('벽 이름','Wall name')}</span><input id="wName" placeholder="${TR('예: 입구 정면 벽','e.g. Wall facing entrance')}"></label>
     <div class="grid2"><label class="field"><span>${TR('가로 길이','Width')}</span>${unitInput('wW',fmtL(w.width),{step:10,min:30})}</label><label class="field"><span>${TR('높이','Height')}</span>${unitInput('wH',fmtL(w.height),{step:10,min:50})}</label></div>
@@ -2185,6 +2190,7 @@ function inspWall(w){
   <div class="sec"><h4>${SEC_OB}</h4><p class="note" style="margin-top:0">${TR('작품이 피해야 할 문·창문·콘센트나 벽 앞 가구를 넣습니다.','Mark spots to keep clear, like doors, windows and outlets.')}</p>
     <div class="btn-row">${Object.entries(OBSTACLES).map(([k,v])=>`<button class="btn sm" data-ob="${k}">+ ${v.name}</button>`).join('')}</div></div>`;
   bindText('wName',()=>w.name,v=>w.name=v);
+  $('#wAddBtn').onclick=()=>$('#addWallBtn').click();
   $('#cShow').onchange=e=>{record();S.caption.show=e.target.checked;renderAll();saveSoon();};
   $('#cPrice').onchange=e=>{record();S.caption.price=e.target.checked;renderAll();saveSoon();};
   bindNum('cW',v=>S.caption.w=r1(v),{min:2});bindNum('cH',v=>S.caption.h=r1(v),{min:2});bindNum('cGap',v=>S.caption.gap=r1(v),{min:0});
