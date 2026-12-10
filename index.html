@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-lfiV5ACF6ME+XBCA2yY5a4K0CiC7DDpjyGXTw5bWi5U=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-wz5F7sqrrHv1w39+LUKCuBAsv5QQYtOfUui9SNAfWc8=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -730,9 +730,14 @@ function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.remove(
 const INCH_DEFAULT=EN&&/^en(-US)?$/i.test(navigator.language||'');
 const unitNow=()=>{try{return S.unit;}catch(e){return INCH_DEFAULT?'in':'cm';}};
 function newWall(n,h){const d=unitNow()==='in'?304.8:300;return {id:uid('w'),name:TR('벽 ','Wall ')+n,width:d,height:h||d,color:'#ffffff',wGuess:true};}
+/* 작가 이름 기본값: 사이트 공통 localStorage 'meot_artist' = {n:이름,t:시각,u:적은 계정}. 내 페이지와 같이 씀.
+   다른 계정이 적은 이름은 쓰지 않음. 전시에서 고친 이름은 그 전시에만 들어가고 기본값은 그대로. */
+function artistOwner(){try{const s=JSON.parse(localStorage.getItem('meot_session'));return s&&s.access_token?jwtSub(s.access_token):null;}catch(e){return null;}}
+function artistDefault(){try{const v=JSON.parse(localStorage.getItem('meot_artist'));if(!v||typeof v.n!=='string')return '';if(v.u&&v.u!==artistOwner())return '';return v.n.slice(0,100);}catch(e){return '';}}
+function artistKeep(n,u){try{localStorage.setItem('meot_artist',JSON.stringify({n,t:Date.now(),u:u||undefined}));}catch(e){}}
 function defaultState(){
   const inch=INCH_DEFAULT,d=inch?304.8:300;
-  return {version:1,unit:inch?'in':'cm',title:'',artist:'',eyeLine:inch?144.78:145,snap:inch?1.27:5,grid:false,showDims:true,showLabels:true,exportNums:true,
+  return {version:1,unit:inch?'in':'cm',title:'',artist:artistDefault(),eyeLine:inch?144.78:145,snap:inch?1.27:5,grid:false,showDims:true,showLabels:true,exportNums:true,
           caption:inch?{show:true,w:10.16,h:6.35,gap:5.08,price:true}:{show:true,w:10,h:6,gap:5,price:true},
           walls:[{...newWall(1),width:d,height:d}],artworks:[],obstacles:[],floor:FLOOR_DEF()};
 }
@@ -1056,9 +1061,23 @@ async function cloudDelete(pid){
   return true;
 }
 /* 처음 열 때: 다른 기기에서 바뀐 전시는 받아 오고, 아직 안 올린 전시는 올림 */
+/* 계정의 작가 이름과 맞춤: 계정에 있으면 계정 것을, 없으면 이 기기에 적어 둔 것을 계정으로 옮김 */
+async function cloudArtistSync(){
+  try{
+    const rows=await sb('/rest/v1/artist_profiles?select=artist_name')||[];
+    const acc=rows[0]?String(rows[0].artist_name||'').slice(0,100):'',dev=artistDefault();
+    if(acc){artistKeep(acc,CLOUD.uid);if(!S.artist&&!(S.artworks||[]).length){S.artist=acc;renderHeader();}}
+    else if(dev)await cloudArtistPut(dev);
+  }catch(e){console.warn(e);}
+}
+async function cloudArtistPut(n){
+  await sb('/rest/v1/artist_profiles?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{user_id:CLOUD.uid,artist_name:n}});
+  artistKeep(n,CLOUD.uid);
+}
 async function cloudInit(){
   if(!(await cloudSession())){renderCloudNote();return;}
   renderCloudNote();
+  cloudArtistSync();
   try{
     CLOUD.list=(await sb('/rest/v1/exhibitions?select=id,title,updated_at,deleted&order=updated_at.desc'))||[];
     const local=await listProjects();const localIds=new Set(local.map(p=>p.id));
@@ -2425,6 +2444,11 @@ $('#optUnit').onchange=e=>{record();S.unit=e.target.value==='in'?'in':'cm';S.sna
 $('#optEye').onchange=e=>{const v=parseLen(e.target.value);if(!Number.isFinite(v)||v<=0){renderHeader();return;}record();S.eyeLine=v;renderAll();saveSoon();};
 $('#projTitle').addEventListener('focus',record);$('#projTitle').addEventListener('input',e=>{S.title=e.target.value;document.title=(S.title?S.title+' · ':'')+TR('전시 시뮬레이터','Exhibition Simulator');saveSoon();});
 $('#projArtist').addEventListener('focus',record);$('#projArtist').addEventListener('input',e=>{S.artist=e.target.value;saveSoon();});
+/* 기본 작가 이름이 아직 없으면 처음 적은 이름을 기본값으로 둠(내 페이지에서 고칠 수 있음) */
+$('#projArtist').addEventListener('change',e=>{
+  const n=e.target.value.trim().slice(0,100);if(!n||artistDefault())return;
+  if(CLOUD.uid)cloudArtistPut(n).catch(err=>{console.warn(err);artistKeep(n,CLOUD.uid);});else artistKeep(n);
+});
 $('#undoBtn').onclick=undo;$('#redoBtn').onclick=redo;
 $('#imgBtn').onclick=()=>exportWallPNG();
 /* 사용법: PC에선 화면 오른쪽에 좁은 창으로 따로 띄워, 보면서 따라 할 수 있게. 폰에선 새 탭 */
