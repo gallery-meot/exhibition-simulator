@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-HFM0y04Ge8UKWl/0oCjXgCAJ6voSAj5w52HzFLdQEdY=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-NjWYNZxDUPCk1avEgPyoGinCSUphGGc84Um5+o3gk8Q=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -977,18 +978,9 @@ const SB_URL='https://kokvgluncbendavrhomq.supabase.co',SB_KEY='sb_publishable_g
 const LOGIN_URL='/login/?next='+encodeURIComponent(location.pathname);
 const CLOUD={sess:null,uid:null,list:[],busy:false,again:false,timer:null};
 function jwtSub(t){try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||null;}catch(e){return null;}}
+/* 토큰 갱신은 사이트 공통 파일 /auth.js 가 맡는다(여러 탭 동시 갱신 막기, 인터넷 끊김엔 안 지움) */
 async function cloudSession(){
-  let s=null;try{s=JSON.parse(localStorage.getItem('meot_session'));}catch(e){}
-  if(!s||!s.access_token||!s.refresh_token)return null;
-  if(!(s.expires_at&&s.expires_at*1000-Date.now()>60000)){
-    try{
-      const r=await fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
-      if(!r.ok){if(r.status===400||r.status===401)localStorage.removeItem('meot_session');return null;}
-      const j=await r.json();
-      s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};
-      localStorage.setItem('meot_session',JSON.stringify(s));
-    }catch(e){return null;}
-  }
+  const s=window.MEOT_AUTH?await MEOT_AUTH.session():null;if(!s)return null;
   const u=jwtSub(s.access_token);if(!u||!SAFE_UUID.test(u))return null;
   CLOUD.sess=s;CLOUD.uid=u;return s;
 }
