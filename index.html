@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-9xOrbbHxAoznEVb3xTHgs+3xbMebOXOjTvxRA6SK3gM=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-FAichGI/v7ayFxMTSsiYxvgKSc5XYP1+jIepzbrDJa8=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -96,10 +96,8 @@ a.brand{color:inherit;text-decoration:none}
 .toolbar label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .toolbar select,.toolbar input[type=number]{width:auto;padding:3px 6px}
 .toolbar input[type=number]{width:62px}
-.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;background:#fff;flex:none}
-.seg button{border:0;background:transparent;padding:6px 12px;border-right:1px solid var(--line)}
-.seg button:last-child{border-right:0}
-.seg button.active{background:#fff;color:var(--ink,#151515);box-shadow:inset 0 0 0 2px var(--ink,#151515);font-weight:700}
+/* 붙은 버튼 묶음의 모양·고른 표시는 공통 .meot-seg. 여기선 크기만 */
+.seg{flex:none}.seg button{padding:6px 12px}
 .tabs{display:flex;gap:4px;align-items:center;overflow-x:auto;min-width:0;flex:1;padding:1px}
 .tab{border:1px solid transparent;background:transparent;border-radius:6px;padding:5px 10px;white-space:nowrap;color:var(--muted)}
 .tab small{color:var(--faint);margin-left:3px}
@@ -325,7 +323,7 @@ a.brand{color:inherit;text-decoration:none}
 .ac-badge.plan{background:rgba(91,74,138,.9)}
 .ac-noimg{aspect-ratio:1;display:grid;place-items:center;background:#f3f0ea;color:var(--faint);font-size:12px;border-bottom:1px dashed var(--line-strong)}
 .al-msg{color:var(--danger);font-size:12px;min-height:1.2em;margin-top:8px;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#26292d;color:#fff;padding:9px 14px;border-radius:8px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s;z-index:60;word-break:keep-all;width:max-content;max-width:calc(100vw - 32px);white-space:pre-line;text-align:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;transition:.2s;z-index:60;word-break:keep-all;width:max-content;max-width:calc(100vw - 32px);white-space:pre-line;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%)}
 
 @media (max-width:1180px){.layout{--lw:230px;--rw:280px}}
@@ -497,7 +495,8 @@ a.brand{color:inherit;text-decoration:none}
 /* 목록 ⋯: 벽에 걸기·삭제 */
 .lib-item{grid-template-columns:46px minmax(0,1fr) 26px;touch-action:pan-y;overflow:hidden}
 .lib-item>.chip{right:36px}
-.lib-more{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;align-self:stretch;padding:0;border-radius:6px;cursor:pointer}
+.lib-more{display:grid;place-items:center;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;align-self:stretch;padding:0;border-radius:6px;cursor:pointer}
+.lib-more svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:1.5}
 .lib-more:hover{color:var(--ink);background:rgba(0,0,0,.05)}
 .lib-acts{position:absolute;top:0;right:0;bottom:0;left:58px;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 6px;background:var(--panel);transform:translateX(100%);visibility:hidden;transition:transform .16s ease,visibility .16s}
 .lib-item.open>.lib-acts{transform:none;visibility:visible}
@@ -505,7 +504,7 @@ a.brand{color:inherit;text-decoration:none}
 @media(max-width:900px){.lib-item{grid-template-columns:46px minmax(0,1fr) 40px}.lib-item>.chip{right:50px}.lib-more{font-size:22px}.lib-acts .btn{min-height:42px;font-size:15px;padding:6px 16px}.lib-acts .x{width:40px;font-size:17px}}
 @media(min-width:901px){.lib-item{grid-template-columns:46px minmax(0,1fr)}.lib-more{position:absolute;top:4px;right:4px;width:26px;height:24px}.lib-item>.chip{right:34px}.lib-item .lib-title{padding-right:26px}.lib-item:has(>.chip) .lib-title{padding-right:76px}}
 @media(prefers-reduced-motion:reduce){.lib-acts{transition:none}}
-.toast.act{pointer-events:auto}.toast button{border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:8px 4px 8px 12px;margin:-8px 0;cursor:pointer}
+.toast.act{pointer-events:auto}.toast.meot-toast button{min-height:0;padding:8px 4px 8px 12px;margin:-8px 0}
 @media(min-width:901px) and (max-width:1200px){.lib-meta em{display:none}}
 @media(max-width:900px) and (max-height:500px){.szcard:not([hidden]){display:flex;align-items:center;padding:6px 10px}.szcard select,.szcard .sz-t span{display:none}.szcard .sz-r:first-of-type,.szcard .sz-r:has(.sz-in){flex:1}.szcard .btn,.szcard input{min-height:34px}}
 /* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드·펼친 폴드에서 공유창이 깨져 보임 */
@@ -568,7 +567,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
     <div class="lib-head"><h2 data-en="Artworks">작품</h2><span class="lib-count" id="libCount"></span></div>
     <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 사이즈만으로 걸어 봅니다" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
     <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 끌어다 놓아도 됩니다</div>
-    <div class="seg" id="libFilter" style="align-self:flex-start">
+    <div class="seg meot-seg" id="libFilter" style="align-self:flex-start">
       <button data-f="all" data-en="All">전체</button><button data-f="unplaced" data-en="Not hung">안 건 작품</button><button data-f="placed" data-en="Hung">건 작품</button>
     </div>
     <ul class="lib-list" id="libList"></ul>
@@ -577,7 +576,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
   <section class="center">
     <div class="toolbar">
       <button class="btn sm ghost panel-tg" id="libToggle"></button>
-      <div class="seg" id="viewSeg"><button data-v="wall" data-en="Wall">벽 편집</button><button data-v="elev" data-en="All walls">전체 벽</button><button data-v="3d">3D</button></div>
+      <div class="seg meot-seg" id="viewSeg"><button data-v="wall" data-en="Wall">벽 편집</button><button data-v="elev" data-en="All walls">전체 벽</button><button data-v="3d">3D</button></div>
       <div class="tabs" id="wallTabs"></div>
       <button class="btn sm" id="addWallBtn" data-en="+ Add wall">+ 벽 추가</button>
       <button class="btn sm" id="obsBtn" data-en="Doors · Furniture">문·가구</button>
@@ -585,7 +584,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
       <button class="btn sm ghost panel-tg" id="inspToggle"></button>
     </div>
     <div class="toolbar sub" id="tb3d" hidden>
-      <div class="seg" id="mode3d"><button data-m="orbit" data-en="Orbit">위에서 돌려보기</button><button data-m="walk" data-en="Walk">걸어 보기</button></div>
+      <div class="seg meot-seg" id="mode3d"><button data-m="orbit" data-en="Orbit">위에서 돌려보기</button><button data-m="walk" data-en="Walk">걸어 보기</button></div>
       <button class="btn sm" id="reset3d" data-en="Reset view">처음 시점</button>
       <span class="vsep"></span>
       <button class="btn sm" id="png3d" data-en="Save this view as PNG">이 화면 PNG 저장</button>
@@ -655,7 +654,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
 </div>
 <input type="file" id="projInput" accept=".json,application/json" hidden>
 <input type="file" id="attachInput" accept="image/*" hidden>
-<div class="toast" id="toast"></div>
+<div class="toast meot-toast" id="toast"></div>
 
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
@@ -1476,7 +1475,7 @@ function renderModal(){
   let h=`<label class="field"><span>${TR('작품 제목','Title')}</span><input id="mTitleIn" value="${esc(M.title)}" placeholder="${ph?TR('가제 (예: 바다 연작 3)','Working title (e.g. Sea series 3)'):UNTITLED}"></label>
   ${ph?'<p class="note" style="margin-top:-4px">'+TR('아직 만들지 않은 작품의 자리를 잡아 볼 수 있습니다. 나중에 사진을 넣으면 그대로 바뀝니다.','Reserve a spot for a work you haven\'t made yet. Add a photo later and it swaps in place.')+'</p>':''}
   <span class="m-label">${TR('규격','Standard size')}</span>
-  <div class="seg" id="mTypes" style="margin-bottom:10px">${['F','P','M','S','C'].map(t=>`<button data-t="${t}" class="${M.type===t?'active':''}">${t==='C'?TYPE_LABEL[t]:`<b>${t}</b><small>${TYPE_LABEL[t].slice(2)}</small>`}</button>`).join('')}</div>`;
+  <div class="seg meot-seg" id="mTypes" style="margin-bottom:10px">${['F','P','M','S','C'].map(t=>`<button data-t="${t}" class="${M.type===t?'active':''}">${t==='C'?TYPE_LABEL[t]:`<b>${t}</b><small>${TYPE_LABEL[t].slice(2)}</small>`}</button>`).join('')}</div>`;
   if(M.type!=='C'){
     h+=`<div class="size-grid">${Object.entries(SIZES[M.type]).map(([n,[a,b]])=>`<button class="size-btn ${M.no===n?'active':''}" data-n="${n}"><strong>${EN?'No.'+n:n+'호'}</strong><span>${fmtL(a)} × ${fmtL(b)}</span></button>`).join('')}</div>`;
   }else{
@@ -1485,7 +1484,7 @@ function renderModal(){
       ${ph?'':'<button class="btn sm" id="mRatio">'+TR('사진 비율로 세로 맞추기','Match height to photo ratio')+'</button>'}</div>`;
   }
   if(M.type!=='C'&&!isSquare){
-    h+=`<span class="m-label">${TR('방향','Orientation')}</span><div class="seg" id="mOrient" style="margin-bottom:12px"><button data-o="land" class="${M.orient==='land'?'active':''}">${TR('가로형','Landscape')} ▭</button><button data-o="port" class="${M.orient==='port'?'active':''}">${TR('세로형','Portrait')} ▯</button></div>`;
+    h+=`<span class="m-label">${TR('방향','Orientation')}</span><div class="seg meot-seg" id="mOrient" style="margin-bottom:12px"><button data-o="land" class="${M.orient==='land'?'active':''}">${TR('가로형','Landscape')} ▭</button><button data-o="port" class="${M.orient==='port'?'active':''}">${TR('세로형','Portrait')} ▯</button></div>`;
   }
   h+=`<div class="m-row"><div style="width:110px"><span class="m-label">${TR('액자 두께 (한쪽)','Frame width (each side)')}</span><div class="unit-in"><input ${lenAttr()} id="mFrame" aria-label="${TR('액자 두께 (한쪽)','Frame width (each side)')}" min="0" step="0.5" value="${fmtL(M.frame)}"><i>${UL()}</i></div></div>
     <div><span class="m-label">${TR('액자 색','Frame color')}</span><div class="swatches ${M.frame>0?'':'off'}" id="mFCWrap" title="${M.frame>0?'':TR('색을 고르면 액자가 생깁니다','Pick a color to add a frame')}">${FRAME_COLORS.map(c=>`<button class="sw ${M.frameColor===c?'active':''}" data-fc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="mFC" value="${M.frameColor}" aria-label="${TR('액자 색 직접 고르기','Pick frame color')}"></div></div></div>
@@ -1971,7 +1970,7 @@ function renderLibrary(){
   arts.forEach(a=>{
     const w=a.wallId&&wallById(a.wallId);const bad=issues(a).length>0;
     const li=el('li','lib-item'+(sel.kind==='art'&&sel.ids.includes(a.id)?' sel':''),
-      `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num${a.guess?' guess':''}">${sizeInputs(a)}<em>${a.guess?TR('확인 전','not set'):a.sizeType==='C'?'':esc(hoLabel(a.sizeType,a.sizeNo))}</em></div></div>${w&&!bad&&S.walls.length<2?'':`<span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('안 걸림','Not hung')}</span>`}<button class="lib-more" aria-label="${TR('벽에 걸기·삭제','Hang or delete')}" title="${TR('벽에 걸기·삭제','Hang or delete')}">⋯</button><div class="lib-acts"><button class="btn sm" data-l="hang">${a.wallId?TR('벽에서 내리기','Take down'):TR('벽에 걸기','Hang')}</button><button class="btn sm danger" data-l="del">${TR('삭제','Delete')}</button><button class="x" data-l="x" aria-label="${TR('닫기','Close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
+      `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num${a.guess?' guess':''}">${sizeInputs(a)}<em>${a.guess?TR('확인 전','not set'):a.sizeType==='C'?'':esc(hoLabel(a.sizeType,a.sizeNo))}</em></div></div>${w&&!bad&&S.walls.length<2?'':`<span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('안 걸림','Not hung')}</span>`}<button class="lib-more" aria-label="${TR('벽에 걸기·삭제','Hang or delete')}" title="${TR('벽에 걸기·삭제','Hang or delete')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button><div class="lib-acts"><button class="btn sm" data-l="hang">${a.wallId?TR('벽에서 내리기','Take down'):TR('벽에 걸기','Hang')}</button><button class="btn sm danger" data-l="del">${TR('삭제','Delete')}</button><button class="x" data-l="x" aria-label="${TR('닫기','Close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
     bindRow(li,a);
     {const box=li.querySelector('.sz-in');bindSize(box,a,k=>{afterSize(false);if(k){const n=guessLeft()[0],i=n&&$(`#libList [data-lid="${n.id}"] [data-sz="h"]`);if(i)i.focus();}});li.dataset.lid=a.id;
       box.addEventListener('click',e=>e.stopPropagation());box.addEventListener('dblclick',e=>e.stopPropagation());
@@ -2116,7 +2115,7 @@ function inspObs(o){
   insp.innerHTML=`<div class="insp-kicker">${TR('문·창문·가구','Wall obstacle')} · ${esc(w?.name||'')}</div><h3>${esc(o.label)}</h3>
   <div class="sec"><label class="field"><span>${TR('이름','Name')}</span><input id="oLabel"></label>
   <label class="field"><span>${TR('종류','Type')}</span><select id="oType">${Object.entries(OBSTACLES).map(([k,v])=>`<option value="${k}" ${k===o.type?'selected':''}>${v.name}</option>`).join('')}</select></label>
-  ${o.type==='pedestal'?`<span class="m-label">${TR('모양','Shape')}</span><div class="seg" id="oShape" style="margin-bottom:10px"><button data-sh="square" class="${(o.shape||'square')==='square'?'active':''}">${TR('사각 기둥','Square')} ▯</button><button data-sh="round" class="${o.shape==='round'?'active':''}">${TR('원기둥','Round')} ◯</button></div>`:''}
+  ${o.type==='pedestal'?`<span class="m-label">${TR('모양','Shape')}</span><div class="seg meot-seg" id="oShape" style="margin-bottom:10px"><button data-sh="square" class="${(o.shape||'square')==='square'?'active':''}">${TR('사각 기둥','Square')} ▯</button><button data-sh="round" class="${o.shape==='round'?'active':''}">${TR('원기둥','Round')} ◯</button></div>`:''}
   <div class="grid2"><label class="field"><span>${o.type==='pedestal'&&o.shape==='round'?TR('지름','Diameter'):TR('가로','Width')}</span>${unitInput('oW',fmtL(o.w),{min:1})}</label><label class="field"><span>${o.type==='pedestal'||o.type==='table'?TR('높이','Height'):TR('세로','Height')}</span>${unitInput('oH',fmtL(o.h),{min:1})}</label>
   ${(o.type==='pedestal'&&o.shape!=='round')||o.type==='table'?`<label class="field"><span>${TR('깊이','Depth')}</span>${unitInput('oD',fmtL(o.d??30),{min:1})}</label>`:''}
   ${o.type==='pedestal'||o.type==='table'?`<label class="field"><span>${TR('벽에서 띄운 거리 (3D)','Distance from wall (3D)')}</span>${unitInput('oOff',fmtL(o.off??50),{min:0})}</label>${o.shape==='round'&&o.type==='pedestal'?'<span></span>':''}`:''}
@@ -2148,7 +2147,7 @@ function inspWall(w){
     <div class="grid2"><label class="field"><span>${TR('가로 길이','Width')}</span>${unitInput('wW',fmtL(w.width),{step:10,min:30})}</label><label class="field"><span>${TR('높이','Height')}</span>${unitInput('wH',fmtL(w.height),{step:10,min:50})}</label></div>
     <p class="note num">${dimM(w.width)} × ${dimM(w.height)} · ${w.hGuess?TR('높이는 임시값입니다. ','Height is a placeholder. '):''}${isIn()?TR('인치는 1/8″ 단위로 반올림해 보여 줍니다. 24 1/2처럼 분수로 적어도 됩니다.','Inches are shown to the nearest 1/8″. You can type fractions like 24 1/2.'):TR('실제 위치와 크기는 모두 cm로 계산됩니다.','All positions and sizes are in cm.')}</p>
     ${idx>0?`<span class="m-label">${EN?`3D layout · how it joins '${esc(S.walls[idx-1].name)}'`:`3D 배치 · '${esc(S.walls[idx-1].name)}'에 이어지는 방식`}</span>
-    <div class="seg" id="wTurnSeg" style="margin-bottom:8px">${[['90',TR('안쪽 90°','Inward 90°')],['0',TR('일직선','Straight')],['-90',TR('바깥 90°','Outward 90°')]].map(([v,t])=>`<button data-t="${v}" class="${String(w.turn??90)===v?'active':''}">${t}</button>`).join('')}</div>
+    <div class="seg meot-seg" id="wTurnSeg" style="margin-bottom:8px">${[['90',TR('안쪽 90°','Inward 90°')],['0',TR('일직선','Straight')],['-90',TR('바깥 90°','Outward 90°')]].map(([v,t])=>`<button data-t="${v}" class="${String(w.turn??90)===v?'active':''}">${t}</button>`).join('')}</div>
     <div class="grid2"><label class="field"><span>${TR('꺾는 각도','Turn angle')}</span>${unitInput('wTurn',String(r1(w.turn??90)),{step:5,unit:'°'})}</label><label class="field"><span>${TR('이전 벽과의 간격','Gap from previous wall')}</span>${unitInput('wGap',fmtL(w.gap||0),{step:10,min:0})}</label></div>
     <p class="note" style="margin-top:0">${TR('입구처럼 이전 벽과 사이가 비어 있으면 그 너비를 넣습니다.','If there\'s an opening before this wall (like an entrance), enter its width as the gap.')}</p>`
     :`<p class="note" style="margin-top:0">${TR('3D에서는 이 벽이 기준이고, 다음 벽들이 순서대로 이어 붙습니다.','In 3D this wall is the starting point; the next walls join on in order.')}</p>`}
@@ -3169,10 +3168,10 @@ function wzRender(){
   body.innerHTML=`<div class="wz-side"><div class="wz-plan"><div id="wzPlan"></div><div class="wz-cap">${TR('위에서 본 대략 모양','Rough view from above')}</div></div>
     <label class="field" style="margin:0"><span>${TR('벽 높이 (모든 벽)','Wall height (all walls)')}</span><div class="unit-in"><input type="text" inputmode="decimal" id="wzH" value="${fmtL(WZ.height)}"><i>${UL()}</i></div></label>
     <p class="note" style="margin:0">${TR('높이를 모르면 그대로 두어도 됩니다. 나중에 벽마다 고칠 수 있습니다.','Not sure of the height? Leave it as is. You can change each wall later.')}</p></div>
-    <div>${blank?'':`<div class="wz-mode"><div class="seg" id="wzMode"><button data-m="add" class="${rep?'':'active'}">${TR('기존 벽에 이어 붙이기','Add to current walls')}</button><button data-m="replace" class="${rep?'active':''}">${TR('모두 바꾸기','Replace all')}</button></div></div>`}
+    <div>${blank?'':`<div class="wz-mode"><div class="seg meot-seg" id="wzMode"><button data-m="add" class="${rep?'':'active'}">${TR('기존 벽에 이어 붙이기','Add to current walls')}</button><button data-m="replace" class="${rep?'active':''}">${TR('모두 바꾸기','Replace all')}</button></div></div>`}
     <div class="wz-cards">${WZ.rows.map((r,i)=>{const showTurn=i>0||!rep;return `<div class="wz-card ${i===WZ.focus?'on':''}" data-i="${i}">
       <div class="wz-row"><b>${TR('벽 ','Wall ')}${from+i+1}</b><div class="unit-in"><input type="text" inputmode="decimal" data-wz="len" value="${fmtL(r.width)}" aria-label="${TR('가로 길이','Width')}"><i>${UL()}</i></div><span class="spacer"></span>${WZ.rows.length>1?`<button class="btn ghost sm" data-wz="del" aria-label="${TR('이 벽 빼기','Remove this wall')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}</div>
-      ${showTurn?`<div class="seg" data-wz="turn">${turnBtns(r)}</div>
+      ${showTurn?`<div class="seg meot-seg" data-wz="turn">${turnBtns(r)}</div>
       <details ${r.gap?'open':''}><summary>${TR('이전 벽과의 간격 (입구 등)','Gap from previous wall (e.g. entrance)')}</summary><div class="unit-in"><input type="text" inputmode="decimal" data-wz="gap" value="${fmtL(r.gap||0)}"><i>${UL()}</i></div></details>`:''}
     </div>`;}).join('')}</div>
     <div class="btn-row" style="margin-top:8px"><button class="btn sm" id="wzAdd">${TR('+ 벽 추가','+ Add wall')}</button></div>
