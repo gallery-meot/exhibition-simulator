@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-wz5F7sqrrHv1w39+LUKCuBAsv5QQYtOfUui9SNAfWc8=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-FjxUfbDp5GAu+iE4AX9ZHA+MWKUep6SHUxf3mouyol8=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -995,6 +995,35 @@ async function cloudListImages(pid){
     if(r.length<N)return out;
   }
 }
+/* 판 번호(rev) 확인하고 쓰기: 내가 마지막으로 본 판이 아직 서버 최신일 때만 덮어씀.
+   다른 기기가 먼저 고쳤으면 그 판을 이 기기에 '(다른 기기)' 사본으로 받아 둔 뒤 내 판을 씀 → 두 판 모두 남음 */
+const RET={Prefer:'return=representation'};
+async function cloudWrite(pid,body){
+  const q=`/rest/v1/exhibitions?id=eq.${encodeURIComponent(pid)}`;
+  const m=await syncMeta(pid);
+  let rev=m&&m.rev;
+  if(m&&!rev){   // 판 번호를 적기 전에 맞춘 기록: 서버 수정 시각이 같으면 그 판으로 봄
+    const cur=(await sb(q+'&select=rev,updated_at'))||[];
+    if(cur[0]&&cur[0].updated_at===m.at)rev=cur[0].rev;
+  }
+  if(rev){
+    const rows=await sb(q+'&rev=eq.'+rev,{method:'PATCH',headers:RET,body});
+    if(rows&&rows.length)return rows;
+  }else if(!m){
+    try{const rows=await sb('/rest/v1/exhibitions',{method:'POST',headers:RET,body:[{id:pid,...body}]});if(rows&&rows.length)return rows;}
+    catch(e){if(e.message!=='http 409')throw e;}
+  }
+  /* 여기 오면 서버 판이 내가 본 것과 다름 */
+  const cur=(await sb(q+'&select=rev,deleted'))||[];
+  if(!cur[0]){const rows=await sb('/rest/v1/exhibitions',{method:'POST',headers:RET,body:[{id:pid,...body}]});return rows;}
+  if(!cur[0].deleted){
+    await cloudPull(pid,uid('p'),TR(' (다른 기기)',' (other device)'));
+    CLOUD.kept=(CLOUD.kept||0)+1;
+  }
+  const rows=await sb(q+'&rev=eq.'+cur[0].rev,{method:'PATCH',headers:RET,body});
+  if(!rows||!rows.length)throw new Error('conflict');   // 그사이 또 바뀜: 다음 저장 때 다시
+  return rows;
+}
 /* 전시 하나를 클라우드에 올림: 없는 사진만 올리고, 안 쓰는 사진은 지우고, 내용을 덮어씀 */
 async function cloudPushProject(pid,st,imgs,savedAt){
   const used=usedIn(st),have=await cloudListImages(pid);
@@ -1002,16 +1031,16 @@ async function cloudPushProject(pid,st,imgs,savedAt){
     if(have.has(id)||!imgs[id]||!SAFE_ID.test(id))continue;
     await sb(`/storage/v1/object/${SB_BUCKET}/${imgPath(pid,id)}`,{method:'POST',headers:{'x-upsert':'true'},body:dataUrlToBlob(imgs[id])});
   }
-  const rows=await sb('/rest/v1/exhibitions?on_conflict=user_id,id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},
-    body:[{id:pid,title:String(st.title||'').slice(0,200),data:st,deleted:false}]});
-  const at=rows&&rows[0]&&rows[0].updated_at;
-  await setSyncMeta(pid,{at,localAt:savedAt||Date.now()});
+  const rows=await cloudWrite(pid,{title:String(st.title||'').slice(0,200),data:st,deleted:false});
+  const at=rows[0].updated_at;
+  await setSyncMeta(pid,{at,rev:rows[0].rev,localAt:savedAt||Date.now()});
   /* 전시 저장이 끝난 뒤에만 안 쓰는 사진을 지움. 실패해도 다음 저장 때 다시 정리됨 */
   const gone=[...have].filter(n=>!used.has(n)).map(n=>imgPath(pid,n));
   if(gone.length){try{await sb(`/storage/v1/object/${SB_BUCKET}`,{method:'DELETE',body:{prefixes:gone}});}catch(e){console.warn(e);}}
   return at;
 }
 function cloudStatus(t){$('#saveStatus').textContent=t;}
+function cloudKeptNote(){if(!CLOUD.kept)return;CLOUD.kept=0;toast(TR("다른 기기에서 고친 판을 '(다른 기기)' 사본으로 '내 전시'에 남겼습니다","The version edited on another device was kept as a copy in My exhibitions"),5000);}
 async function cloudPush(){
   if(!CLOUD.uid||!PID)return;
   {const raw=await syncMetaRaw(PID);if(raw&&raw.u!==CLOUD.uid){cloudStatus(TR('다른 계정의 전시 · 이 기기에만 저장됨',"Another account's exhibition — saved in this browser"));return;}}
@@ -1021,6 +1050,7 @@ async function cloudPush(){
   try{
     await cloudPushProject(pid,st,imgs,Date.now());
     cloudStatus(TR('클라우드에 저장됨 ','Saved to cloud ')+new Date().toTimeString().slice(0,5));
+    cloudKeptNote();
   }catch(e){
     console.warn(e);
     cloudStatus(e.message==='auth'?TR('로그아웃됨 · 이 기기에만 저장됨','Signed out — saved in this browser only')
@@ -1033,7 +1063,7 @@ async function cloudPush(){
 function cloudPushSoon(){if(!CLOUD.uid)return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(cloudPush,2500);}
 /* 클라우드 전시를 이 브라우저로 내려받기. asPid가 다르면 사본으로 */
 async function cloudPull(pid,asPid,titleSuffix){
-  const rows=await sb(`/rest/v1/exhibitions?select=data,updated_at&id=eq.${encodeURIComponent(pid)}`);
+  const rows=await sb(`/rest/v1/exhibitions?select=data,updated_at,rev&id=eq.${encodeURIComponent(pid)}`);
   if(!rows||!rows[0])throw new Error('missing');
   const names=await cloudListImages(pid);const imgs={};
   for(const n of names){
@@ -1045,7 +1075,7 @@ async function cloudPull(pid,asPid,titleSuffix){
   await idb.run('images','readwrite',s=>{s.delete(projRange(asPid));Object.entries(cp.images).forEach(([k,v])=>s.put(v,asPid+'|'+k));});
   const old=(await idb.run('kv','readonly',s=>s.get('proj:'+asPid))).result;
   await idb.run('kv','readwrite',s=>s.put({S:cp.state,U:old&&old.U||{},savedAt:t},'proj:'+asPid));
-  if(asPid===pid)await setSyncMeta(pid,{at:rows[0].updated_at,localAt:t});
+  if(asPid===pid)await setSyncMeta(pid,{at:rows[0].updated_at,rev:rows[0].rev,localAt:t});
   return asPid;
 }
 async function cloudDelete(pid){
@@ -1060,7 +1090,6 @@ async function cloudDelete(pid){
   }catch(e){console.warn(e);}
   return true;
 }
-/* 처음 열 때: 다른 기기에서 바뀐 전시는 받아 오고, 아직 안 올린 전시는 올림 */
 /* 계정의 작가 이름과 맞춤: 계정에 있으면 계정 것을, 없으면 이 기기에 적어 둔 것을 계정으로 옮김 */
 async function cloudArtistSync(){
   try{
@@ -1074,6 +1103,7 @@ async function cloudArtistPut(n){
   await sb('/rest/v1/artist_profiles?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{user_id:CLOUD.uid,artist_name:n}});
   artistKeep(n,CLOUD.uid);
 }
+/* 처음 열 때: 다른 기기에서 바뀐 전시는 받아 오고, 아직 안 올린 전시는 올림 */
 async function cloudInit(){
   if(!(await cloudSession())){renderCloudNote();return;}
   renderCloudNote();
@@ -1103,6 +1133,7 @@ async function cloudInit(){
     if(reloadCur)await switchProject(PID,true);
     CLOUD.list=(await sb('/rest/v1/exhibitions?select=id,title,updated_at,deleted&order=updated_at.desc'))||[];
     cloudStatus(TR('클라우드에 저장됨','Synced with cloud'));
+    cloudKeptNote();
   }catch(e){console.warn(e);cloudStatus(TR('클라우드 연결 안 됨 · 이 기기에만 저장됨','Cloud unavailable — saved in this browser'));}
 }
 function renderCloudNote(){
