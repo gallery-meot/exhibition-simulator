@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-L6lKxNieRwMBC+jrM5yK1AsDuQeVRCeAOP4Dmd6IQpM=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-Idl+KWg4IawzTyWCYCOoDryefkyE9I3BTO3qBKujs80=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -1446,6 +1446,7 @@ function openSizeModal(cfg){
       M={mode:'new',item:it,src:null,iw:null,ih:null,rot:0,title:'',type:last.type,no:last.no,
          orient:'land',cw:50,ch:40,frame:last.frame||0,frameColor:last.frameColor||'#1d1d1d',fit:'cover',
          canvasColor:'#ffffff',canvasText:'',showSize:true};
+      if(cfg.preset){M.type=cfg.preset.type;M.no=cfg.preset.no;M.orient='port';}
     }else{
     M={mode:'new',item:it,src:it.dataUrl,iw:it.iw,ih:it.ih,rot:0,title:it.name,type:last.type,no:last.no,
        orient:it.iw>=it.ih?'land':'port',cw:50,ch:r1(50*it.ih/it.iw),frame:last.frame||0,frameColor:last.frameColor||'#1d1d1d',fit:'cover',
@@ -3211,6 +3212,14 @@ function wzApply(){
 }
 $('#wzClose').onclick=wzClose;
 
+/* 크기표에서 온 경우(?ho=F10): 그 호수로 빈 캔버스 창을 열어 둔다. 주소의 ho는 지운다 */
+function fromChart(){
+  let u;try{u=new URL(location.href);}catch(e){return;}
+  const m=/^([FPMS])(\d{1,3})$/.exec(u.searchParams.get('ho')||'');if(!u.searchParams.has('ho'))return;
+  u.searchParams.delete('ho');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+  if(!m||!SIZES[m[1]][m[2]]||M)return;
+  openSizeModal({mode:'new',item:{placeholder:true,placement:null},preset:{type:m[1],no:m[2]}});
+}
 (async function init(){
   const ok=await loadFromDB();
   Object.keys(IMAGES).forEach(cacheImage);
@@ -3224,6 +3233,7 @@ $('#wzClose').onclick=wzClose;
   if(!wallById(U.activeWallId))U.activeWallId=S.walls[0].id;
   U.zoom=1;U.bgEdit=null;
   renderAll();
+  fromChart();
   if(INAPP)tipTimer=setTimeout(showTip,1500);
   cloudInit();
 })();
