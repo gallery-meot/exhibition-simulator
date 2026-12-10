@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-dKVWyIQ8hfagqVwtmCp85+0HYGjcj7H/f0tg/gseasQ=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-lfiV5ACF6ME+XBCA2yY5a4K0CiC7DDpjyGXTw5bWi5U=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -2883,6 +2883,23 @@ $('#moreBtn').onclick=()=>{const t=$('.topbar');t.classList.toggle('open');$('#m
 $('#exportMenu').addEventListener('click',e=>{if(MOB()&&e.target.closest('[data-exp]')){$('.topbar').classList.remove('open');$('#moreBtn').textContent=TR('메뉴','Menu');}});
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(b)openSheet(b.dataset.mt);});
 document.addEventListener('click',e=>{if(e.target.closest('[data-close-sheet]')||(MOB()&&SHEET==='lib'&&e.target.closest('#mPlace'))){SHEET=null;applySheet();}});
+/* 폰 뒤로가기: 열린 창·메뉴·아래 판만 닫기. 열리면 방문 기록을 한 칸 쌓고, 버튼으로 닫으면 그 칸을 되돌린다. */
+(function(){
+  const MODALS={chkModal:()=>$('#chkX').click(),sizeModal:closeModal,projModal:closeProjects,wallModal:wzClose};
+  const layers=()=>{const L=[];
+    if($('.topbar').classList.contains('open'))L.push(()=>$('#moreBtn').click());
+    if(SHEET)L.push(()=>{SHEET=null;applySheet();});
+    if(menu.classList.contains('open'))L.push(()=>menu.classList.remove('open'));
+    if($('#tb2d').classList.contains('open'))L.push(()=>$('#tb2d').classList.remove('open'));
+    document.querySelectorAll('.modal-back.show').forEach(m=>{if(MODALS[m.id])L.push(MODALS[m.id]);});
+    return L;};
+  let depth=0,skip=0,raf=0;
+  function sync(){raf=0;const n=layers().length;
+    while(depth<n)history.pushState({meotLayer:++depth},'');
+    if(depth>n){const k=depth-n;depth=n;skip++;history.go(-k);}}
+  new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(sync);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('popstate',()=>{if(skip){skip--;return;}if(depth){depth--;const L=layers();if(L.length)L[L.length-1]();}});
+})();
 MQ.addEventListener('change',()=>{SHEET=null;applySheet();$('.topbar').classList.remove('open');$('#moreBtn').textContent=TR('메뉴','Menu');renderAll();if(U.view==='3d'&&V3.renderer)render3D();});
 // 두 손가락으로 벌리고 좁히기: 2D는 화면 확대, 벽 사진 맞추는 중이면 사진 크기, 3D는 가까이/멀리
 (function(){
