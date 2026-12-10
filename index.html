@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-jrV0yIV4BV8nWgcy1gHOBinmnRcXz1Qv7esbswm2g6Q=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-dKVWyIQ8hfagqVwtmCp85+0HYGjcj7H/f0tg/gseasQ=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -2293,8 +2293,14 @@ async function exportWallPNG(){
 }
 function elevCanvas(){
   const sum=S.walls.reduce((s,w)=>s+w.width,0),maxH=Math.max(...S.walls.map(w=>w.height));
-  const sc=Math.min(3,7000/sum);const fs=Math.max(14,Math.min(36,sum*sc/110));const gap=fs*5,ml=fs*4,mt=fs*6,mb=fs*3.2;
-  const c=document.createElement('canvas');c.width=Math.ceil(sum*sc+gap*(S.walls.length-1)+ml+50);c.height=Math.ceil(maxH*sc+mt+mb);
+  /* 여백까지 넣은 최종 크기가 브라우저 한도(폰 사파리 약 1600만 픽셀)를 넘지 않게 배율을 줄임 */
+  let sc=Math.min(3,7000/sum),fs,gap,ml,mt,mb,W,H;
+  for(let i=0;i<40;i++){
+    fs=Math.max(14,Math.min(36,sum*sc/110));gap=fs*5;ml=fs*4;mt=fs*6;mb=fs*3.2;
+    W=Math.ceil(sum*sc+gap*(S.walls.length-1)+ml+50);H=Math.ceil(maxH*sc+mt+mb);
+    if(W<=16000&&H<=16000&&W*H<=16e6)break;sc*=0.85;
+  }
+  const c=document.createElement('canvas');c.width=W;c.height=H;
   const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
   ctx.fillStyle='#151515';ctx.font=`700 ${fs*1.3}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.fillText(`${S.title||TR('전시','Exhibition')} — ${TR('전체 벽','All walls')}`,ml,fs*1.9);
   ctx.fillStyle='#5d5d5a';ctx.font=`${fs*0.85}px Pretendard, 'Malgun Gothic', sans-serif`;ctx.fillText((EN?`${S.artist?S.artist+' · ':''}${S.walls.length} walls · total ${dimM(sum)} · ${S.artworks.filter(a=>a.wallId).length} works`:`${S.artist?S.artist+' · ':''}벽 ${S.walls.length}면 · 총 길이 ${dimM(sum)} · 작품 ${S.artworks.filter(a=>a.wallId).length}점`),ml,fs*3.2);
@@ -2305,7 +2311,8 @@ function elevCanvas(){
 }
 async function exportElevPNG(){
   await ensureImages();const c=elevCanvas();
-  c.toBlob(b=>download(`${safeName(S.title)}_${TR('전체벽','all-walls')}.png`,b),'image/png');
+  c.toBlob(b=>{if(!b){toast(TR('그림이 너무 커서 만들지 못했습니다. 벽별 PNG로 받아 주십시오.','Image too large. Please save each wall as PNG.'),6000);return;}
+    download(`${safeName(S.title)}_${TR('전체벽','all-walls')}.png`,b);},'image/png');
 }
 function rowsFor(w){
   const nums=numbering(w.id);
