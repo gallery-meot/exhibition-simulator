@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-4jCf17rI3uPy28SQQSUV00Dj+MiOI9yDcsihUZPCqvc=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-mBFWDG7njaY/7KzobdvHItO3uZTpfCuIMihczVHHyVs=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -486,7 +486,7 @@ a.brand{color:inherit;text-decoration:none}
   .szcard.dock{left:8px;right:8px;bottom:8px;width:auto;max-width:none;transform:none}
   .szcard .btn,.szcard select,.szcard input{min-height:40px;font-size:16px}.szcard .btn.sm{font-size:14px;padding:6px 12px}.szcard select{flex:1;max-width:none;min-width:0;font-size:14px}
   .szcard{grid-template-columns:minmax(0,1fr)}.szcard [data-c="more"]{display:none}.szcard .btn{flex:none}
-  .szcard .sz-in{flex:1;min-width:0}.szcard .sz-in input{width:0;min-width:0;flex:1}
+  .szcard .sz-in{flex:1;min-width:0}.szcard .sz-in .szl{display:flex;align-items:center;gap:4px;flex:1;min-width:0}.szcard .sz-in input{width:0;min-width:0;flex:1}
   .wallchip{left:8px;top:6px}.wallchip input{font-size:16px;width:56px}
   .lib-meta .sz-in input{font-size:16px;width:58px;border-color:var(--line);background:#fff}
 }
@@ -927,7 +927,7 @@ function showTip(){
   const tip=nextTip();if(!tip)return;
   if(document.hidden||$('#toast').classList.contains('show')){tipTimer=setTimeout(showTip,1500);return;}
   tipShownThisVisit=true;markTip(tip);
-  if(tip==='inapp'){toast(TR("다른 브라우저에선 작업이 안 보일 수 있습니다.\n옮길 땐 '받기·인쇄 ▾ > 백업 파일 저장' → '백업 파일 열기'","Your work may not show up in other browsers.\nTo move it: Save · Print ▾ > Save backup file → Open backup file"),10000);return;}
+  if(tip==='inapp'){toast(TR("다른 브라우저에선 작업이 안 보일 수 있습니다.\n옮길 땐 '받기·인쇄 ▾ > 백업 파일 저장' → '백업 파일 열기'","Your work may not show up in other browsers.\nTo move it: Download · Print ▾ > Save backup file → Open backup file"),10000);return;}
   toast(tip==='walk'?TR('3D에서 전시장 안을 걸어 볼 수 있습니다',(MOB()?'Tap':'Click')+' 3D to walk through your show')
     :MOB()?TR('아래 받기·공유에서 배치도를 인쇄하거나 PDF로 받을 수 있습니다','Print or save your install plan from Download · Share below')
     :TR('받기·인쇄에서 배치도를 인쇄하거나 PDF로 받을 수 있습니다','Print or save your install plan from Download · Print'),7000);
@@ -1338,11 +1338,11 @@ function renderCard(){
     const more=`<button class="btn sm" data-c="more">${TR('자세히','Details')}</button>`;
     if(art&&it.length===1){
       const left=guessLeft().length;
-      c.innerHTML=(a.guess?`<div class="sz-t"><b>${TR('실제 크기','Actual size')}</b>${left>1?`<span>${TR(`확인 전 ${left}점`,`${left} to set`)}</span>`:''}</div>
+      c.innerHTML=(a.guess?`<div class="sz-t"><b>${TR('실제 크기를 적어 주십시오','Enter the real size')}</b><span>${left>1?TR(`확인 전 ${left}점`,`${left} to set`):TR('지금은 사진 비율로 잡은 임시 크기','For now, a guess from the photo')}</span></div>
         <div class="sz-r">${sizeInputs(a)}<button class="btn sm primary" data-c="ok">${TR('확인','OK')}</button></div>`
         :`<div class="sz-t"><b class="num">${HW(a.w,a.h)}${UL()}</b>${a.sizeType==='C'?'':`<span>${esc(sizeLabel(a))}</span>`}</div>`)
         +`<div class="sz-r">${a.guess?`<select data-c="ho" aria-label="${TR('호수로 고르기','Pick a standard size')}">${hoOptions(a)}</select>`:''}<button class="btn sm" data-c="size">${a.guess?TR('액자','Frame'):TR('크기·액자','Size & frame')}</button>${more}${a.wallId?`<button class="btn sm" data-c="off">${TR('내리기','Take down')}</button>`:''}</div>`;
-      if(a.guess){const go=bindSize(c.querySelector('.sz-in'),a,k=>{const n=afterSize(k);if(n&&k){const i=$('#szCard [data-sz="w"]');if(i)i.focus();}});
+      if(a.guess){const go=bindSize(c.querySelector('.sz-in'),a,k=>{const n=afterSize(k);if(n&&k){const i=$('#szCard [data-sz="h"]');if(i)i.focus();}});
         c.querySelector('[data-c="ok"]').onclick=()=>go(true);
         c.querySelector('[data-c="ho"]').onchange=e=>{const [t,n]=e.target.value.split(':');if(!n)return;const q=SIZES[t][n],r=photoRatio(a)||a.w/a.h;setSize(a,r<1?q[1]:q[0],r<1?q[0]:q[1],[t,n]);afterSize(true);};}
     }else if(art){
@@ -1969,7 +1969,7 @@ function renderLibrary(){
     const li=el('li','lib-item'+(sel.kind==='art'&&sel.ids.includes(a.id)?' sel':''),
       `${thumb(a,'lib-thumb')}<div class="lib-text"><div class="lib-title">${esc(a.title||UNTITLED)}</div><div class="lib-meta num${a.guess?' guess':''}">${sizeInputs(a)}<em>${a.guess?TR('확인 전','not set'):a.sizeType==='C'?'':esc(hoLabel(a.sizeType,a.sizeNo))}</em></div></div>${w&&!bad&&S.walls.length<2?'':`<span class="chip ${bad?'bad':w?'on':''}">${w?esc(w.name):TR('안 걸림','Not hung')}</span>`}<button class="lib-more" aria-label="${TR('벽에 걸기·삭제','Hang or delete')}" title="${TR('벽에 걸기·삭제','Hang or delete')}">⋯</button><div class="lib-acts"><button class="btn sm" data-l="hang">${a.wallId?TR('벽에서 내리기','Take down'):TR('벽에 걸기','Hang')}</button><button class="btn sm danger" data-l="del">${TR('삭제','Delete')}</button><button class="x" data-l="x" aria-label="${TR('닫기','Close')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="display:block;margin:auto"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`);
     bindRow(li,a);
-    {const box=li.querySelector('.sz-in');bindSize(box,a,k=>{afterSize(false);if(k){const n=guessLeft()[0],i=n&&$(`#libList [data-lid="${n.id}"] [data-sz="w"]`);if(i)i.focus();}});li.dataset.lid=a.id;
+    {const box=li.querySelector('.sz-in');bindSize(box,a,k=>{afterSize(false);if(k){const n=guessLeft()[0],i=n&&$(`#libList [data-lid="${n.id}"] [data-sz="h"]`);if(i)i.focus();}});li.dataset.lid=a.id;
       box.addEventListener('click',e=>e.stopPropagation());box.addEventListener('dblclick',e=>e.stopPropagation());
       box.addEventListener('pointerdown',()=>{li.draggable=false;});box.addEventListener('focusout',()=>{li.draggable=true;});}
     li.draggable=true;
