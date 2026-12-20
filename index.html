@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-4e+zM7ZfLdOBClGsi/GN0zdq+LLa3JDyt0frQAxx54E=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-IxC/6aOh3mgaV/JQDAbDaVjqu8DAtvsfZcN9IR17o8k=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -1157,7 +1157,9 @@ async function cloudInit(){
     cloudKeptNote();
   }catch(e){console.warn(e);cloudStatus(TR('클라우드 연결 안 됨 · 이 기기에만 저장됨','Cloud unavailable — saved in this browser'));}
 }
+function keepNote(){return CLOUD.uid?TR('사진이 이 기기와 내 계정에 저장됩니다','Photos are saved on this device and in your account'):TR('로그인 전엔 사진이 이 기기에만 저장됩니다','Before you log in, photos are saved only on this device');}
 function renderCloudNote(){
+  document.querySelectorAll('.keep-note').forEach(e=>{e.textContent=keepNote();});
   const n=$('#pmNote');if(!n)return;
   n.innerHTML=CLOUD.uid
     ?TR('로그인돼 있습니다. 전시가 클라우드에도 저장돼 다른 기기에서 이어서 할 수 있습니다.','You are signed in. Exhibitions are saved to the cloud so you can continue on another device.')
@@ -1737,7 +1739,7 @@ function buildWall(w,sc,opts){
   const nums=numbering(w.id);
   artsOn(w.id).forEach(a=>wallEl.appendChild(buildArt(a,w,sc,nums.get(a.id))));
   if(!artsOn(w.id).length&&opts.rulers){
-    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin"><button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button><span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸립니다','or drop photos onto the wall')}</span>${un?`<span>${TR('목록의 작품을 누르면 이 벽에 걸립니다','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
+    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin"><button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button>${w.height*sc<170?'':`<span class="keep-note">${keepNote()}</span>`}<span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸립니다','or drop photos onto the wall')}</span>${un?`<span>${TR('목록의 작품을 누르면 이 벽에 걸립니다','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
     box.querySelector('[data-b="photo"]').onclick=()=>$('#fileInput').click();box.querySelector('[data-b="ph"]').onclick=()=>$('#addPhBtn').click();wallEl.appendChild(box);
   }
   refreshDims(wallEl,w,sc);
