@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com; media-src 'self'; script-src 'sha256-uCksaJcG0vp7UDWoTIUI87ru82S9YY/cCzalLXMm6CE=' 'sha256-ds6Zxju5gOEWOCpc2/451VXy74gYMuTqfB91tVcx1eY='; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>How to use Exhibition Simulator | gallery MEOT</title>
+<meta name="description" content="From adding artwork photos and entering sizes to matching heights and gaps, walking through the space in 3D and printing the install plan. Follow Exhibition Simulator step by step.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gallery MEOT">
+<meta property="og:title" content="How to use Exhibition Simulator | gallery MEOT">
+<meta property="og:description" content="With just photos of your artworks, see your layout before you hang the show.">
+<meta property="og:url" content="https://gallerymeot.com/exhibition-simulator/guide/en/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://gallerymeot.com/exhibition-simulator/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
+<style>
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--teal:var(--meot-ink,#151515)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.top a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand{font-weight:700;letter-spacing:-.01em}
+h1{font-size:30px;margin:40px 0 10px;letter-spacing:-.03em;line-height:1.3}
+.lead{font-size:17px;color:var(--ink);margin:0 0 6px}
+.lead2{font-size:15px;color:var(--muted);margin:0 0 22px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:var(--meot-radius,8px);font-size:15px}
+.btn:hover{background:#000}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:28px 0 8px}
+.toc ol{margin:0;padding-left:20px}
+.toc li{font-size:15px;margin:2px 0}
+.toc a{color:var(--ink)}
+.layout{font-size:14px;color:var(--muted);margin:14px 0 0}
+section.step{margin:52px 0 0;scroll-margin-top:16px}
+.num{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em;margin-bottom:2px}
+h2{font-size:23px;margin:0 0 6px;letter-spacing:-.02em;line-height:1.35}
+.why{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+ol.do{margin:0 0 12px;padding-left:22px}
+ol.do li{font-size:16px;margin:6px 0}
+ol.do ul{margin:6px 0;padding-left:18px}
+ol.do ul li{font-size:15px;margin:3px 0}
+b{font-weight:700;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px;white-space:nowrap}
+.tip{background:#eaeae4;border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 16px}
+.tip::before{content:"Tip  ";font-weight:700;color:var(--teal)}
+figure{margin:14px 0 6px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figure img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+figure.wide{margin:14px 0 6px}
+ol.do figure.shot{margin:10px 0 18px}
+figure.shot img{border-radius:8px}
+.clip-box{position:relative;cursor:pointer}
+.clip-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:0;border-radius:50%;background:rgba(21,21,21,.72);cursor:pointer}
+.clip-play[hidden]{display:none}
+.clip-play::after{content:"";position:absolute;left:25px;top:20px;border:12px solid transparent;border-left:20px solid #fff;border-right:0}
+video.clip{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:5px}
+.faq{margin:56px 0 0}
+.faq h3{font-size:16.5px;margin:20px 0 4px}
+.step h3.sub{font-size:18px;margin:34px 0 4px}
+.faq p{margin:0;font-size:15.5px;color:#333}
+.end{text-align:center;margin:56px 0 0;padding:30px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.end p{margin:0 0 14px;font-size:16px}
+footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px;max-width:560px}
+.phones.one{grid-template-columns:1fr;max-width:274px}
+.phones figure{margin:0}
+.phones img{border-radius:12px}
+@media (max-width:560px){h1{font-size:25px}.figs{grid-template-columns:1fr}h2{font-size:21px}}
+</style>
+<link rel="stylesheet" href="/meot.css">
+<link rel="canonical" href="https://gallerymeot.com/exhibition-simulator/guide/en/">
+<link rel="alternate" hreflang="ko" href="https://gallerymeot.com/exhibition-simulator/guide/">
+<link rel="alternate" hreflang="en" href="https://gallerymeot.com/exhibition-simulator/guide/en/">
+<link rel="alternate" hreflang="x-default" href="https://gallerymeot.com/exhibition-simulator/guide/">
+<style>.top .lang{font-size:14px;margin-left:auto;margin-right:16px}.top a{white-space:nowrap}@media (max-width:560px){.top>a[href="../../"]{display:none}.top .lang{margin-right:0}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I make an exhibition layout plan?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the wall and artwork sizes in cm, and drag your artworks onto the wall. Get the install plan (PDF) from Download · Print, and each wall comes with the artwork positions and install measurements."}}, {"@type": "Question", "name": "How high should I hang artwork from the floor?", "acceptedAnswer": {"@type": "Answer", "text": "The center of the artwork is usually set about 145 cm from the floor. Exhibition Simulator uses 145 cm by default, and you can change it."}}, {"@type": "Question", "name": "Can I use it without logging in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Logging in is optional. Without logging in, your work is saved only in the web browser you are using now and is not shown on other devices."}}, {"@type": "Question", "name": "Can I continue on my computer what I started on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Log in with Google, Kakao or Naver, and you can continue on another device with the same account. If you edited the same exhibition on two devices, neither is lost: one is kept separately in My exhibitions as a '(other device)' copy."}}, {"@type": "Question", "name": "Can I keep my work as a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap Save backup file in Download · Print to save a file that includes all your photos. Later, open it again with Open backup file to keep editing. The install plan (PDF) is for printing and cannot be edited again."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anyone can use it for free."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a phone, use the Add work, Wall settings and Download · Share buttons at the bottom of the screen. You can also walk through the space in 3D."}}]}</script>
+</head>
+<body>
+<main class="wrap">
+  <div class="top meot-head meot-head--doc"><a class="brand meot-brand" href="/" aria-label="gallery MEOT home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span>How to use Exhibition Simulator</span></a><a class="lang" href="../" lang="ko" hreflang="ko">한국어</a><a href="../../" target="_blank" rel="noopener">Open Simulator →</a></div>
+
+  <h1>How to use Exhibition Simulator</h1>
+  <p class="lead">With just photos of your artworks, see your layout before you hang the show.</p>
+  <p class="lead2">Follow the steps below one at a time. Easy for anyone, free.</p>
+  <a class="btn" href="../../" target="_blank" rel="noopener">Open Exhibition Simulator</a>
+
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#works">Add artwork photos</a></li>
+      <li><a href="#size">Enter the real sizes</a></li>
+      <li><a href="#align">Match heights and gaps</a></li>
+      <li><a href="#view">Walk through the space</a></li>
+      <li><a href="#export">Send to the gallery and install</a></li>
+      <li><a href="#more">When you need more</a></li>
+    </ol>
+  </nav>
+  <p class="layout">Steps 1 and 2 are enough to see your work on the wall. Pick the rest when you need them.</p>
+
+  <section class="step" id="works">
+    <span class="num">Step 1</span>
+    <h2>Add artwork photos</h2>
+    <p class="why">Add a photo and it hangs on the wall right away.</p>
+    <ol class="do">
+      <li>Tap <b>Add artwork photos</b> in the middle of the wall and choose your photos. You can choose several at once.<figure class="shot"><img src="img/n1-start.jpg" width="1280" height="720" loading="lazy" alt="The Add artwork photos button in the middle of an empty wall, highlighted"></figure></li>
+      <li>On a computer, you can also drag photo files onto the wall. The photos hang side by side.<figure class="shot"><img src="img/n1-hung.jpg" width="1400" height="875" loading="lazy" alt="Four artworks hanging side by side on the wall"></figure></li>
+      <li>Drag an artwork to move it where you want.</li>
+    </ol>
+    <figure class="wide"><video class="clip" src="img/v-move.mp4" poster="img/v-move.jpg" width="1034" height="774" muted loop playsinline autoplay preload="auto" aria-label="Dragging one artwork with the mouse to move it to the left"></video><figcaption>Drag to move</figcaption></figure>
+  </section>
+
+  <section class="step" id="size">
+    <span class="num">Step 2</span>
+    <h2>Enter the real sizes</h2>
+    <p class="why">The size an artwork first hangs at is a placeholder. Enter the real size to see how big it really looks on the wall.</p>
+    <ol class="do">
+      <li>Tap an artwork, enter the height and width in the box that appears, then tap <b>OK</b>. If you enter only one, the other is filled in from the photo's proportions.<figure class="shot"><img src="img/n2-card.jpg" width="1280" height="720" loading="lazy" alt="The real size box that appears under an artwork, highlighted"></figure></li>
+      <li>If you know the canvas size, you can also pick it from <b>Standard size</b>.</li>
+      <li>On a computer, you can also drag an artwork's corner to set the size roughly.<figure class="shot"><img src="img/n2-corner.jpg" width="1280" height="720" loading="lazy" alt="The four corner handles of the selected artwork, highlighted"></figure></li>
+      <li>You can also change sizes right in the artwork list on the left. On a phone, tap <b>Add work</b> at the bottom to see the list.<figure class="shot"><img src="img/n2-list.jpg" width="1280" height="720" loading="lazy" alt="The size fields in the artwork list on the left, highlighted"></figure></li>
+      <li>If you know the wall size, enter it in <b>Wall size</b> at the top left. On a phone, once artworks are hung, <strong>tap an empty spot on the wall once</strong>, then change it in <b>Wall settings</b> at the bottom.<figure class="shot"><img src="img/n2-wall.jpg" width="1280" height="660" loading="lazy" alt="The Wall size fields at the top left, highlighted"></figure></li>
+      <li>If it has a frame, tap the artwork and choose the frame width and color in <b>Size &amp; frame</b>.<figure class="shot"><img src="img/n2-frame.jpg" width="1280" height="720" loading="lazy" alt="The Size and frame button after selecting an artwork, highlighted"></figure></li>
+    </ol>
+    <h3 class="sub">On a phone</h3>
+    <div class="phones"><figure><img src="img/p-size.jpg" width="780" height="1560" loading="lazy" alt="On a phone, the real size box that appears at the bottom when you tap an artwork"><figcaption>Tap an artwork to get the size box</figcaption></figure><figure><img src="img/p-list.jpg" width="780" height="1560" loading="lazy" alt="On a phone, the artwork list opened with Add work"><figcaption>Add work: change sizes in the list</figcaption></figure></div>
+  </section>
+
+  <section class="step" id="align">
+    <span class="num">Step 3</span>
+    <h2>Match heights and gaps</h2>
+    <p class="why">Line up the heights of your artworks and space them out evenly.</p>
+    <ol class="do">
+      <li>Tap an artwork, then tap <b>Details</b> to see its position on the right. On a phone, tap the artwork, then <b>Wall settings</b> at the bottom. Enter cm in <b>Work center height (from floor)</b>, or tap <b>Center on line (145cm)</b>.<figure class="shot"><img src="img/n3-one.jpg" width="1400" height="842" loading="lazy" alt="The Position fields on the right, highlighted"></figure></li>
+      <li>To line up several at once, drag across an empty part of the wall, or hold <b>Shift</b> and click artworks one by one. Tap <b>Line up</b> or <b>Same height</b> and they line up right away.<figure class="shot"><img src="img/n3-multi.jpg" width="1280" height="720" loading="lazy" alt="The Line up and Same height buttons after selecting three artworks, highlighted"></figure></li>
+      <li>For more control, tap <b>Details</b>. On the right, tap <b>Center all on line (145cm)</b>, or one of <b>Top</b>, <b>Middle</b> or <b>Bottom</b>.</li>
+      <li>Set the gaps in <b>Horizontal layout</b> just below.
+        <ul>
+          <li><b>Spread evenly across wall</b>: the margins at both ends and the gaps between artworks all become the same.</li>
+          <li><b>Keep ends, even out the middle</b>: the artworks at both ends stay where they are, and only the gaps between are evened out.</li>
+          <li><b>Center with this gap</b>: enter cm in <b>Gap between works</b> and tap it to group the artworks at that gap in the middle of the wall.</li>
+        </ul><figure class="shot"><img src="img/n3-even.jpg" width="1400" height="700" loading="lazy" alt="The Horizontal layout section on the right, highlighted"></figure>
+      </li>
+    </ol>
+    <p class="tip">A center height of 145–150 cm from the floor is a common standard. It is not a rule, so change it to suit the space and the work.</p>
+    <figure class="wide"><video class="clip" src="img/v-height.mp4" poster="img/v-height.jpg" width="1200" height="626" muted loop playsinline autoplay preload="auto" aria-label="Four artworks at different heights all move to a center of 145 cm with one button"></video><figcaption>Center all on line (145cm)</figcaption></figure>
+    <figure class="wide"><video class="clip" src="img/v-even.mp4" poster="img/v-even.jpg" width="1200" height="626" muted loop playsinline autoplay preload="auto" aria-label="Dragging across an empty area to select four artworks, then tapping Spread evenly across wall"></video><figcaption>Drag to select, then spread evenly across the wall</figcaption></figure>
+    <h3 class="sub">On a phone</h3>
+    <p><b>Wall settings</b> at the bottom opens differently depending on what you tapped last. Tap an empty spot on the wall to edit the wall; tap an artwork to edit that artwork.</p>
+    <div class="phones"><figure><img src="img/p-wall.jpg" width="780" height="1560" loading="lazy" alt="On a phone, tapping an empty spot on the wall and opening Wall settings shows the wall size fields"><figcaption>After tapping the wall: wall size</figcaption></figure><figure><img src="img/p-pos.jpg" width="780" height="1560" loading="lazy" alt="On a phone, tapping an artwork and opening Wall settings shows the work center height field"><figcaption>After tapping an artwork: its height</figcaption></figure></div>
+  </section>
+
+  <section class="step" id="view">
+    <span class="num">Step 4</span>
+    <h2>Walk through the space</h2>
+    <p class="why">Once everything is hung, walk through the space to check it. You can see how gaps that looked generous on the plan really feel.</p>
+    <ol class="do">
+      <li>Tap <b>3D</b> above the wall.<figure class="shot"><img src="img/n4-3d.jpg" width="1280" height="660" loading="lazy" alt="The 3D option among Wall, All walls and 3D, highlighted"></figure></li>
+      <li>Tap <b>Walk</b> to walk through the space at eye level.<figure class="shot"><img src="img/n4-walk.jpg" width="1280" height="720" loading="lazy" alt="The Walk button above the 3D view, highlighted"></figure></li>
+      <li>Tap <b>Orbit</b> to turn the whole space and look at it from above.<figure class="shot"><img src="img/n4-orbit.jpg" width="1280" height="720" loading="lazy" alt="The Orbit button above the 3D view, highlighted"></figure></li>
+    </ol>
+    <figure class="wide"><video class="clip" src="img/v-walk.mp4" poster="img/v-walk.jpg" width="1200" height="578" muted loop playsinline autoplay preload="auto" aria-label="Walking through the 3D space at eye level and turning toward the side wall"></video><figcaption>Walk: look around at eye level</figcaption></figure>
+    <figure><img src="img/4-orbit.jpg" width="1200" height="859" loading="lazy" alt="A U-shaped exhibition space seen from above" style="max-width:520px"><figcaption>Orbit: the whole space at a glance</figcaption></figure>
+    <p class="tip">You can look around on a phone too. Save a view you like as a picture with <b>Save this view as PNG</b>.</p>
+    <figure class="shot"><img src="img/n4-png.jpg" width="1280" height="720" loading="lazy" alt="The Save this view as PNG button above the 3D view, highlighted"></figure>
+    <div class="phones one"><figure><img src="img/p-walk.jpg" width="780" height="1560" loading="lazy" alt="On a phone, the 3D Walk view with movement buttons at the bottom right"><figcaption>Walk on a phone: use the buttons at the bottom right</figcaption></figure></div>
+    <h3 class="sub">Add pedestals and tables</h3>
+    <ol class="do">
+      <li>Tap <b>Doors · Furniture</b> above the wall, then <b>+ Pedestal</b> or <b>+ Table</b> on the right. Tap again to add more, each in a free spot where they don't overlap.<figure class="shot"><img src="img/n6-obs.jpg" width="1400" height="700" loading="lazy" alt="The Doors, windows, furniture section on the right, highlighted"></figure></li>
+      <li>In 3D, grab a pedestal or table and drag it across the floor. While dragging, you see its distance from the wall's left end and from the wall.<figure class="shot"><img src="img/s4-6-furn-drag.jpg" width="1120" height="617" loading="lazy" alt="Dragging a table in 3D with its position shown"></figure></li>
+      <li>To turn it, tap the furniture, tap <b>Details</b>, then under <b>Rotate</b> on the right tap <b>↺ 15°</b>, <b>↻ 15°</b> or <b>90°</b>, or type an angle. In 3D, the <b>R</b> key turns it too.<figure class="shot"><img src="img/n4-rotate.jpg" width="1400" height="960" loading="lazy" alt="The rotate controls in the table settings on the right"></figure></li>
+    </ol>
+    <p class="tip">To remove it, tap the furniture and press the <b>Delete</b> key or tap <b>Delete</b>. If you moved or removed something by mistake, go back with <b>Undo</b>.</p>
+  </section>
+
+  <section class="step" id="export">
+    <span class="num">Step 5</span>
+    <h2>Send to the gallery and install</h2>
+    <p class="why">Once the layout is set, make the files to send to the gallery and the plan to bring on install day.</p>
+    <ol class="do">
+      <li>Tap an artwork, tap <b>Details</b>, and fill in <b>Title</b>, <b>Year</b>, <b>Medium</b>, <b>Price</b> and <b>Notes</b> under <b>Artwork details</b> on the right. On a phone, tap the artwork, then <b>Wall settings</b> at the bottom. Enter it once and it goes into both the captions and the artwork list.<figure class="shot"><img src="img/n5-info.jpg" width="1400" height="772" loading="lazy" alt="The Artwork details fields on the right after selecting an artwork, highlighted"></figure></li>
+      <li>Once you enter the year or medium, a label (caption) appears next to the artwork. To show size or price, open <b>Caption settings</b> in the wall settings and change it there.<figure class="shot"><img src="img/n5-caption.jpg" width="1400" height="700" loading="lazy" alt="The Caption settings section on the right, highlighted"></figure></li>
+      <li>Tap <b>Download · Print ▾</b> at the top of the screen. On a phone, tap <b>Download · Share</b> at the bottom.<figure class="shot"><img src="img/n5-export.jpg" width="1280" height="660" loading="lazy" alt="The Download and Print button at the top of the screen, highlighted"></figure></li>
+      <li>Tap <b>Install plan (print · PDF)</b> to get one plan per wall with a measurement table. Print it or save it as a PDF and bring it on install day. If any sizes are missing, it asks you first.<figure class="shot"><img src="img/n5-sheet.jpg" width="1280" height="920" loading="lazy" alt="The Install plan option in the Download and Print menu, highlighted"></figure></li>
+      <li>To save just the wall you are looking at as a picture, tap <b>This wall as an image</b>. <b>All walls as an image</b> puts every wall on one sheet, and <b>Artwork list (Excel)</b> saves the artwork list as an Excel file.<figure class="shot"><img src="img/n5-more.jpg" width="1280" height="920" loading="lazy" alt="The This wall as an image option in the Download and Print menu, highlighted"></figure></li>
+    </ol>
+    <p class="tip">The measurement table lists the distance from the wall's left end to each artwork's left edge, from the floor to its bottom and top, and its center height. Measurements are to the outside of the frame, not to the nail.</p>
+    <figure><img src="img/5-plan.jpg" width="1200" height="982" loading="lazy" alt="A printable install plan with a wall drawing and an install measurement table for each artwork"><figcaption>Install plan: one page per wall, with measurements</figcaption></figure>
+    <div class="phones one"><figure><img src="img/p-out.jpg" width="780" height="1560" loading="lazy" alt="On a phone, Download and Share showing the Download image and Install plan buttons"><figcaption>Download · Share on a phone</figcaption></figure></div>
+  </section>
+
+  <section class="step" id="more">
+    <span class="num">Step 6</span>
+    <h2>When you need more</h2>
+    <p class="why">You don't have to do these. Use only what you need.</p>
+    <h3 class="sub">Artworks without a photo yet</h3>
+    <p>Tap <b>+ Blank canvas</b> and pick a size to hang a blank canvas. If you add the real photo later under <b>Details</b>, the position and size stay the same.</p>
+    <figure class="shot"><img src="img/n6-blank.jpg" width="1280" height="660" loading="lazy" alt="The Blank canvas button, highlighted"></figure>
+    <h3 class="sub">More than one wall</h3>
+    <p>Add walls one at a time with <b>+ Add wall</b>. On a phone, tap an empty spot on the wall and open <b>Wall settings</b> at the bottom; it is next to the wall name. For an L- or U-shaped space, tap <b>Build L or U shaped walls</b> in <b>Wall settings</b> and enter the shape and lengths.</p>
+    <figure class="shot"><img src="img/n6-wz.jpg" width="1400" height="700" loading="lazy" alt="The Build L or U shaped walls button in the wall settings on the right, highlighted"></figure>
+    <h3 class="sub">Walls that turn at an angle</h3>
+    <p>In <b>Build L or U shaped walls</b>, pick a shape, tap <b>Other</b> on the wall that turns, and type a number in <b>Turn angle</b>. Type 45 for a wall that turns inward, or -45 for one that turns outward. For a wall you already made, select it and change <b>Turn angle</b> in <b>Wall settings</b>.</p>
+    <figure class="shot"><img src="img/n6-angle.jpg" width="1608" height="900" loading="lazy" alt="The wall builder with Other selected and 45 entered as the turn angle"></figure>
+    <h3 class="sub">Doors, windows and outlets</h3>
+    <p>Tap <b>Doors · Furniture</b> above the wall and choose the right button to mark the spot. On a phone, tap an empty spot on the wall, then open <b>Doors, windows, furniture</b> in <b>Wall settings</b> at the bottom.</p>
+    <h3 class="sub">Hang on a photo of the real wall</h3>
+    <p>In <b>Wall settings</b>, tap <b>Add wall photo</b> and choose a photo taken straight-on. Enter the real width of the wall in the photo in <b>Photo width</b> and adjust its position.</p>
+    <figure class="shot"><img src="img/n6-photo.jpg" width="1400" height="700" loading="lazy" alt="The wall color and wall photo fields in Wall settings, highlighted"></figure>
+    <figure><img src="img/1-photo.jpg" width="1200" height="876" loading="lazy" alt="Three artworks hung on a straight-on photo of a wall"><figcaption>Hung on a photo of the wall</figcaption></figure>
+  </section>
+
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq">Frequently asked questions</h2>
+    <h3>How do I make an exhibition layout plan?</h3>
+    <p>Enter the wall and artwork sizes in cm, and drag your artworks onto the wall. Get the install plan (PDF) from <b>Download · Print</b>, and each wall comes with the artwork positions and install measurements.</p>
+    <h3>How high should I hang artwork from the floor?</h3>
+    <p>The center of the artwork is usually set about 145 cm from the floor. Exhibition Simulator uses 145 cm by default, and you can change it.</p>
+    <h3>Can I use it without logging in?</h3>
+    <p>Yes. Logging in is optional. Without logging in, your work is saved only in the web browser you are using now and is not shown on other devices.</p>
+    <h3>Can I continue on my computer what I started on my phone?</h3>
+    <p>Yes. Log in with Google, Kakao or Naver, and you can continue on another device with the same account. If you edited the same exhibition on two devices, neither is lost: one is kept separately in My exhibitions as a '(other device)' copy.</p>
+    <h3>Can I keep my work as a file?</h3>
+    <p>Yes. Tap <b>Save backup file</b> in <b>Download · Print</b> to save a file that includes all your photos. Later, open it again with <b>Open backup file</b> to keep editing. The install plan (PDF) is for printing and cannot be edited again.</p>
+    <h3>Is it free?</h3>
+    <p>Yes. Anyone can use it for free.</p>
+    <h3>Does it work on a phone?</h3>
+    <p>Yes. On a phone, use the Add work, Wall settings and Download · Share buttons at the bottom of the screen. You can also walk through the space in 3D.</p>
+  </section>
+
+  <div class="end">
+    <p>Now try hanging your own work.</p>
+    <a class="btn" href="../../" target="_blank" rel="noopener">Open Exhibition Simulator</a>
+  </div>
+
+  <footer>Exhibition Simulator · made by <a href="/">gallery MEOT</a> · Artworks shown are examples.</footer>
+</main>
+<script>
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={};
+const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
+go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
+/* 짧은 동영상: 보일 때 저절로 재생. 휴대폰이 자동 재생을 막으면(절전 모드·앱 안 브라우저) ▶ 버튼을 띄우고, 화면을 한 번 누르면 재생 */
+(()=>{
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[...document.querySelectorAll('video.clip')],seen=new Set();
+  const go=v=>{const p=v.play();if(p)p.catch(e=>{if(e.name!=='AbortError')v._b.hidden=false;});};
+  vs.forEach(v=>{
+    v.removeAttribute('autoplay');v.muted=true;
+    const box=document.createElement('div'),b=document.createElement('button');box.className='clip-box';b.className='clip-play';b.type='button';b.setAttribute('aria-label','Play');
+    v.before(box);box.append(v,b);v._b=b;b.hidden=!still;if(still)v.pause();
+    v.addEventListener('playing',()=>{b.hidden=true;});
+    box.addEventListener('click',e=>{e.stopPropagation();if(v.paused){v._off=false;go(v);}else{v._off=true;v.pause();b.hidden=false;}});
+  });
+  if(still)return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){seen.add(v);if(!v._off)go(v);}else{seen.delete(v);v.pause();}}),{threshold:.25});
+  vs.forEach(v=>io.observe(v));
+  document.addEventListener('click',()=>seen.forEach(v=>{if(v.paused&&!v._off)go(v);}));
+})();
+</script>
+</body>
+</html>

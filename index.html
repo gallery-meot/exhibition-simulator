@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-vPIO201iEAKEin6Xou8e6klYHNVg/Q9l0Xsr2B1l0zE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-QnrEuEHVVycDuMI18rsQ1dNYgYlVsAsPA821H3Vnp9o=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -556,7 +556,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
       <button data-exp="restore" data-en="Open backup file&lt;small&gt;Opens a backup file you saved&lt;/small&gt;">백업 파일 열기<small>저장해 둔 백업 파일을 불러옵니다</small></button>
     </div>
   </div>
-  <a class="meot-hbtn" id="helpBtn" href="guide/" target="_blank" rel="noopener" title="사용법을 옆에 따로 띄워, 보면서 따라 할 수 있습니다" data-en-title="Opens the how-to guide (Korean) in a separate window" data-en="How to use (Korean)">사용법</a>
+  <a class="meot-hbtn" id="helpBtn" href="guide/" target="_blank" rel="noopener" title="사용법을 옆에 따로 띄워, 보면서 따라 할 수 있습니다" data-en-title="Opens the how-to guide in a separate window" data-en="How to use">사용법</a>
   <button class="meot-hbtn" id="langBtn"></button>
 </header>
 <div class="meot-savebar" id="saveBar"><span class="meot-st" id="saveStatus" role="status" aria-live="polite"></span><button class="meot-savebtn" id="saveNowBtn" title="자동으로도 저장됩니다. 누르면 지금 바로 저장합니다" data-en-title="Also saves automatically. Press to save right now" data-en="Save">저장</button></div>
@@ -676,7 +676,7 @@ const TR=(ko,en)=>EN?en:ko;
 const UNTITLED=TR('무제','Untitled');
 if(EN){
   document.documentElement.lang='en';document.title='Exhibition Simulator';
-  document.querySelectorAll('[data-en]').forEach(n=>{n.innerHTML=n.dataset.en;});
+  document.querySelectorAll('[data-en]').forEach(n=>{n.innerHTML=n.dataset.en;});document.getElementById('helpBtn').setAttribute('href','guide/en/');
   document.querySelectorAll('[data-en-title]').forEach(n=>{n.title=n.dataset.enTitle;});
   document.querySelectorAll('[data-en-ph]').forEach(n=>{n.placeholder=n.dataset.enPh;});
   document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});
