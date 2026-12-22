@@ -17,31 +17,31 @@
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--teal:var(--meot-ink,#151515)}
 *{box-sizing:border-box}
-body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7;word-break:keep-all}
-.wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;word-break:keep-all}
+.wrap{max-width:var(--meot-w-read);margin:0 auto;padding:20px var(--meot-side) 64px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:var(--meot-fs-aux)}
 .top a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.brand{font-weight:700;letter-spacing:-.01em}
-h1{font-size:30px;margin:40px 0 10px;letter-spacing:-.03em;line-height:1.3}
-.lead{font-size:17px;color:var(--ink);margin:0 0 6px}
-.lead2{font-size:15px;color:var(--muted);margin:0 0 22px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:var(--meot-radius,8px);font-size:15px}
+.brand{font-weight:700;letter-spacing:-.02em}
+h1{font-size:var(--meot-fs-display);margin:48px 0 10px;letter-spacing:-.02em;line-height:1.3}
+.lead{font-size:var(--meot-fs-sub);color:var(--ink);margin:0 0 6px}
+.lead2{font-size:var(--meot-fs-body);color:var(--muted);margin:0 0 24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:var(--meot-radius,8px);font-size:var(--meot-fs-body)}
 .btn:hover{background:#000}
-.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:28px 0 8px}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:32px 0 8px}
 .toc ol{margin:0;padding-left:20px}
-.toc li{font-size:15px;margin:2px 0}
+.toc li{font-size:var(--meot-fs-body);margin:2px 0}
 .toc a{color:var(--ink)}
-.layout{font-size:14px;color:var(--muted);margin:14px 0 0}
-section.step{margin:52px 0 0;scroll-margin-top:16px}
-.num{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.04em;margin-bottom:2px}
-h2{font-size:23px;margin:0 0 6px;letter-spacing:-.02em;line-height:1.35}
-.why{color:var(--muted);margin:0 0 14px;font-size:15.5px}
+.layout{font-size:var(--meot-fs-aux);color:var(--muted);margin:14px 0 0}
+section.step{margin:48px 0 0;scroll-margin-top:16px}
+.num{display:inline-block;font-size:var(--meot-fs-aux);font-weight:700;color:var(--teal);margin-bottom:2px}
+h2{font-size:var(--meot-fs-title);margin:0 0 6px;letter-spacing:-.02em;line-height:1.4}
+.why{color:var(--muted);margin:0 0 14px;font-size:var(--meot-fs-body)}
 ol.do{margin:0 0 12px;padding-left:22px}
-ol.do li{font-size:16px;margin:6px 0}
+ol.do li{font-size:var(--meot-fs-body);margin:6px 0}
 ol.do ul{margin:6px 0;padding-left:18px}
-ol.do ul li{font-size:15px;margin:3px 0}
+ol.do ul li{font-size:var(--meot-fs-body);margin:3px 0}
 b{font-weight:700;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px;white-space:nowrap}
-.tip{background:#eaeae4;border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0 16px}
+.tip{background:#eaeae4;border-radius:10px;padding:10px 14px;font-size:var(--meot-fs-body);margin:10px 0 16px}
 .tip::before{content:"Tip  ";font-weight:700;color:var(--teal)}
 figure{margin:14px 0 6px}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -54,27 +54,28 @@ figure.shot img{border-radius:8px}
 .clip-play[hidden]{display:none}
 .clip-play::after{content:"";position:absolute;left:25px;top:20px;border:12px solid transparent;border-left:20px solid #fff;border-right:0}
 video.clip{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
-figcaption{font-size:13px;color:var(--muted);margin-top:5px}
-.faq{margin:56px 0 0}
-.faq h3{font-size:16.5px;margin:20px 0 4px}
-.step h3.sub{font-size:18px;margin:34px 0 4px}
-.faq p{margin:0;font-size:15.5px;color:#333}
-.end{text-align:center;margin:56px 0 0;padding:30px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.end p{margin:0 0 14px;font-size:16px}
-footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center}
+figcaption{font-size:var(--meot-fs-aux);color:var(--muted);margin-top:5px}
+.faq{margin:48px 0 0}
+.faq h3{font-size:var(--meot-fs-body);margin:20px 0 4px}
+.step h3.sub{font-size:var(--meot-fs-sub);margin:32px 0 4px}
+.faq p{margin:0;font-size:var(--meot-fs-body);color:#333}
+.end{text-align:center;margin:48px 0 0;padding:32px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.end p{margin:0 0 14px;font-size:var(--meot-fs-body)}
+footer{margin-top:48px;font-size:var(--meot-fs-aux);color:var(--muted);text-align:center}
 footer a{color:var(--muted)}
 .phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px;max-width:560px}
 .phones.one{grid-template-columns:1fr;max-width:274px}
 .phones figure{margin:0}
 .phones img{border-radius:12px}
-@media (max-width:560px){h1{font-size:25px}.figs{grid-template-columns:1fr}h2{font-size:21px}}
+@media (max-width:560px){.figs{grid-template-columns:1fr}h2{font-size:var(--meot-fs-title)}}
+@media (max-width:560px){h1{margin-top:32px}b{white-space:normal}}@media (max-width:340px){.meot-brand{font-size:var(--meot-fs-aux) !important}}
 </style>
 <link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/exhibition-simulator/guide/en/">
 <link rel="alternate" hreflang="ko" href="https://gallerymeot.com/exhibition-simulator/guide/">
 <link rel="alternate" hreflang="en" href="https://gallerymeot.com/exhibition-simulator/guide/en/">
 <link rel="alternate" hreflang="x-default" href="https://gallerymeot.com/exhibition-simulator/guide/">
-<style>.top .lang{font-size:14px;margin-left:auto;margin-right:16px}.top a{white-space:nowrap}@media (max-width:560px){.top>a[href="../../"]{display:none}.top .lang{margin-right:0}}</style>
+<style>.top .lang{font-size:var(--meot-fs-aux);margin-left:auto;margin-right:16px}.top a{white-space:nowrap}@media (max-width:560px){.top>a[href="../../"]{display:none}.top .lang{margin-right:0}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "How do I make an exhibition layout plan?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the wall and artwork sizes in cm, and drag your artworks onto the wall. Get the install plan (PDF) from Download · Print, and each wall comes with the artwork positions and install measurements."}}, {"@type": "Question", "name": "How high should I hang artwork from the floor?", "acceptedAnswer": {"@type": "Answer", "text": "The center of the artwork is usually set about 145 cm from the floor. Exhibition Simulator uses 145 cm by default, and you can change it."}}, {"@type": "Question", "name": "Can I use it without logging in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Logging in is optional. Without logging in, your work is saved only in the web browser you are using now and is not shown on other devices."}}, {"@type": "Question", "name": "Can I continue on my computer what I started on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Log in with Google, Kakao or Naver, and you can continue on another device with the same account. If you edited the same exhibition on two devices, neither is lost: one is kept separately in My exhibitions as a '(other device)' copy."}}, {"@type": "Question", "name": "Can I keep my work as a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tap Save backup file in Download · Print to save a file that includes all your photos. Later, open it again with Open backup file to keep editing. The install plan (PDF) is for printing and cannot be edited again."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Anyone can use it for free."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. On a phone, use the Add work, Wall settings and Download · Share buttons at the bottom of the screen. You can also walk through the space in 3D."}}]}</script>
 </head>
 <body>
