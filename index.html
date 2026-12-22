@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-iWR9Xr1o42zv80IwWUMomiuhoyz7HfIq0wye003xkJY=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-NnjC5CbZHN1th4YE9IYyxeUQwRyO4eelI6kEJRb66ac=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -1020,7 +1020,7 @@ async function openDemo(){
   if(demoBusy||S.artworks.length)return;demoBusy=true;
   gcEv('시뮬레이터: 예시 전시 열기');
   let got;try{got=await Promise.all(DEMO_ART.map(d=>demoImg(d.f)));}
-  catch(e){demoBusy=false;toast(TR('예시를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주십시오.','Could not load the example. Please try again.'));return;}
+  catch(e){demoBusy=false;toast(TR('예시를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.','Could not load the example. Please try again.'));return;}
   demoBusy=false;if(S.artworks.length)return;
   DEMO.before=snapshot();DEMO.imgs=[];
   const w=activeWall();w.width=300;
@@ -1640,7 +1640,7 @@ function renderModalPreview(){
 function closeModal(){$('#sizeModal').classList.remove('show');M=null;}
 function confirmModal(place){
   const {w,h}=computeSize();
-  if(!(w>0&&h>0)){toast(TR('작품 크기를 입력해 주십시오','Enter the artwork size'));return;}
+  if(!(w>0&&h>0)){{const f=[...document.querySelectorAll('#mCH,#mCW')].find(i=>!(parseLen(i.value)>0));if(f)f.focus();}toast(TR('작품 크기를 입력해 주세요','Enter the artwork size'));return;}
   U.lastSize={type:M.type,no:M.no,frame:M.frame,frameColor:M.frameColor};
   record();
   if(M.mode==='new'){
@@ -1726,7 +1726,7 @@ let hungPrev=null;
 function firstHangTip(){
   const n=S.artworks.some(a=>a.wallId);
   if(hungPrev===false&&n&&!DEMO.on&&!tipSeen().firsthang){markTip('firsthang');
-    setTimeout(()=>toast(MOB()?TR('작품을 끌어서 옮겨 보십시오. 다 걸면 아래 받기·공유에서 이미지와 배치도를 받을 수 있습니다.','Drag works to move them. When you are done, get an image and install plan from Download · Share below.')
+    setTimeout(()=>toast(MOB()?TR('작품을 끌어서 옮겨 보세요. 다 걸면 아래 받기·공유에서 이미지와 배치도를 받을 수 있습니다.','Drag works to move them. When you are done, get an image and install plan from Download · Share below.')
       :TR('작품을 끌어서 옮겨 보십시오. 다 걸면 오른쪽 위 받기·인쇄에서 이미지와 배치도를 받을 수 있습니다.','Drag works to move them. When you are done, get an image and install plan from Download · Print at the top right.'),8000),500);}
   hungPrev=n;
 }
@@ -2239,7 +2239,7 @@ function inspObs(o){
   bindNum('oD',v=>o.d=r1(v),{min:1});bindNum('oOff',v=>o.off=r1(v),{min:0});
   const shp=$('#oShape');if(shp)shp.addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b||b.dataset.sh===o.shape)return;record();o.shape=b.dataset.sh;if(o.shape==='round')o.d=o.w;renderAll();saveSoon();});
   $('#oDup').onclick=()=>{const c={...o,id:uid('o')};
-    if(c.type==='table'||c.type==='pedestal'){if(w&&!spotFurn(c,w)){c.x=r1(clamp(o.x+o.w+10,0,Math.max(0,w.width-o.w)));toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주십시오','No free spot, so it overlaps. Drag it into place'));}}
+    if(c.type==='table'||c.type==='pedestal'){if(w&&!spotFurn(c,w)){c.x=r1(clamp(o.x+o.w+10,0,Math.max(0,w.width-o.w)));toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주세요','No free spot, so it overlaps. Drag it into place'));}}
     else if(w&&!spotObs(c,w)){toast(TR('벽에 빈자리가 없습니다','No free space left on this wall'));return;}
     record();S.obstacles.push(c);setSel('obs',[c.id]);renderAll();saveSoon();};
   $('#oDel').onclick=()=>{record();S.obstacles=S.obstacles.filter(x=>x!==o);setSel(null);renderAll();saveSoon();};
@@ -2335,7 +2335,7 @@ function inspWall(w){
     const o={id:uid('o'),wallId:w.id,type:b.dataset.ob,label:t.name,w:Math.min(t.w,w.width),h:Math.min(h,w.height),x:r1(Math.max(0,(w.width-t.w)/2)),fy};
     if(t.shape)o.shape=t.shape;if(t.d)o.d=t.d;
     const furn=o.type==='table'||o.type==='pedestal';
-    if(furn&&!spotFurn(o,w))toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주십시오','No free spot, so it overlaps. Drag it into place'));
+    if(furn&&!spotFurn(o,w))toast(TR('빈자리가 없어 겹쳐짐 · 끌어서 옮겨 주세요','No free spot, so it overlaps. Drag it into place'));
     S.obstacles.push(o);setSel('obs',[o.id]);if(!furn)U.view='wall';renderAll();saveSoon();
   }));
 }
@@ -2490,7 +2490,7 @@ function elevCanvas(){
 }
 async function exportElevPNG(){
   await ensureImages();const c=elevCanvas();
-  c.toBlob(b=>{if(!b){toast(TR('그림이 너무 커서 만들지 못했습니다. 벽별 PNG로 받아 주십시오.','Image too large. Please save each wall as PNG.'),6000);return;}
+  c.toBlob(b=>{if(!b){toast(TR('그림이 너무 커서 만들지 못했습니다. 벽별 PNG로 받아 주세요.','Image too large. Please save each wall as PNG.'),6000);return;}
     download(`${safeName(S.title)}_${TR('전체벽','all-walls')}.png`,b);},'image/png');
 }
 function rowsFor(w){
@@ -2533,7 +2533,7 @@ async function exportSheet(){
   </body></html>`);
   const win=window.open('','_blank');
   if(win){win.document.write(html.replace(' onclick="print()"',''));win.document.close();const pb=win.document.querySelector('[data-print]');if(pb)pb.addEventListener('click',()=>win.print());}
-  else{download(`${safeName(S.title)}_${TR('배치도','install-plan')}.html`,new Blob([html],{type:'text/html'}));toast(TR('팝업이 막혀 배치도가 파일로 저장됨 · 열어서 인쇄하십시오','Pop-ups are blocked, so the install plan was downloaded. Open it to print.'));}
+  else{download(`${safeName(S.title)}_${TR('배치도','install-plan')}.html`,new Blob([html],{type:'text/html'}));toast(TR('팝업이 막혀 배치도가 파일로 저장됨 · 열어서 인쇄해 주세요','Pop-ups are blocked, so the install plan was downloaded. Open it to print.'));}
 }
 function saveProjectFile(){
   const used=usedImageIds();const images={};used.forEach(id=>{if(IMAGES[id])images[id]=IMAGES[id];});
@@ -2566,7 +2566,7 @@ $('#attachInput').addEventListener('change',async e=>{
   if(f&&String(attachTarget).startsWith('bg:')){const w=wallById(attachTarget.slice(3));if(!w)return;
     try{const r=await loadAndResize(f);record();const id=uid('img');IMAGES[id]=r.dataUrl;cacheImage(id);persistImage(id);
       w.bg={id,x:0,y:0,w:w.width,ar:r.ih/r.iw,op:w.bg?w.bg.op:0.85};fitBg(w);U.bgEdit=w.id;U.view='wall';setSel(null);
-      await ensureImages();renderAll();saveSoon();toast(TR('벽 사진 추가됨 · 끌어서 위치를 맞춰 보십시오','Wall photo added. Drag to line it up'));
+      await ensureImages();renderAll();saveSoon();toast(TR('벽 사진 추가됨 · 끌어서 위치를 맞춰 보세요','Wall photo added. Drag to line it up'));
     }catch(err){toast(FORMAT_MSG());}
     return;}
   const a=artById(attachTarget);if(!f||!a)return;
@@ -2648,7 +2648,7 @@ $('#pmList').addEventListener('click',async e=>{
   if(act==='open'){await switchProject(pid);closeProjects();toast(TR('전시 열림','Exhibition opened'));return;}
   if(act==='pull'){b.disabled=true;b.textContent=TR('가져오는 중…','Loading…');
     try{await cloudPull(pid,pid);await switchProject(pid);closeProjects();toast(TR('다른 기기의 전시 열림','Opened from your other device'));}
-    catch(err){console.warn(err);b.disabled=false;b.textContent=TR('가져와서 열기','Open here');toast(TR('가져오기 안 됨 · 잠시 뒤 다시 해 주십시오','Could not load it. Try again shortly'));}
+    catch(err){console.warn(err);b.disabled=false;b.textContent=TR('가져와서 열기','Open here');toast(TR('가져오기 안 됨 · 잠시 뒤 다시 해 주세요','Could not load it. Try again shortly'));}
     return;}
   if(act==='dup'){
     if(pid===PID){clearTimeout(saveTimer);await writeProject();}
@@ -2661,7 +2661,7 @@ $('#pmList').addEventListener('click',async e=>{
   if(act==='del'){
     const d=(await idb.run('kv','readonly',s=>s.get('proj:'+pid))).result;const name=d&&d.S&&d.S.title||TR('제목 없는 전시','Untitled exhibition');
     if(!confirm(EN?`Delete '${name}'?${CLOUD.uid?' It will also be removed from your account and your other devices.':''}\nThis can't be undone. Save a backup file first if you might need it.`:`'${name}'을(를) 지우시겠습니까?${CLOUD.uid?' 내 계정과 다른 기기에서도 지워집니다.':''}\n되돌릴 수 없습니다. 필요할 수 있으면 먼저 백업 파일로 저장하십시오.`))return;
-    if(!(await cloudDelete(pid))){toast(TR('내 계정에서 지우지 못했습니다. 인터넷 연결을 확인하고 다시 해 주십시오.',"Couldn't delete it from your account. Check your connection and try again."),6000);return;}
+    if(!(await cloudDelete(pid))){toast(TR('내 계정에서 지우지 못했습니다. 인터넷 연결을 확인하고 다시 해 주세요.',"Couldn't delete it from your account. Check your connection and try again."),6000);return;}
     await idb.run('kv','readwrite',s=>s.delete('proj:'+pid));await idb.run('images','readwrite',s=>s.delete(projRange(pid)));
     CLOUD.list=CLOUD.list.filter(r=>r.id!==pid);
     if(pid===PID){const rest=await listProjects();if(rest.length)await switchProject(rest[0].id,true);else await startProject(defaultState(),{},true);}
@@ -3033,7 +3033,7 @@ async function makeSendImage(){
 $('#sendBtn').hidden=!CAN_SEND;
 $('#outSave').onclick=async()=>{const f=await makeSendImage();if(f)download(f.name,f);SHEET=null;applySheet();};
 $('#outSheetBtn').onclick=()=>{$('#exportMenu [data-exp=sheet]').click();markTip('sheet');SHEET=null;applySheet();};
-$('#sendBtn').onclick=()=>sendImage(makeSendImage,()=>toast(TR('그림 준비됨 · 한 번 더 눌러 주십시오','Image ready. Tap once more'),5000),f=>download(f.name,f));
+$('#sendBtn').onclick=()=>sendImage(makeSendImage,()=>toast(TR('그림 준비됨 · 한 번 더 눌러 주세요','Image ready. Tap once more'),5000),f=>download(f.name,f));
 document.addEventListener('pointerdown',e=>{if(sendReady&&!e.target.closest('#sendBtn'))sendReady=null;},true);
 window.addEventListener('keydown',e=>{
   if(U.view!=='3d'||M||PM||e.ctrlKey||e.metaKey||e.altKey)return;
