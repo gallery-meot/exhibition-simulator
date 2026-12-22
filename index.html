@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-lYoGGKaEyUG2smvf8tjGhJjYrByRlk9XwuP2oC2cNgo=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-74QT6tO1JUbF4fJ4E40MyNtK+kC8AH8WU5FiHhZxrEU=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -606,7 +606,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
   <aside class="library">
     <div class="sheet-head"><b data-en="Artworks">작품</b><button class="btn ghost" data-close-sheet aria-label="닫기" data-en-aria="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="display:block"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="lib-head"><h2 data-en="Artworks">작품</h2><span class="lib-count" id="libCount"></span></div>
-    <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 사이즈만으로 걸어 봅니다" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
+    <div class="grid2" style="gap:6px"><button class="btn primary" id="addArtBtn" data-en="+ Artwork photo">+ 작품 사진</button><button class="btn" id="addPhBtn" title="아직 없는 작품을 크기만으로 걸어 봅니다" data-en-title="Hang a work that doesn&#39;t exist yet, by size only" data-en="+ Blank canvas">+ 빈 캔버스</button></div>
     <div class="dropzone" id="dropzone" data-en="Drop photos here or on the wall">사진을 끌어다 놓아도 됩니다</div>
     <div class="seg meot-seg" id="libFilter" style="align-self:flex-start">
       <button data-f="all" data-en="All">전체</button><button data-f="unplaced" data-en="Not hung">안 건 작품</button><button data-f="placed" data-en="Hung">건 작품</button>
@@ -696,7 +696,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
 </div>
 <input type="file" id="projInput" accept=".json,application/json" hidden>
 <input type="file" id="attachInput" accept="image/*" hidden>
-<div class="toast meot-toast" id="toast"></div>
+<div class="toast meot-toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
@@ -1148,12 +1148,12 @@ async function cloudPush(){
   const pid=PID,st=JSON.parse(JSON.stringify(S)),imgs={...IMAGES};
   try{
     await cloudPushProject(pid,st,imgs,Date.now());
-    cloudStatus(TR('클라우드에 저장됨 ','Saved to cloud ')+new Date().toTimeString().slice(0,5));
+    cloudStatus(TR('내 계정에 저장됨 ','Saved to cloud ')+new Date().toTimeString().slice(0,5));
     cloudKeptNote();
   }catch(e){
     console.warn(e);
     cloudStatus(e.message==='auth'?TR('로그아웃됨 · 이 기기에만 저장됨','Signed out — saved in this browser only')
-      :TR('클라우드 저장 안 됨 · 이 기기에만 저장됨','Cloud save failed — saved in this browser'));
+      :TR('내 계정 저장 안 됨 · 이 기기에만 저장됨','Cloud save failed — saved in this browser'));
   }finally{
     CLOUD.busy=false;
     if(CLOUD.again){CLOUD.again=false;cloudPushSoon();}
@@ -1231,16 +1231,16 @@ async function cloudInit(){
     }
     if(reloadCur)await switchProject(PID,true);
     CLOUD.list=(await sb('/rest/v1/exhibitions?select=id,title,updated_at,deleted&order=updated_at.desc'))||[];
-    cloudStatus(TR('클라우드에 저장됨','Synced with cloud'));
+    cloudStatus(TR('내 계정에 저장됨','Synced with cloud'));
     cloudKeptNote();
-  }catch(e){console.warn(e);cloudStatus(TR('클라우드 연결 안 됨 · 이 기기에만 저장됨','Cloud unavailable — saved in this browser'));}
+  }catch(e){console.warn(e);cloudStatus(TR('내 계정 연결 안 됨 · 이 기기에만 저장됨','Cloud unavailable — saved in this browser'));}
 }
 function keepNote(){return CLOUD.uid?TR('사진이 이 기기와 내 계정에 저장됩니다','Photos are saved on this device and in your account'):TR('로그인 전엔 사진이 이 기기에만 저장됩니다','Before you log in, photos are saved only on this device');}
 function renderCloudNote(){
   document.querySelectorAll('.keep-note').forEach(e=>{e.textContent=keepNote();});
   const n=$('#pmNote');if(!n)return;
   n.innerHTML=CLOUD.uid
-    ?TR('로그인돼 있습니다. 전시가 클라우드에도 저장돼 다른 기기에서 이어서 할 수 있습니다.','You are signed in. Exhibitions are saved to the cloud so you can continue on another device.')
+    ?TR('로그인되어 있습니다. 전시가 내 계정에도 저장되어 다른 기기에서 이어서 할 수 있습니다.','You are signed in. Exhibitions are saved to the cloud so you can continue on another device.')
     :TR('이 브라우저에만 저장됩니다. ','Saved in this browser only. ')+`<a href="${LOGIN_URL}">${TR('로그인하면 다른 기기에서도 이어서 할 수 있습니다','Sign in to continue on other devices')}</a>`;
 }
 function persistImage(id){idb.run('images','readwrite',s=>s.put(IMAGES[id],imgKey(id))).catch(()=>{$('#saveStatus').textContent=TR('사진 저장 안 됨 · 백업 파일로 저장하십시오','Photo not saved — save a backup file');});}
@@ -1556,7 +1556,7 @@ function computeSize(){
 }
 function renderModal(){
   const ph=!M.src;
-  $('#mHeading').textContent=M.mode==='new'?(ph?TR('빈 캔버스 걸기','Hang a blank canvas'):TR('작품 등록','Add artwork')):(ph?TR('빈 캔버스 수정','Edit blank canvas'):TR('사이즈·액자 변경','Size & frame'));
+  $('#mHeading').textContent=M.mode==='new'?(ph?TR('빈 캔버스 걸기','Hang a blank canvas'):TR('작품 등록','Add artwork')):(ph?TR('빈 캔버스 수정','Edit blank canvas'):TR('크기·액자 바꾸기','Size & frame'));
   $('#mQueue').textContent='';
   const isSquare=M.type==='S'||(M.type==='C'&&false);
   let h=`<label class="field"><span>${TR('작품 제목','Title')}</span><input id="mTitleIn" value="${esc(M.title)}" placeholder="${ph?TR('가제 (예: 바다 연작 3)','Working title (e.g. Sea series 3)'):UNTITLED}"></label>
@@ -1584,7 +1584,7 @@ function renderModal(){
     <div><span class="m-label">${TR('액자 색','Frame color')}</span><div class="swatches ${M.frame>0?'':'off'}" id="mFCWrap" title="${M.frame>0?'':TR('색을 고르면 액자가 생깁니다','Pick a color to add a frame')}">${FRAME_COLORS.map(c=>`<button class="sw ${M.frameColor===c?'active':''}" data-fc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="mFC" value="${M.frameColor}" aria-label="${TR('액자 색 직접 고르기','Pick frame color')}"></div></div></div>
     ${ph?`<label class="field"><span>${TR('캔버스 가운데에 적을 문구 (선택)','Text on the canvas (optional)')}</span><textarea id="mCText" placeholder="${TR('예: 2027 신작 예정 · 유화','e.g. New work 2027 · oil')}">${esc(M.canvasText)}</textarea></label>
     <div class="m-row"><div><span class="m-label">${TR('캔버스 색','Canvas color')}</span><div class="swatches">${CANVAS_COLORS.map(c=>`<button class="sw ${M.canvasColor===c?'active':''}" data-cc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="mCC" value="${M.canvasColor}" aria-label="${TR('캔버스 색 직접 고르기','Pick canvas color')}"></div></div></div>
-    <label class="check"><input type="checkbox" class="meot-chk" id="mShowSize" ${M.showSize?'checked':''}> ${TR('캔버스에 사이즈 적기','Show size on canvas')}</label>`
+    <label class="check"><input type="checkbox" class="meot-chk" id="mShowSize" ${M.showSize?'checked':''}> ${TR('캔버스에 크기 적기','Show size on canvas')}</label>`
     :`<label class="check"><input type="checkbox" class="meot-chk" id="mFit" ${M.fit==='contain'?'checked':''}> ${TR('사진 전체 보이기 (잘라내지 않고 여백으로 채움)','Show whole photo (no cropping, pad with margin)')}</label>`}
     </div><div id="mWarn"></div>`;
   $('#mForm').innerHTML=h;
@@ -2142,13 +2142,13 @@ function inspArt(a){
       <dt>${TR('액자 (한쪽)','Frame (each side)')}</dt><dd>${a.frame?cm(a.frame):TR('없음','None')}</dd>
       <dt>${TR('전체','Overall')}</dt><dd>${HW(outerW(a),outerH(a))}${UL()}</dd>
     </dl>
-    <div class="btn-row"><button class="btn sm" data-act="size">${TR('사이즈·액자 변경','Size & frame')}</button><button class="btn sm" data-act="rot">${TR('90° 돌리기','Rotate 90°')}</button></div>
+    <div class="btn-row"><button class="btn sm" data-act="size">${TR('크기·액자 바꾸기','Size & frame')}</button><button class="btn sm" data-act="rot">${TR('90° 돌리기','Rotate 90°')}</button></div>
     ${isPh(a)?'':`<label class="check"><input type="checkbox" class="meot-chk" id="iFit" ${a.fit==='contain'?'checked':''}> ${TR('사진 전체 보이기 (잘라내지 않음)','Show whole photo (no cropping)')}</label>`}
   </div>
   <div class="sec"><h4>${isPh(a)?TR('빈 캔버스','Blank canvas'):TR('사진','Photo')}</h4>
     ${isPh(a)?`<label class="field"><span>${TR('캔버스에 적을 문구','Text on the canvas')}</span><textarea id="iCText" placeholder="${TR('예: 2027 신작 예정','e.g. New work 2027')}"></textarea></label>
     <span class="m-label">${TR('캔버스 색','Canvas color')}</span><div class="swatches" style="margin-bottom:8px">${CANVAS_COLORS.map(c=>`<button class="sw ${(a.canvasColor||'#ffffff')===c?'active':''}" data-cc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}<input type="color" id="iCC" value="${a.canvasColor||'#ffffff'}"></div>
-    <label class="check"><input type="checkbox" class="meot-chk" id="iShowSize" ${a.showSize!==false?'checked':''}> ${TR('캔버스에 사이즈 적기','Show size on canvas')}</label>
+    <label class="check"><input type="checkbox" class="meot-chk" id="iShowSize" ${a.showSize!==false?'checked':''}> ${TR('캔버스에 크기 적기','Show size on canvas')}</label>
     <div class="btn-col"><button class="btn primary" data-act="photo">${TR('작품 사진 넣기','Add artwork photo')}</button></div>
     <p class="note">${TR('사진을 넣으면 위치와 크기는 그대로 두고 사진만 바뀝니다.','Adding a photo keeps the position and size; only the image changes.')}</p>`
     :`<div class="btn-row"><button class="btn sm" data-act="photo">${TR('사진 바꾸기','Replace photo')}</button><button class="btn sm" data-act="unphoto">${TR('빈 캔버스로 바꾸기','Turn into blank canvas')}</button></div>`}
@@ -2529,7 +2529,7 @@ async function exportSheet(){
   <header><h1>${esc(S.title||TR('전시','Exhibition'))} ${TR('배치도','install plan')}</h1><div class="muted">${S.artist?esc(S.artist)+' · ':''}${new Date().toLocaleDateString(EN?'en-US':'ko-KR')} · ${EN?`${S.walls.length} walls · units ${isIn()?'inches':'cm'} · center line ${fmtL(S.eyeLine)}${UL()} · all measurements to outside of frame, not nail positions`:`벽 ${S.walls.length}면 · 단위 ${isIn()?'인치':'cm'} · 중심 기준선 ${fmtL(S.eyeLine)}${UL()} · 모든 치수는 액자 바깥 기준 · 못 위치 아님`}</div>${guessLeft().length||S.walls.some(w=>w.wGuess&&artsOn(w.id).length)?`<div style="margin-top:8px;padding:8px 10px;background:#fbebe7;color:#b3402f;font-weight:700">${TR('크기를 확인하지 않은 작품이나 벽이 있습니다. 설치 치수로 쓰지 마십시오.','Some works or walls have no confirmed size. Do not install from this plan.')}</div>`:''}<div class="muted" style="margin-top:2px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</div></header>
   ${parts}
   ${un.length?`<section><h2>${TR('미배치 작품','Unplaced works')}</h2><table><thead><tr><th>${TR('제목','Title')}</th><th>${TR('규격','Size')}</th><th>${TR('전체 크기 (세로 × 가로)','Overall (H × W)')}</th></tr></thead><tbody>${un.map(a=>`<tr><td>${esc(a.title)}</td><td>${esc(sizeLabel(a))}</td><td>${a.guess?'–':fmtL(outerH(a))+' × '+fmtL(outerW(a))}</td></tr>`).join('')}</tbody></table></section>`:''}
-  <footer class="muted" style="text-align:center;margin-top:18px;font-size:11px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</footer>
+  <p class="muted" style="text-align:center;margin-top:18px;font-size:11px">${TR('전시 시뮬레이터','Exhibition Simulator')} · ${CREDIT_TXT}</p>
   </body></html>`);
   const win=window.open('','_blank');
   if(win){win.document.write(html.replace(' onclick="print()"',''));win.document.close();const pb=win.document.querySelector('[data-print]');if(pb)pb.addEventListener('click',()=>win.print());}
@@ -2661,7 +2661,7 @@ $('#pmList').addEventListener('click',async e=>{
   if(act==='del'){
     const d=(await idb.run('kv','readonly',s=>s.get('proj:'+pid))).result;const name=d&&d.S&&d.S.title||TR('제목 없는 전시','Untitled exhibition');
     if(!confirm(EN?`Delete '${name}'?${CLOUD.uid?' It will also be removed from the cloud and your other devices.':''}\nThis can't be undone. Save a backup file first if you might need it.`:`'${name}'을(를) 지우시겠습니까?${CLOUD.uid?' 클라우드와 다른 기기에서도 지워집니다.':''}\n되돌릴 수 없습니다. 필요할 수 있으면 먼저 백업 파일로 저장하십시오.`))return;
-    if(!(await cloudDelete(pid))){toast(TR('클라우드에서 지우지 못했습니다. 인터넷 연결을 확인하고 다시 해 주십시오.',"Couldn't delete from the cloud. Check your connection and try again."),6000);return;}
+    if(!(await cloudDelete(pid))){toast(TR('내 계정에서 지우지 못했습니다. 인터넷 연결을 확인하고 다시 해 주십시오.',"Couldn't delete from the cloud. Check your connection and try again."),6000);return;}
     await idb.run('kv','readwrite',s=>s.delete('proj:'+pid));await idb.run('images','readwrite',s=>s.delete(projRange(pid)));
     CLOUD.list=CLOUD.list.filter(r=>r.id!==pid);
     if(pid===PID){const rest=await listProjects();if(rest.length)await switchProject(rest[0].id,true);else await startProject(defaultState(),{},true);}
@@ -3100,7 +3100,8 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close-sheet]')|
   new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(sync);}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
   addEventListener('popstate',()=>{if(skip){skip--;return;}if(depth){depth--;const L=layers();if(L.length)L[L.length-1]();}});
 })();
-const placeCredit=()=>{const c=$('footer.credit');if(MOB())$('.topbar').appendChild(c);else document.body.insertBefore(c,$('#mtabs').nextSibling);};placeCredit();
+/* 폰에서는 머리줄(메뉴) 안으로 옮기므로 바닥글 표시(contentinfo)를 떼어 둔다 */
+const placeCredit=()=>{const c=$('footer.credit');if(MOB()){$('.topbar').appendChild(c);c.setAttribute('role','group');}else{document.body.insertBefore(c,$('#mtabs').nextSibling);c.removeAttribute('role');}};placeCredit();
 MQ.addEventListener('change',()=>{placeCredit();SHEET=null;applySheet();$('.topbar').classList.remove('open');$('#moreBtn').textContent=TR('메뉴','Menu');renderAll();if(U.view==='3d'&&V3.renderer)render3D();});
 // 두 손가락으로 벌리고 좁히기: 2D는 화면 확대, 벽 사진 맞추는 중이면 사진 크기, 3D는 가까이/멀리
 (function(){
