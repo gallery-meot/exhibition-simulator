@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-74QT6tO1JUbF4fJ4E40MyNtK+kC8AH8WU5FiHhZxrEU=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-iWR9Xr1o42zv80IwWUMomiuhoyz7HfIq0wye003xkJY=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -1148,12 +1148,12 @@ async function cloudPush(){
   const pid=PID,st=JSON.parse(JSON.stringify(S)),imgs={...IMAGES};
   try{
     await cloudPushProject(pid,st,imgs,Date.now());
-    cloudStatus(TR('내 계정에 저장됨 ','Saved to cloud ')+new Date().toTimeString().slice(0,5));
+    cloudStatus(TR('내 계정에 저장됨 ','Saved to your account ')+new Date().toTimeString().slice(0,5));
     cloudKeptNote();
   }catch(e){
     console.warn(e);
     cloudStatus(e.message==='auth'?TR('로그아웃됨 · 이 기기에만 저장됨','Signed out — saved in this browser only')
-      :TR('내 계정 저장 안 됨 · 이 기기에만 저장됨','Cloud save failed — saved in this browser'));
+      :TR('내 계정 저장 안 됨 · 이 기기에만 저장됨','Not saved to your account — saved in this browser'));
   }finally{
     CLOUD.busy=false;
     if(CLOUD.again){CLOUD.again=false;cloudPushSoon();}
@@ -1231,16 +1231,16 @@ async function cloudInit(){
     }
     if(reloadCur)await switchProject(PID,true);
     CLOUD.list=(await sb('/rest/v1/exhibitions?select=id,title,updated_at,deleted&order=updated_at.desc'))||[];
-    cloudStatus(TR('내 계정에 저장됨','Synced with cloud'));
+    cloudStatus(TR('내 계정에 저장됨','Saved to your account'));
     cloudKeptNote();
-  }catch(e){console.warn(e);cloudStatus(TR('내 계정 연결 안 됨 · 이 기기에만 저장됨','Cloud unavailable — saved in this browser'));}
+  }catch(e){console.warn(e);cloudStatus(TR('내 계정 연결 안 됨 · 이 기기에만 저장됨','No connection to your account — saved in this browser'));}
 }
 function keepNote(){return CLOUD.uid?TR('사진이 이 기기와 내 계정에 저장됩니다','Photos are saved on this device and in your account'):TR('로그인 전엔 사진이 이 기기에만 저장됩니다','Before you log in, photos are saved only on this device');}
 function renderCloudNote(){
   document.querySelectorAll('.keep-note').forEach(e=>{e.textContent=keepNote();});
   const n=$('#pmNote');if(!n)return;
   n.innerHTML=CLOUD.uid
-    ?TR('로그인되어 있습니다. 전시가 내 계정에도 저장되어 다른 기기에서 이어서 할 수 있습니다.','You are signed in. Exhibitions are saved to the cloud so you can continue on another device.')
+    ?TR('로그인되어 있습니다. 전시가 내 계정에도 저장되어 다른 기기에서 이어서 할 수 있습니다.','You are signed in. Exhibitions are saved to your account so you can continue on another device.')
     :TR('이 브라우저에만 저장됩니다. ','Saved in this browser only. ')+`<a href="${LOGIN_URL}">${TR('로그인하면 다른 기기에서도 이어서 할 수 있습니다','Sign in to continue on other devices')}</a>`;
 }
 function persistImage(id){idb.run('images','readwrite',s=>s.put(IMAGES[id],imgKey(id))).catch(()=>{$('#saveStatus').textContent=TR('사진 저장 안 됨 · 백업 파일로 저장하십시오','Photo not saved — save a backup file');});}
@@ -2660,8 +2660,8 @@ $('#pmList').addEventListener('click',async e=>{
   }
   if(act==='del'){
     const d=(await idb.run('kv','readonly',s=>s.get('proj:'+pid))).result;const name=d&&d.S&&d.S.title||TR('제목 없는 전시','Untitled exhibition');
-    if(!confirm(EN?`Delete '${name}'?${CLOUD.uid?' It will also be removed from the cloud and your other devices.':''}\nThis can't be undone. Save a backup file first if you might need it.`:`'${name}'을(를) 지우시겠습니까?${CLOUD.uid?' 클라우드와 다른 기기에서도 지워집니다.':''}\n되돌릴 수 없습니다. 필요할 수 있으면 먼저 백업 파일로 저장하십시오.`))return;
-    if(!(await cloudDelete(pid))){toast(TR('내 계정에서 지우지 못했습니다. 인터넷 연결을 확인하고 다시 해 주십시오.',"Couldn't delete from the cloud. Check your connection and try again."),6000);return;}
+    if(!confirm(EN?`Delete '${name}'?${CLOUD.uid?' It will also be removed from your account and your other devices.':''}\nThis can't be undone. Save a backup file first if you might need it.`:`'${name}'을(를) 지우시겠습니까?${CLOUD.uid?' 내 계정과 다른 기기에서도 지워집니다.':''}\n되돌릴 수 없습니다. 필요할 수 있으면 먼저 백업 파일로 저장하십시오.`))return;
+    if(!(await cloudDelete(pid))){toast(TR('내 계정에서 지우지 못했습니다. 인터넷 연결을 확인하고 다시 해 주십시오.',"Couldn't delete it from your account. Check your connection and try again."),6000);return;}
     await idb.run('kv','readwrite',s=>s.delete('proj:'+pid));await idb.run('images','readwrite',s=>s.delete(projRange(pid)));
     CLOUD.list=CLOUD.list.filter(r=>r.id!==pid);
     if(pid===PID){const rest=await listProjects();if(rest.length)await switchProject(rest[0].id,true);else await startProject(defaultState(),{},true);}
