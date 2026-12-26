@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com; media-src 'self'; script-src 'sha256-uCksaJcG0vp7UDWoTIUI87ru82S9YY/cCzalLXMm6CE=' 'sha256-N+/ABjqZQd6zJ3MeN8oMRlOJ+yTcA3jpPmoCXiON8Rg='; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>전시 시뮬레이터 사용법 | gallery MEOT</title>
+<title>전시 배치도 만드는 법 — 전시 시뮬레이터 사용법 | gallery MEOT</title>
 <meta name="description" content="작품 사진 넣기부터 크기 적기, 높이·간격 맞추기, 전시장 둘러보기, 배치도 인쇄까지. 전시 시뮬레이터를 순서대로 따라 해 보십시오.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gallery MEOT">
-<meta property="og:title" content="전시 시뮬레이터 사용법 | gallery MEOT">
+<meta property="og:title" content="전시 배치도 만드는 법 — 전시 시뮬레이터 사용법 | gallery MEOT">
 <meta property="og:description" content="작품 사진만 있으면, 전시장에 걸기 전에 배치를 미리 볼 수 있습니다.">
 <meta property="og:url" content="https://gallerymeot.com/exhibition-simulator/guide/">
 <meta name="twitter:card" content="summary_large_image">
@@ -69,6 +69,10 @@ footer a{color:var(--muted)}
 .phones img{border-radius:12px}
 @media (max-width:560px){.figs{grid-template-columns:1fr}h2{font-size:var(--meot-fs-title)}}
 @media (max-width:560px){h1{margin-top:32px}b{white-space:normal}}
+.next{margin:32px 0 0}.next h2{font-size:var(--meot-fs-body);margin:0 0 8px}
+.next div{display:flex;flex-wrap:wrap;gap:8px}
+.next a{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;background:var(--panel);border:1px solid #8c8c88;border-radius:var(--meot-radius,8px);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--meot-fs-body);line-height:1.4}
+.next a small{font-weight:400;font-size:var(--meot-fs-aux);color:var(--muted)}.next a:hover{border-color:var(--ink)}
 </style>
 <link rel="stylesheet" href="/meot.css">
 <style>.top .lang{font-size:var(--meot-fs-aux);margin-left:auto;margin-right:16px}.top a{white-space:nowrap}@media (max-width:440px){.top>a[href="../"]{display:none}.top .lang{margin-right:0}}</style>
@@ -235,6 +239,14 @@ footer a{color:var(--muted)}
     <p>이제 직접 걸어 보십시오.</p>
     <a class="btn" href="../" target="_blank" rel="noopener">전시 시뮬레이터 열기</a>
   </div>
+
+  <nav class="next" aria-labelledby="nextH">
+    <h2 id="nextH">함께 쓰면 좋은 도구</h2>
+    <div>
+      <a href="/canvas-size/" target="_blank" rel="noopener">캔버스 호수 사이즈표<small>호수별 크기를 cm로 봅니다</small></a>
+      <a href="/inroom/" target="_blank" rel="noopener">인룸<small>집 벽에 걸린 모습을 보여 줍니다</small></a>
+    </div>
+  </nav>
 
   <footer>전시 시뮬레이터 · made by <a href="/">gallery MEOT</a> · 화면의 작품은 예시입니다.</footer>
 </main>
