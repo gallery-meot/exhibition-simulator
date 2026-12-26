@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-E8I+mwX/Yyuwvt6DatChXmjs/uKHGv/bsYhS1D5YuD8=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-rX3+gn+SyjKMm2Pw5kCVdjKiW1GPTrOxNnnhCZCNe2c=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -718,9 +718,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 window.meotEv=t=>go(t,1);go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 /* 언어: 저장된 선택 → 없으면 브라우저 언어 */
-const LANG=(()=>{try{const v=localStorage.getItem('exhibit-sim-lang');if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})(); // 브라우저가 한국어면 한국어, 나머지는 영어. 언어 단추로 고른 값이 먼저
+const LANG=(()=>{try{const v=localStorage.getItem('exhibit-sim-lang')||(/[?&]lang=en\b/.test(location.search)?(localStorage.setItem('exhibit-sim-lang','en'),'en'):'');if(v==='ko'||v==='en')return v;}catch(e){}return 'ko';})(); // 처음엔 한국어(구글 로봇이 영어로 읽지 않게). 언어 단추로 고른 값이 먼저
 const EN=LANG==='en';
-if(!EN){document.documentElement.lang='ko';document.title='전시 시뮬레이터';}
+const TITLE0=EN?'Exhibition Simulator':document.title; // 전시 이름을 적기 전에는 검색용 제목 그대로
+if(!EN)document.documentElement.lang='ko';
 const TR=(ko,en)=>EN?en:ko;
 const UNTITLED=TR('무제','Untitled');
 if(EN){
@@ -1782,7 +1783,7 @@ function renderHeader(){
   $('#optSnap').value=String(snaps.find(([v])=>Math.abs(v-S.snap)<1e-6)[0]);
   $('#optUnit').value=isIn()?'in':'cm';$('#optEyeU').textContent=UL();
   if(document.activeElement!==$('#optEye'))$('#optEye').value=fmtL(S.eyeLine);
-  document.title=(S.title?S.title+' · ':'')+TR('전시 시뮬레이터','Exhibition Simulator');
+  document.title=S.title?S.title+' · '+TR('전시 시뮬레이터','Exhibition Simulator'):TITLE0;
 }
 function renderTabs(){
   const t=$('#wallTabs');t.innerHTML='';
@@ -2633,7 +2634,7 @@ $('#optLabels').onchange=e=>{S.caption.show=e.target.checked;renderAll();saveSoo
 $('#optSnap').onchange=e=>{S.snap=Number(e.target.value);saveSoon();};
 $('#optUnit').onchange=e=>{record();S.unit=e.target.value==='in'?'in':'cm';S.snap=isIn()?IN/2:5;renderAll();if(U.view==='3d')render3D();saveSoon();};
 $('#optEye').onchange=e=>{const v=parseLen(e.target.value);if(!Number.isFinite(v)||v<=0){renderHeader();return;}record();S.eyeLine=v;renderAll();saveSoon();};
-$('#projTitle').addEventListener('focus',record);$('#projTitle').addEventListener('input',e=>{S.title=e.target.value;document.title=(S.title?S.title+' · ':'')+TR('전시 시뮬레이터','Exhibition Simulator');saveSoon();});
+$('#projTitle').addEventListener('focus',record);$('#projTitle').addEventListener('input',e=>{S.title=e.target.value;document.title=S.title?S.title+' · '+TR('전시 시뮬레이터','Exhibition Simulator'):TITLE0;saveSoon();});
 $('#projArtist').addEventListener('focus',record);$('#projArtist').addEventListener('input',e=>{S.artist=e.target.value;saveSoon();});
 /* 기본 작가 이름이 아직 없으면 처음 적은 이름을 기본값으로 둠(내 페이지에서 고칠 수 있음) */
 $('#projArtist').addEventListener('change',e=>{
