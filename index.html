@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-Ix9lzpMLSS1Yo5GNZj3h4WpkESwRGSzT8Nf1ocWOaVE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-PW1WfVAqnK3Hvg4baxC7iuhmgo6RVyprD9Bkla15dSA=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -519,8 +519,15 @@ body.demo #saveBar{display:none!important}
 .wall-empty{place-items:center;padding:12px!important}
 .wall-empty>.begin{background:none;padding:0;display:grid;justify-items:center;gap:10px}
 .begin button{pointer-events:auto}.begin .btn{font-size:16px;font-weight:700;padding:14px 24px;border-radius:10px}
+/* 빈 벽 시작 버튼: 두 개 이상이면 정사각형으로 두 칸씩. 하나뿐이면 보통 버튼 */
+.begin .bq.sq{display:grid;grid-template-columns:repeat(2,var(--bq,120px));gap:10px;margin-bottom:4px}
+.begin .bq.sq .btn{width:var(--bq,120px);height:var(--bq,120px);min-height:0;padding:8px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:break-word;font-size:15px;line-height:1.4;border-radius:14px}
+/* 폰은 시작 안내가 벽보다 길어 바닥 그림이 글을 가림: 시작 화면에서만 바닥을 숨김. 아주 짧은 폰은 설명 줄도 뺌 */
+@media (max-width:900px){.wall:has(.begin)~.floor{visibility:hidden}.wall-empty>.begin{gap:6px}.begin .keep-note{line-height:1.45;color:#57524a}.begin .bq.sq{gap:8px;margin-bottom:2px}.begin .bq.sq .btn{padding:4px;font-size:14.5px}}
+@media (max-width:900px) and (max-height:600px){.begin .m-desc{display:none}}
 .begin .lnk{border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--muted);padding:8px}
 .wall.dark .begin,.wall.dark .begin .lnk{color:#ddd}
+@media (max-width:900px){.wall .begin .keep-note,.wall .begin .lnk{background:#fff;color:#57524a;border-radius:8px;padding:2px 10px}.wall .begin .lnk{padding:8px 12px}}   /* 벽 끝선에 걸쳐도 읽히게 */
 .sec>h4{cursor:pointer;margin-bottom:10px}.sec>h4::after{content:"⌃";font-size:12px;margin-left:8px}.sec>h4>span{margin-left:auto}
 .sec.shut>h4{margin-bottom:8px}.sec.shut>h4::after{content:"⌄"}.sec.shut>*:not(h4){display:none}
 .chk-body{padding:16px 20px;overflow:auto}
@@ -1872,7 +1879,8 @@ function buildWall(w,sc,opts){
   const nums=numbering(w.id);
   artsOn(w.id).forEach(a=>wallEl.appendChild(buildArt(a,w,sc,nums.get(a.id))));
   if(!artsOn(w.id).length&&opts.rulers){
-    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin">${S.artworks.length?'':`<p class="m-desc">${TR('작품을 실제 크기로 벽에 걸어 보고, 이미지와 배치도로 받을 수 있습니다.','Hang your works on a wall at real size, then download an image and install plan.')}</p>`}<button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button>${!S.artworks.length&&S.walls.length===1&&fairsOpen().length?`<button class="btn demo-btn" data-b="fair">${TR('아트페어 부스 찾아보기','Browse art fair booths')}</button>`:''}${!S.artworks.length&&S.walls.length===1?`<button class="btn demo-btn" data-b="demo">${TR('예시로 먼저 보기','See an example first')}</button>`:''}${w.height*sc<170?'':`<span class="keep-note">${keepNote()}</span>`}<span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸립니다','or drop photos onto the wall')}</span>${un?`<span>${MOB()?TR('아래 작품 추가에서 작품을 누르면 이 벽에 걸립니다','Tap a work under Add work below to hang it here'):TR('목록의 작품을 누르면 이 벽에 걸립니다','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
+    const un=S.artworks.some(a=>!a.wallId),box=el('div','wall-empty',`<div class="begin">${S.artworks.length?'':`<p class="m-desc">${TR('작품을 실제 크기로 벽에 걸어 보고, 이미지와 배치도로 받을 수 있습니다.','Hang your works on a wall at real size, then download an image and install plan.')}</p>`}<div class="bq"><button class="btn primary" data-b="photo">${TR('작품 사진 넣기','Add artwork photos')}</button>${!S.artworks.length&&S.walls.length===1&&fairsOpen().length?`<button class="btn demo-btn" data-b="fair">${TR('아트페어 부스 찾아보기','Browse art fair booths')}</button>`:''}${!S.artworks.length&&S.walls.length===1?`<button class="btn demo-btn" data-b="demo">${TR('예시로 먼저 보기','See an example first')}</button>`:''}</div>${w.height*sc<170?'':`<span class="keep-note">${keepNote()}</span>`}<span class="pc">${TR('사진을 벽에 끌어다 놓아도 걸립니다','or drop photos onto the wall')}</span>${un?`<span>${MOB()?TR('아래 작품 추가에서 작품을 누르면 이 벽에 걸립니다','Tap a work under Add work below to hang it here'):TR('목록의 작품을 누르면 이 벽에 걸립니다','Pick a work from the list to hang it here')}</span>`:''}<button class="lnk" data-b="ph">${TR('사진 없이 크기만으로 걸기','Hang a blank canvas, no photo')}</button></div>`);
+    {const q=box.querySelector('.bq');if(q.children.length>1){q.classList.add('sq');q.style.setProperty('--bq',Math.round(clamp(($('#canvas').clientHeight-(MOB()?200:170))/2,88,MOB()?96:124))+'px');}}
     box.querySelector('[data-b="photo"]').onclick=()=>$('#fileInput').click();box.querySelector('[data-b="ph"]').onclick=()=>$('#addPhBtn').click();const db=box.querySelector('[data-b="demo"]');if(db)db.onclick=openDemo;const fb=box.querySelector('[data-b="fair"]');if(fb)fb.onclick=wzOpenFair;wallEl.appendChild(box);
   }
   refreshDims(wallEl,w,sc);
