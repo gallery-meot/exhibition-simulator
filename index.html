@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-LQj+F5od65p48/vUKCtZFloAqHjlRWi5bKdqoWlr6FA=' 'sha256-rX3+gn+SyjKMm2Pw5kCVdjKiW1GPTrOxNnnhCZCNe2c=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://kokvgluncbendavrhomq.supabase.co; script-src 'self' 'sha256-Ix9lzpMLSS1Yo5GNZj3h4WpkESwRGSzT8Nf1ocWOaVE=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>전시 배치도 만들기 — 전시 시뮬레이터 | gallery MEOT</title>
 <meta name="description" content="벽과 작품 크기를 cm로 넣고 끌어다 걸면, 설치 치수가 적힌 벽별 도면을 PDF로 뽑습니다. 3D로 걸어 보기도 됩니다. 누구나 쉽게, 무료.">
@@ -51,7 +51,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent-soft);bor
 /* top bar */
 /* 머리줄 모양은 공통 .meot-head·.meot-brand */
 .topbar{flex:none;flex-wrap:wrap}
-.topbar>#newBtn,.topbar>#imgBtn,.topbar .menu>.btn{min-height:40px}
+.topbar>#newBtn,.topbar>#addShowBtn,.topbar>#imgBtn,.topbar .menu>.btn{min-height:40px}
+body.start #addShowBtn,body.demo #addShowBtn{display:none!important}   /* 이미 빈 전시이거나 예시를 보는 중이면 새 전시 버튼을 숨김 */
 .brand{margin-right:10px}
 a.brand{color:inherit;text-decoration:none}
 .credit .home2{display:none}.credit a.home{color:inherit;text-decoration:none}.credit a.home:hover{text-decoration:underline}
@@ -379,13 +380,14 @@ body.demo #saveBar{display:none!important}
   #undoBtn,#redoBtn{padding:0;min-width:40px;min-height:44px;justify-content:center;border:0}
   .topbar>#helpBtn{padding:0 6px}.topbar{gap:2px}
   #undoBtn .lbl,#redoBtn .lbl{display:none}
-  .topbar>.meta-in,.topbar>.spacer,.topbar>.vsep,.topbar>#newBtn,.topbar>#imgBtn,.topbar>.menu,.topbar>#helpBtn,.topbar>#langBtn{display:none}
+  .topbar>.meta-in,.topbar>.spacer,.topbar>.vsep,.topbar>#newBtn,.topbar>#addShowBtn,.topbar>#imgBtn,.topbar>.menu,.topbar>#helpBtn,.topbar>#langBtn{display:none}
   .topbar.open>#helpBtn,.topbar.open>#langBtn{display:inline-flex;order:7;flex:1 1 40%;border:1px solid var(--line)}
   .topbar>#helpBtn{order:2}.topbar>#langBtn{order:3}#moreBtn{order:4}
   .topbar.open{border-bottom:1px solid var(--line-strong);position:absolute;left:0;right:0;top:0;z-index:60;background:var(--bg);box-shadow:0 14px 30px rgba(30,25,15,.18);padding-bottom:10px}
   .topbar.open>.meta-in{display:block;width:100%;order:5;border-color:var(--line);background:#fff}
   .topbar.open>#newBtn,.topbar.open>.menu{display:inline-block;order:6;flex:1 1 30%;text-align:center}
   .topbar.open>.menu>.btn{width:100%}
+  .topbar.open>#addShowBtn{display:block;order:4;flex:1 1 100%;min-height:44px;margin-top:6px}
   .menu-list{left:auto;right:0;max-width:calc(100vw - 20px)}
   /* 가운데 벽이 화면을 채움 */
   .layout{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -584,6 +586,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
   <button class="btn ghost" id="redoBtn" title="다시 실행 (Ctrl+Shift+Z)" aria-label="다시 실행" data-en-aria="Redo" data-en-title="Redo (Ctrl+Shift+Z)" data-en="&lt;svg class=&quot;ico&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m15 14 5-5-5-5&quot;/&gt;&lt;path d=&quot;M20 9H9.5a5.5 5.5 0 0 0 0 11H13&quot;/&gt;&lt;/svg&gt;&lt;span class=lbl&gt;Redo&lt;/span&gt;"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span class="lbl">다시</span></button>
   <button class="btn ghost" id="moreBtn" aria-label="메뉴" data-en-aria="Menu" data-en="Menu" aria-expanded="false">메뉴</button>
   <span class="vsep"></span>
+  <button class="btn" id="addShowBtn" data-en="+ New exhibition">+ 새 전시</button>
   <button class="btn" id="newBtn" data-en="My exhibitions">내 전시</button>
   <button class="btn primary" id="imgBtn" data-en="Download image" hidden>이미지 받기</button>
   <div class="menu">
@@ -637,6 +640,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
       <button class="btn sm" id="addWallBtn" data-en="+ Add wall">+ 벽 추가</button>
       <button class="btn sm" id="obsBtn" data-en="Doors · Furniture">문·가구</button>
       <button class="btn sm" id="viewBtn" data-en="View ▾">보기 ▾</button>
+      <button class="btn sm" id="clearWallBtn" data-en="Clear wall" hidden>벽 비우기</button>
       <button class="btn sm ghost panel-tg" id="inspToggle"></button>
     </div>
     <div class="toolbar sub" id="tb3d" hidden>
@@ -1793,7 +1797,15 @@ function renderTabs(){
     t.appendChild(b);
   });
   $('#viewSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.v===U.view));
+  $('#clearWallBtn').hidden=MOB()||U.view!=='wall'||!artsOn(activeWall().id).length;   // 폰은 '설정' 판 안에
 }
+/* 지금 벽의 작품만 내림. 작품은 목록에, 벽 크기·문·가구·사진은 그대로. 되돌리기로 돌아옴 */
+function clearWall(){
+  const L=artsOn(activeWall().id);if(!L.length)return;
+  record();L.forEach(a=>{a.wallId=null;});setSel(null);if(SHEET){SHEET=null;applySheet();}renderAll();saveSoon();gcEv('시뮬레이터: 벽 비우기');
+  toastUndo(TR(`벽 비움 · 작품 ${L.length}점은 목록에 있음`,`Wall cleared. ${L.length} work${L.length>1?'s':''} kept in the list`));
+}
+$('#clearWallBtn').onclick=clearWall;
 let lastScale=1;
 function renderStage(){
   const canvas=$('#canvas'),stage=$('#stage');stage.innerHTML='';
@@ -2273,7 +2285,7 @@ function inspObs(o){
 function inspWall(w){
   const arts=artsOn(w.id).slice().sort((a,b)=>a.x-b.x||b.fy-a.fy);const idx=S.walls.indexOf(w);const host=w.of&&wallById(w.of),ch=chainWalls(),ci=ch.indexOf(w);
   const unplaced=S.artworks.filter(a=>!a.wallId).length;
-  insp.innerHTML=`<div class="insp-kicker">${TR('벽 설정','Wall settings')}</div><div class="insp-wh"><h3>${esc(w.name)}</h3><button type="button" class="btn sm m-only" id="wAddBtn">${TR('+ 벽 추가','+ Add wall')}</button></div>
+  insp.innerHTML=`<div class="insp-kicker">${TR('벽 설정','Wall settings')}</div><div class="insp-wh"><h3>${esc(w.name)}</h3>${arts.length&&U.view==='wall'?`<button type="button" class="btn sm m-only" id="wClear" style="margin-left:auto">${TR('벽 비우기','Clear wall')}</button>`:''}<button type="button" class="btn sm m-only" id="wAddBtn">${TR('+ 벽 추가','+ Add wall')}</button></div>
   <div class="sec">
     <label class="field"><span>${TR('벽 이름','Wall name')}</span><input id="wName" placeholder="${TR('예: 입구 정면 벽','e.g. Wall facing entrance')}"></label>
     ${host?`<p class="note num">${EN?`The outside of '${esc(host.name)}', same size (${dimM(w.width)} × ${dimM(w.height)}). Measured from the left as you face it from outside.`:`'${esc(host.name)}'의 바깥면입니다. 크기는 같습니다 (${dimM(w.width)} × ${dimM(w.height)}). 바깥에서 마주 보고 왼쪽부터 잽니다.`}</p>`:''}<div class="grid2"${host?' hidden':''}><label class="field"><span>${TR('가로 길이','Width')}</span>${unitInput('wW',fmtL(w.width),{step:10,min:30})}</label><label class="field"><span>${TR('높이','Height')}</span>${unitInput('wH',fmtL(w.height),{step:10,min:50})}</label></div>
@@ -2321,6 +2333,7 @@ function inspWall(w){
     <div class="btn-row">${Object.entries(OBSTACLES).map(([k,v])=>`<button class="btn sm" data-ob="${k}">+ ${v.name}</button>`).join('')}</div></div>`;
   bindText('wName',()=>w.name,v=>w.name=v);
   $('#wAddBtn').onclick=()=>$('#addWallBtn').click();
+  {const c=$('#wClear');if(c)c.onclick=clearWall;}
   $('#cShow').onchange=e=>{record();S.caption.show=e.target.checked;renderAll();saveSoon();};
   $('#cPrice').onchange=e=>{record();S.caption.price=e.target.checked;renderAll();saveSoon();};
   bindNum('cW',v=>S.caption.w=r1(v),{min:2});bindNum('cH',v=>S.caption.h=r1(v),{min:2});bindNum('cGap',v=>S.caption.gap=r1(v),{min:0});
@@ -2705,6 +2718,19 @@ $('#pmImport').onclick=()=>$('#projInput').click();
 $('#pmClose').onclick=closeProjects;
 $('#projModal').addEventListener('click',e=>{if(e.target.id==='projModal')closeProjects();});
 $('#newBtn').onclick=openProjects;
+/* 밖에 꺼내 둔 '+ 새 전시': 하던 전시를 먼저 저장하고, 저장이 안 되면 열지 않는다(하던 것이 사라지지 않게) */
+{let busy=false;$('#addShowBtn').onclick=async()=>{
+  if(busy)return;
+  if(!S.artworks.length&&!S.obstacles.length&&S.walls.length===1&&!S.walls[0].bg&&!S.title){U.view='wall';renderAll();return;}   // 이미 빈 전시
+  busy=true;
+  try{
+    clearTimeout(saveTimer);
+    try{await writeProject();}catch(e){console.warn(e);toast(TR('지금 전시를 저장하지 못해 새 전시를 열지 않았습니다. 백업 파일로 먼저 저장해 주세요.','Could not save this exhibition, so a new one was not opened. Please save a backup file first.'),6000);return;}
+    if(SHEET){SHEET=null;applySheet();}
+    await startProject(defaultState(),{},true);gcEv('시뮬레이터: 새 전시');
+    toast(TR("새 전시로 열림 · 이전 전시는 '내 전시'에 있음",'New exhibition opened. The previous one is in My exhibitions'),5000);
+  }finally{busy=false;}
+};}
 const menu=$('#exportMenu');
 $('#exportBtn').onclick=e=>{e.stopPropagation();menu.classList.toggle('open');markTip('sheet');};
 document.addEventListener('click',()=>menu.classList.remove('open'));
@@ -3118,7 +3144,7 @@ applyPanels(false);
   document.addEventListener('pointerdown',e=>{if(MOB()&&t.classList.contains('open')&&!e.target.closest('.topbar')){e.preventDefault();e.stopPropagation();$('#moreBtn').click();}},true);
   $('#moreBtn').addEventListener('pointerdown',m,true);})();
 $('#moreBtn').onclick=()=>{const t=$('.topbar');t.classList.toggle('open');if(t.classList.contains('open')&&SHEET){SHEET=null;applySheet();}$('#moreBtn').setAttribute('aria-expanded',t.classList.contains('open'));$('#moreBtn').textContent=t.classList.contains('open')?TR('닫기','Close'):TR('메뉴','Menu');};
-['#newBtn','#imgBtn'].forEach(q=>$(q).addEventListener('click',()=>{if(MOB()){$('.topbar').classList.remove('open');$('#moreBtn').textContent=TR('메뉴','Menu');}}));
+['#newBtn','#addShowBtn','#imgBtn'].forEach(q=>$(q).addEventListener('click',()=>{if(MOB()){$('.topbar').classList.remove('open');$('#moreBtn').textContent=TR('메뉴','Menu');}}));
 $('#exportMenu').addEventListener('click',e=>{if(MOB()&&e.target.closest('[data-exp]')){$('.topbar').classList.remove('open');$('#moreBtn').textContent=TR('메뉴','Menu');}});
 $('#mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(b)openSheet(b.dataset.mt);});
 document.addEventListener('click',e=>{if(e.target.closest('[data-close-sheet]')||(MOB()&&SHEET==='lib'&&e.target.closest('#mPlace'))){SHEET=null;applySheet();}});
@@ -3193,6 +3219,8 @@ $('#langBtn').title=EN?'한국어로 보기':'View in English';
 /* 버튼 툴팁: 마우스를 올리면 뜨는 짧은 설명. 화면이 다시 그려져도 붙도록 바뀔 때마다 다시 붙임. 이미 title이 있으면 그대로 둠 */
 const TIPS=[
 ['#newBtn','이 브라우저에 저장된 전시를 열거나 새 전시를 만듭니다','Open a saved exhibition or start a new one'],
+['#addShowBtn','빈 전시를 새로 엽니다. 하던 전시는 내 전시에 남습니다','Opens an empty exhibition. This one stays in My exhibitions'],
+['#clearWallBtn','이 벽의 작품을 모두 내립니다. 작품은 목록에 남습니다','Takes every work off this wall. They stay in the list'],
 ['#imgBtn','보고 있는 벽을 번호·치수가 적힌 그림으로 받습니다','Saves the wall you are looking at as a picture with numbers and sizes'],
 ['#exportBtn','그림, 배치도, 작품 목록을 받거나 백업 파일을 저장하거나 엽니다','Save images, the install plan or the artwork list, or save and open a backup file'],
 ['#exportMenu .menu-opt','켜면 저장한 그림의 작품마다 왼쪽 위에 번호가 붙습니다',"Adds a number at each work's top-left in saved images"],
