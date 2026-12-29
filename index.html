@@ -74,9 +74,9 @@ a.brand{color:inherit;text-decoration:none}
 .menu{position:relative}
 .menu-list{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:none;border-color:var(--line-strong);min-width:240px;padding:6px;display:none;z-index:40}
 .menu-list.open{display:block}
-.menu-list button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:5px}
-.menu-list button small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
-.menu-list button:hover{background:#f3f0ea}
+.menu-list button,.menu-list a{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:5px}
+.menu-list button small,.menu-list a small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.menu-list button:hover,.menu-list a:hover{background:#f3f0ea}.menu-list a{color:inherit;text-decoration:none}
 .menu-sep{height:1px;background:var(--line);margin:6px 4px}
 .rot-row{align-items:center;margin-bottom:10px}.rot-in{display:inline-flex;align-items:center;gap:3px;font-size:13px}.rot-in input{width:58px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:right}
 .menu-opt{display:flex;align-items:center;gap:7px;margin-top:4px;padding:9px 10px 5px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);cursor:pointer}
@@ -603,6 +603,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color])
       <button data-exp="sheet" data-en="Install plan (print · PDF)&lt;small&gt;Comes with the install measurements&lt;/small&gt;">배치도 인쇄 (PDF)<small>설치할 때 쓸 치수표가 함께 나옵니다</small></button>
       <button data-exp="elevpng" data-en="All walls as an image&lt;small&gt;Puts every wall on one sheet&lt;/small&gt;">모든 벽 이미지<small>벽 전체를 한 장에 담습니다</small></button>
       <button data-exp="csv" data-en="Artwork list (Excel)&lt;small&gt;Artwork details and positions as a table&lt;/small&gt;">작품 목록 (엑셀)<small>작품 정보와 위치를 표로 받습니다</small></button>
+      <a href="/caption/?from=sim" target="_blank" rel="noopener" data-en="Artwork labels&lt;small&gt;Make wall labels from your artwork details&lt;/small&gt;">작품 캡션 만들기<small>작품 정보로 벽에 붙일 캡션을 만듭니다</small></a>
       <div class="menu-sep" role="separator"></div>
       <div class="menu-field"><label for="projArtist"><span data-en="Artist name">작가 이름</span><small data-en="Shown on saved images and the install plan">저장한 그림과 배치도에 함께 적힙니다</small></label><input id="projArtist" placeholder="안 적어도 괜찮습니다" aria-label="작가 이름" data-en-ph="Optional" data-en-aria="Artist name" autocomplete="off"></div>
       <label class="menu-opt"><input type="checkbox" class="meot-chk" id="optExpNums"> <span data-en="Number the works in images">그림에 작품 번호 넣기</span></label>
